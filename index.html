@@ -12,27 +12,45 @@
     --muted: #8b8f99;
     --accent: #3ddc97;
     --warn: #ff5d5d;
-    --bar-h: 124px;
+    --top-h: 52px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
-  body { display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { overflow-x: hidden; }
+  button { font: inherit; color: var(--text); background: var(--frame);
+    border: 1px solid #343842; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:hover { background: #2d313a; }
+  button:focus-visible, .fd-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  kbd { background: #14161b; border: 1px solid #343842; border-radius: 4px;
+    padding: 0 5px; font-size: 11px; margin-right: 2px; color: var(--muted); }
 
-  /* ================= VENUE + STAGE ================= */
-  #venue {
-    flex: 1; min-height: 0;
+  /* ================= BAR ATAS ================= */
+  #top {
+    position: sticky; top: 0; z-index: 40; height: var(--top-h);
+    display: flex; align-items: center; gap: 12px; padding: 0 16px;
+    background: #0b0c10; border-bottom: 1px solid var(--frame); font-size: 13px;
+  }
+  #top .brand { font-weight: 700; }
+  #status { color: var(--muted); }
+  #status b { color: var(--accent); font-weight: 600; }
+  #top .hint { margin-left: auto; color: var(--muted); font-size: 12px; }
+  #top .hint kbd { margin-right: 1px; }
+
+  /* ================= PANGGUNG ================= */
+  #stageSec {
+    height: calc(100vh - var(--top-h)); min-height: 360px;
     display: flex; align-items: center; justify-content: center;
     background: radial-gradient(ellipse at 50% 30%, #12151c 0%, #07080b 75%);
   }
-  #scene {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    width: min(100vw, calc((100vh - var(--bar-h)) * 16 / 9));
-    overflow: hidden;
+  .stage {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
     container-type: inline-size;
     background: linear-gradient(#0b0c10 0%, #101218 70%);
   }
+  #scene { width: min(100vw, calc((100vh - var(--top-h)) * 16 / 9)); }
 
   .backwall {
     position: absolute; left: 2%; right: 2%; top: 3%; height: 72%;
@@ -47,7 +65,6 @@
   .curtain.l { left: 2%; }
   .curtain.r { right: 2%; }
 
-  /* ---------- Rigging / truss ---------- */
   .truss {
     position: absolute; left: 0; right: 0; top: 0; height: 3.5%;
     background:
@@ -58,7 +75,6 @@
   }
   .truss.b { left: 4%; right: 4%; top: 9%; height: 2.2%; z-index: 7; }
 
-  /* lantai panggung */
   .floor {
     position: absolute; left: 0; right: 0; top: 75%; bottom: 7%;
     clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
@@ -78,60 +94,40 @@
     opacity: .35; transition: background .2s;
   }
 
-  /* ================= LINE ARRAY ================= */
-  .array {
-    position: absolute; top: 3.5%; height: 52%; width: 3.6%;
-    display: flex; flex-direction: column; gap: .15cqw;
-    z-index: 6;
-  }
+  /* line array */
+  .array { position: absolute; top: 3.5%; height: 52%; width: 3.6%;
+    display: flex; flex-direction: column; gap: .15cqw; z-index: 6; }
   .array.l { left: 1%; }
   .array.r { right: 1%; }
-  .array::before {
-    content: ""; position: absolute; left: 50%; top: -1%; width: .25cqw; height: 1%; background: #555a66;
-  }
-  .cab {
-    flex: 1; position: relative;
+  .array::before { content: ""; position: absolute; left: 50%; top: -1%; width: .25cqw; height: 1%; background: #555a66; }
+  .cab { flex: 1; position: relative;
     background: linear-gradient(90deg, #14151a, #1d1f26 50%, #14151a);
     border: .15cqw solid #2c2f37; border-radius: .25cqw;
-    transform: translateX(calc(var(--i) * var(--bend, .03cqw)));
-  }
-  .cab::before, .cab::after {
-    content: ""; position: absolute; top: 22%; height: 56%; background: #07080a; border-radius: .15cqw;
-  }
+    transform: translateX(calc(var(--i) * var(--bend, .03cqw))); }
+  .cab::before, .cab::after { content: ""; position: absolute; top: 22%; height: 56%; background: #07080a; border-radius: .15cqw; }
   .cab::before { left: 10%; width: 40%; }
   .cab::after  { right: 10%; width: 28%; background: repeating-linear-gradient(0deg,#07080a 0 .2cqw,#1c1e24 .2cqw .35cqw); }
   .array.l .cab { --bend: .03cqw; }
   .array.r .cab { --bend: -.03cqw; }
 
-  /* ================= VIDEOTRON ================= */
+  /* videotron */
   .screen {
-    position: absolute;
-    overflow: hidden;
-    background: #000;
-    border: .55cqw solid #1b1d23;
-    outline: .15cqw solid #3a3e48;
-    border-radius: .4cqw;
-    z-index: 2;
-    transition: box-shadow .15s;
+    position: absolute; overflow: hidden; background: #000;
+    border: .55cqw solid #1b1d23; outline: .15cqw solid #3a3e48;
+    border-radius: .4cqw; z-index: 2; transition: box-shadow .15s;
   }
-  #screen-top    { left: 21%; width: 58%; top: 14%; height: 12%; }
-  #screen-left   { left: 7%;  width: 15%; top: 29%; height: 41%; }
-  #screen-center { left: 25%; width: 50%; top: 29%; height: 41%; }
-  #screen-right  { left: 78%; width: 15%; top: 29%; height: 41%; }
+  .screen.s-top    { left: 21%; width: 58%; top: 14%; height: 12%; }
+  .screen.s-left   { left: 7%;  width: 15%; top: 29%; height: 41%; }
+  .screen.s-center { left: 25%; width: 50%; top: 29%; height: 41%; }
+  .screen.s-right  { left: 78%; width: 15%; top: 29%; height: 41%; }
 
-  .tag {
-    position: absolute; left: .6cqw; bottom: .4cqw; z-index: 5;
+  .tag { position: absolute; left: .6cqw; bottom: .4cqw; z-index: 5;
     font-size: .9cqw; color: var(--muted);
-    background: rgba(0,0,0,.55); padding: .1cqw .5cqw; border-radius: .3cqw;
-    pointer-events: none;
-  }
+    background: rgba(0,0,0,.55); padding: .1cqw .5cqw; border-radius: .3cqw; pointer-events: none; }
 
   .layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; }
   .layer.standby { background: radial-gradient(ellipse at 50% 120%, #1b2a3a 0%, #0a0c10 70%); }
-  .layer.standby span {
-    font-size: 2.2cqw; letter-spacing: .35em; color: #9fb4c9;
-    animation: breathe 3.5s ease-in-out infinite;
-  }
+  .layer.standby span { font-size: 2.2cqw; letter-spacing: .35em; color: #9fb4c9; animation: breathe 3.5s ease-in-out infinite; }
   .layer.black { background: #000; }
   .layer.white { background: #fff; }
   .layer.red   { background: #e10600; }
@@ -141,138 +137,246 @@
   .sp-title { font-size: 2.6cqw; color: #9aa3b2; letter-spacing: .08em; }
   .sp-list { display: flex; align-items: center; gap: 1.6cqw; font-size: 2.3cqw; font-weight: 700; white-space: nowrap; }
   .sp-list i { width: .15cqw; height: 2.6cqw; background: #566; }
-  .layer.marquee { background: #000; }
-  .rt { color: #fff; font-weight: 800; letter-spacing: .06em; text-align: center; white-space: nowrap;
-        font-size: var(--fs, 6cqw); text-shadow: 0 0 1.5cqw rgba(255,255,255,.35); }
+  .layer.marquee, .layer.textslide { background: #000; }
+  .rt { color: #fff; font-weight: 800; letter-spacing: .06em; text-align: center; white-space: pre-line;
+        line-height: 1.15; font-size: var(--fs, 6cqw); text-shadow: 0 0 1.5cqw rgba(255,255,255,.35); }
   .layer.fx.flash { background: #fff; }
   .layer.fx.stripes { background: #000; }
   .layer.fx.stripes.flash { background: repeating-linear-gradient(90deg, #fff 0 2cqw, #000 2cqw 4cqw); }
 
   .screen:has(.layer.white), .screen:has(.layer.fx.flash) { box-shadow: 0 0 6cqw 1cqw rgba(255,255,255,.55); }
   .screen:has(.layer.green) { box-shadow: 0 0 6cqw 1cqw rgba(190,255,210,.5); }
-  .screen:has(.layer.red), .screen:has(.layer.split)     { box-shadow: 0 0 5cqw .8cqw rgba(225,6,0,.55); }
-  .screen:has(.layer.standby)                             { box-shadow: 0 0 3cqw 0 rgba(90,130,180,.25); }
-
+  .screen:has(.layer.red), .screen:has(.layer.split) { box-shadow: 0 0 5cqw .8cqw rgba(225,6,0,.55); }
+  .screen:has(.layer.standby) { box-shadow: 0 0 3cqw 0 rgba(90,130,180,.25); }
   @keyframes breathe { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
 
-  /* ================= LAMPU ================= */
-  .lt {
-    position: absolute; z-index: 8; transform: translateX(-50%);
-    --c: #fff;
-  }
+  /* overlay ProPresenter di videotron tengah */
+  .ov { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .ov-msg { position: absolute; left: 3%; right: 3%; bottom: 7%; padding: .7cqw 1.4cqw; text-align: center;
+    font-size: 2.1cqw; font-weight: 700; color: #fff; background: rgba(0,0,0,.72); border-radius: .5cqw;
+    border: .12cqw solid rgba(255,255,255,.35); }
+  .ov-logo { position: absolute; right: 1.4cqw; top: 1.2cqw; padding: .3cqw .8cqw; font-size: 1.3cqw; font-weight: 800;
+    letter-spacing: .12em; color: #fff; background: rgba(225,6,0,.85); border-radius: .4cqw; }
+  .ov-timer { position: absolute; left: 1.4cqw; top: 1.2cqw; padding: .3cqw .9cqw; font-size: 3cqw; font-weight: 800;
+    font-variant-numeric: tabular-nums; color: #fff; background: rgba(0,0,0,.72); border-radius: .5cqw; }
+
+  /* ================= LAMPU (dikendalikan DMX) ================= */
+  .lt { position: absolute; z-index: 8; transform: translateX(-50%); --c: #fff; --i: 0; }
   .lt .hang { width: .2cqw; height: .9cqw; background: #555a66; margin: 0 auto; }
-  .lt .lens, .lt .eye { background: #17181d; border: .12cqw solid #2c2f37; transition: background .05s; }
-
-  .lt.lit .lens, .lt.lit .eye,
-  .lt.fx.flash .lens, .lt.fx.flash .eye {
-    background: var(--c); box-shadow: 0 0 1.3cqw .35cqw var(--c);
+  .lt .lens, .lt .eye {
+    background: var(--lc, #17181d); border: .12cqw solid #2c2f37;
+    box-shadow: 0 0 calc(var(--i) * 1.3cqw) calc(var(--i) * .35cqw) var(--c);
   }
-
-  /* parled: menggantung, lensa menghadap penonton */
   .parled { top: 3.5%; --oy: 2.6cqw; --ny: 4.4cqw; }
-  .parled .body {
-    width: 3.4cqw; height: 3.4cqw; border-radius: .7cqw;
+  .parled .body { width: 3.4cqw; height: 3.4cqw; border-radius: .7cqw;
     background: linear-gradient(#1f2127, #0d0e11); border: .15cqw solid #3a3e48;
-    display: flex; align-items: center; justify-content: center;
-  }
+    display: flex; align-items: center; justify-content: center; }
   .parled .lens { width: 2.3cqw; height: 2.3cqw; border-radius: 50%; }
-
-  /* COB 4 mata */
   .cob { top: 3.5%; --oy: 2.4cqw; --ny: 4.1cqw; }
-  .cob .body {
-    width: 3.3cqw; height: 3cqw; border-radius: .4cqw;
+  .cob .body { width: 3.3cqw; height: 3cqw; border-radius: .4cqw;
     background: linear-gradient(#1f2127, #0d0e11); border: .15cqw solid #3a3e48;
-    display: grid; grid-template-columns: 1fr 1fr; gap: .25cqw; padding: .3cqw;
-  }
+    display: grid; grid-template-columns: 1fr 1fr; gap: .25cqw; padding: .3cqw; }
   .cob .eye { border-radius: 50%; }
-
-  /* moving head */
   .mh .m-base { width: 2.6cqw; height: .9cqw; background: #1a1c22; border: .12cqw solid #3a3e48; border-radius: .3cqw; margin: 0 auto; }
-  .mh .m-head {
-    width: 2.3cqw; height: 2.6cqw; margin: .15cqw auto 0; border-radius: .9cqw;
+  .mh .m-head { width: 2.3cqw; height: 2.6cqw; margin: .15cqw auto 0; border-radius: .9cqw;
     background: linear-gradient(#25272e, #0e0f13); border: .15cqw solid #3a3e48;
-    display: flex; align-items: center; justify-content: center;
-  }
+    display: flex; align-items: center; justify-content: center; }
   .mh .eye { width: 1.2cqw; height: 1.2cqw; border-radius: 50%; }
   .mh.hung  { top: 11.2%; --oy: 3.25cqw; --ny: 5.2cqw; }
   .mh.stand { --oy: 1.45cqw; --ny: 3.8cqw; }
 
-  /* beam (kerucut cahaya) : sudut 0 = ke bawah */
   .beam {
     position: absolute; left: 50%; top: var(--oy, 2cqw);
     width: 6cqw; margin-left: -3cqw; height: var(--len, 30cqw);
     transform-origin: 50% 0; transform: rotate(var(--a, 0deg));
     clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
     background: linear-gradient(to bottom, var(--c), transparent 92%);
-    opacity: 0; pointer-events: none; mix-blend-mode: screen; z-index: -1;
+    opacity: calc(var(--i) * .6); pointer-events: none; mix-blend-mode: screen; z-index: -1;
     transition: transform .7s ease;
   }
-  .lt.lit .beam, .lt.fx.flash .beam { opacity: .4; }
-  .lt.hot .beam { opacity: .7; }
-  .lt.fwd .beam { display: none; }
-  .lt.free .beam {
-    transition: none;
-    animation: sweep var(--dur, 4s) ease-in-out var(--del, 0s) infinite alternate;
-  }
-  @keyframes sweep {
-    from { transform: rotate(calc(var(--a) - 32deg)); }
-    to   { transform: rotate(calc(var(--a) + 32deg)); }
-  }
-
-  /* arah ke depan (ke penonton): cahaya membulat di lensa */
   .flare {
     position: absolute; left: 50%; top: var(--oy, 2cqw);
     width: 7cqw; height: 7cqw; margin: -3.5cqw 0 0 -3.5cqw; border-radius: 50%;
     background: radial-gradient(circle, var(--c) 0%, transparent 68%);
     opacity: 0; pointer-events: none; mix-blend-mode: screen; z-index: -1;
   }
-  .lt.fwd.lit .flare, .lt.fwd.fx.flash .flare { opacity: .75; }
+  .lt.fwd .beam { display: none; }
+  .lt.fwd .flare { opacity: calc(var(--i) * .75); }
+  .lt.free .beam { transition: none; animation: sweep var(--dur, 4s) ease-in-out var(--del, 0s) infinite alternate; }
+  @keyframes sweep {
+    from { transform: rotate(calc(var(--a) - 32deg)); }
+    to   { transform: rotate(calc(var(--a) + 32deg)); }
+  }
+  .lt.sb .lens, .lt.sb .eye, .lt.sb .beam, .lt.sb .flare { animation: blinkv var(--sp, .1s) steps(1, end) infinite; }
+  .lt.free.sb .beam { animation: sweep var(--dur, 4s) ease-in-out var(--del, 0s) infinite alternate, blinkv var(--sp, .1s) steps(1, end) infinite; }
+  @keyframes blinkv { 0% { visibility: visible } 50% { visibility: hidden } 100% { visibility: hidden } }
 
-  /* nomor lampu (hitung dari kanan ke kiri) */
-  .num {
-    display: none; position: absolute; left: 50%; top: var(--ny, 4cqw); transform: translateX(-50%);
+  .num { display: none; position: absolute; left: 50%; top: var(--ny, 4cqw); transform: translateX(-50%);
     font-size: .85cqw; line-height: 1; color: #cfd3dc; white-space: nowrap;
-    background: rgba(0,0,0,.7); padding: .15cqw .35cqw; border-radius: .25cqw; z-index: 3;
-  }
-  #scene.show-num .num { display: block; }
+    background: rgba(0,0,0,.7); padding: .15cqw .35cqw; border-radius: .25cqw; z-index: 3; }
+  .stage.show-num .num { display: block; }
 
-  /* ================= PANEL KONTROL ================= */
-  #bar {
-    height: var(--bar-h); overflow: hidden;
-    display: flex; flex-direction: column; justify-content: center; gap: 8px;
-    padding: 8px 16px;
-    border-top: 1px solid var(--frame);
-    font-size: 13px;
-    background: #0b0c10;
-  }
-  #row1 { display: flex; align-items: center; gap: 12px; }
-  #status { margin-right: auto; color: var(--muted); }
-  #status b { color: var(--accent); font-weight: 600; }
-  #modes { display: flex; flex-wrap: wrap; gap: 6px; }
-  button {
-    font: inherit; color: var(--text); background: var(--frame);
-    border: 1px solid #343842; border-radius: 6px; padding: 5px 10px; cursor: pointer;
-  }
-  button:hover { background: #2d313a; }
-  button.active { border-color: var(--accent); color: var(--accent); }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  kbd {
-    background: #14161b; border: 1px solid #343842; border-radius: 4px;
-    padding: 0 5px; font-size: 11px; margin-right: 4px; color: var(--muted);
-  }
+  /* ================= PENONTON ================= */
+  #audience { position: relative; height: 170px; overflow: hidden;
+    background: linear-gradient(#0a0b10, #050507); border-top: 1px solid #14161b; }
+  #audience .row { position: absolute; left: 0; right: 0; height: 64px;
+    background:
+      radial-gradient(circle at 15px 18px, var(--hc) 0 11px, transparent 12px),
+      radial-gradient(ellipse at 15px 56px, var(--hc) 0 23px, transparent 24px);
+    background-size: 48px 64px; }
+  #audience .r1 { bottom: 96px; --hc: #0f1116; background-position: 6px 0; }
+  #audience .r2 { bottom: 52px; --hc: #13151b; background-position: 28px 0; }
+  #audience .r3 { bottom: 4px;  --hc: #181b22; background-position: 0 0; }
+  #audience .cap { position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; letter-spacing: .3em; color: #3b3f4a; }
 
-  /* ================= PERINGATAN ================= */
-  #warn {
-    position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,.88); padding: 24px;
-  }
-  #warn[hidden] { display: none; }
-  #warn .box {
-    max-width: 440px; background: #15171c; border: 1px solid #343842;
-    border-radius: 10px; padding: 24px; line-height: 1.55;
-  }
+  /* ================= RUANG KONTROL ================= */
+  #control { padding: 22px 18px 60px;
+    background: linear-gradient(#0d0f14, #12151c 40%, #1a1e27); border-top: 2px solid #1f232c; }
+  .room-title { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+  .room-title b { color: var(--text); font-size: 15px; }
+  .room-title button { margin-left: auto; }
+  .desk { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; justify-content: center;
+    padding: 22px; border-radius: 12px;
+    background: linear-gradient(#262a33, #1b1e26); border: 1px solid #323744;
+    box-shadow: 0 -10px 30px rgba(0,0,0,.35) inset; }
+
+  /* ---- komputer ---- */
+  .pc { flex: 1 1 760px; max-width: 980px; min-width: 0; }
+  .pc-bezel { background: #07080a; border: 10px solid #1d1f25; border-bottom-width: 16px; border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+  .pc-stand { width: 120px; height: 26px; margin: 0 auto; background: linear-gradient(#2b2e36, #1a1c22); }
+  .pc-base { width: 240px; height: 8px; margin: 0 auto; background: #2b2e36; border-radius: 4px; }
+
+  .pp { display: grid; grid-template-rows: 28px 44px 1fr 92px; height: 640px;
+    background: #1b1c20; color: #d8dae0; font-size: 12px; user-select: none; }
+  .pp-title { display: flex; align-items: center; justify-content: center; position: relative; background: #2a2c32; border-bottom: 1px solid #111; }
+  .pp-title .dots { position: absolute; left: 10px; display: flex; gap: 6px; }
+  .pp-title .dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+  .pp-title .dots i:nth-child(2) { background: #febc2e; }
+  .pp-title .dots i:nth-child(3) { background: #28c840; }
+  .pp-tool { display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #25272d; border-bottom: 1px solid #111; }
+  .pp button { background: #34363e; border: 1px solid #44464f; border-radius: 5px; padding: 4px 9px; font-size: 12px; color: #d8dae0; }
+  .pp button:hover { background: #3f424b; }
+  .pp button.on { background: #2f6df4; border-color: #2f6df4; color: #fff; }
+  .pp .seg { display: flex; }
+  .pp .seg button { border-radius: 0; }
+  .pp .seg button:first-child { border-radius: 5px 0 0 5px; }
+  .pp .seg button:last-child { border-radius: 0 5px 5px 0; }
+  .pp .sp { flex: 1; }
+  .pp .clr { display: flex; align-items: center; gap: 4px; }
+  .pp .clr span { color: #8c8f99; margin-right: 2px; }
+  .pp .clr button { background: #5a2a2d; border-color: #7a3a3e; }
+  .pp .clr button:hover { background: #7a3338; }
+  .pp-body { display: grid; grid-template-columns: 170px 1fr 250px; min-height: 0; }
+  .pp-side { background: #202227; border-right: 1px solid #111; padding: 8px; overflow: auto; }
+  .pp-side h4 { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #7d808a; margin: 6px 4px; font-weight: 600; }
+  .pl-item { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 5px; cursor: pointer; }
+  .pl-item:hover { background: #2a2d34; }
+  .pl-item.on { background: #2f6df4; color: #fff; }
+  .pl-item i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+  .pl-item em { margin-left: auto; font-style: normal; opacity: .6; font-size: 10px; }
+  .pp-center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .mons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; background: #17181c; border-bottom: 1px solid #111; }
+  .mon-h { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #8c8f99; margin-bottom: 4px; }
+  .mon-h.live { color: #ff5b5b; }
+  .mon-box { background: #000; border: 1px solid #33353d; }
+  .mon-box.live { border-color: #ff5b5b; }
+  .pp-main { flex: 1; min-height: 0; overflow: auto; padding: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; align-content: start; }
+  .sl { background: #25272d; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer; }
+  .sl:hover { border-color: #4a4d58; }
+  .sl.sel { border-color: #2f6df4; }
+  .sl.live { border-color: #ff4747; box-shadow: 0 0 0 1px #ff4747; }
+  .sl-h { display: flex; align-items: center; gap: 6px; padding: 3px 6px; font-size: 11px; background: var(--gc, #444); color: #fff; white-space: nowrap; overflow: hidden; }
+  .sl-h b { background: rgba(0,0,0,.35); border-radius: 3px; padding: 0 4px; font-size: 10px; }
+  .sl-h span { overflow: hidden; text-overflow: ellipsis; }
+  .empty { color: #7d808a; padding: 20px; }
+  .th { display: grid; grid-template-columns: 1fr 2.4fr 1fr; grid-template-rows: 22% 1fr; gap: 4%; padding: 5%;
+    aspect-ratio: 16 / 9; background: #0a0a0c; }
+  .th .b { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 7px; font-weight: 800;
+    color: #fff; overflow: hidden; border: 1px solid #2a2c33; text-align: center; line-height: 1; }
+  .th .b.top { grid-column: 1 / 4; }
+  .th.big .b { font-size: 10px; }
+  .b-black { background: #000; } .b-white { background: #fff; } .b-red { background: #e10600; border-color: #e10600; }
+  .b-green { background: #d4ffe0; } .b-split { background: linear-gradient(180deg, #e10600 50%, #fff 50%); }
+  .b-standby { background: radial-gradient(#1b2a3a, #0a0c10); }
+  .b-fast, .b-slow { background: repeating-linear-gradient(135deg, #fff 0 4px, #5a5d66 4px 8px); }
+  .b-stripes { background: repeating-linear-gradient(90deg, #fff 0 3px, #000 3px 6px); }
+  .b-sponsor { background: #050608; } .b-sponsor::after { content: "SPONSOR"; color: #9aa3b2; }
+  .b-marquee { background: #000; } .b-marquee::after { content: "LADIES"; }
+  .b-text { background: #000; }
+  .pp-right { background: #202227; border-left: 1px solid #111; padding: 8px; overflow: auto; }
+  .pp-right h4 { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #7d808a; margin: 8px 2px 4px; font-weight: 600; }
+  .pp input[type=text], .pp input[type=number], .pp textarea { width: 100%; background: #15161a; color: #e5e7ec; border: 1px solid #3a3c45;
+    border-radius: 5px; padding: 5px 7px; font: inherit; user-select: text; }
+  .pp textarea { resize: vertical; min-height: 130px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .row2 { display: flex; gap: 6px; margin-top: 5px; align-items: center; }
+  .row2 input[type=number] { width: 62px; }
+  .pp-bin { background: #17181c; border-top: 1px solid #111; padding: 6px 10px; }
+  .bin-tiles { display: flex; gap: 8px; margin-top: 4px; overflow-x: auto; }
+  .tile { flex: none; width: 92px; cursor: pointer; text-align: center; font-size: 10px; color: #aeb1bb; }
+  .tile .th { padding: 0; }
+  .tile i { display: block; height: 42px; border: 2px solid #2d2f37; border-radius: 4px; margin-bottom: 3px; }
+  .tile:hover i { border-color: #2f6df4; }
+  .reflow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reflow label { display: block; font-size: 11px; color: #9a9da8; margin-bottom: 4px; }
+  .toast { color: #7dff9a; margin-left: 8px; font-size: 11px; }
+
+  /* ---- DMX 240 ---- */
+  .dmx { flex: 1 1 640px; max-width: 760px; min-width: 0;
+    background: linear-gradient(#2c2f37, #1b1d23); border: 2px solid #3d414b; border-radius: 10px;
+    padding: 14px; color: #cfd3dc; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .dmx-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .dmx-brand { font-weight: 800; letter-spacing: .14em; font-size: 18px; }
+  .dmx-brand b { color: #ff6a3d; }
+  .dmx-brand small { display: block; font-size: 9px; letter-spacing: .2em; color: #7d808a; font-weight: 500; }
+  .lcd { background: #0d1a10; color: #7dff9a; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px;
+    line-height: 1.5; padding: 8px 10px; border-radius: 4px; border: 1px solid #000; white-space: pre;
+    box-shadow: inset 0 0 12px rgba(0,0,0,.7); min-width: 300px; }
+  .bankbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; }
+  .bankbar .num { display: inline; position: static; transform: none; background: none; font-size: 12px; padding: 0 6px; color: #7dff9a; }
+  .faders { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; padding: 10px 6px;
+    background: #121317; border-radius: 6px; border: 1px solid #000; }
+  .fd { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+  .fd-id { font-size: 10px; color: #aeb1bb; height: 12px; white-space: nowrap; }
+  .fd-fn { font-size: 8px; color: #6f727c; height: 10px; white-space: nowrap; }
+  .fd-track { position: relative; width: 14px; height: 124px; background: #050506; border-radius: 7px; touch-action: none; cursor: ns-resize;
+    box-shadow: inset 0 0 0 1px #000; }
+  .fd-track::before { content: ""; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 2px; margin-left: -1px; background: #2a2c33; }
+  .fd-cap { position: absolute; left: 50%; transform: translateX(-50%); width: 28px; height: 18px;
+    bottom: calc(var(--p, 0) * (100% - 18px)); background: linear-gradient(#eceef2, #9a9ea8);
+    border-radius: 3px; box-shadow: 0 2px 4px #000; }
+  .fd-cap::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; background: #333; margin-top: -1px; }
+  .fd-ch { font-size: 9px; color: #7d808a; }
+  .fd-val { font-size: 10px; color: #7dff9a; font-family: ui-monospace, Menlo, Consolas, monospace; height: 12px; }
+  .dmx-low { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; align-items: flex-start; }
+  .dmx-low .lab { font-size: 10px; letter-spacing: .12em; color: #7d808a; margin-bottom: 5px; }
+  .sgrid { display: grid; grid-template-columns: repeat(6, 44px); gap: 5px; }
+  .kb { height: 32px; padding: 0; font-size: 11px; font-weight: 700; background: #30333c; border: 1px solid #4a4e59; border-radius: 5px; position: relative; }
+  .kb::before { content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: #2a1a1a; }
+  .kb.act { background: #3d4a3f; border-color: #3ddc97; }
+  .kb.act::before { background: #ff4a3d; box-shadow: 0 0 6px #ff4a3d; }
+  .chases { display: flex; flex-direction: column; gap: 5px; }
+  .chases .kb { width: 90px; }
+  .bo { width: 110px; height: 44px; font-weight: 800; letter-spacing: .08em; background: #5a1f22; border-color: #8a2e33; }
+  .bo.act { background: #e0262d; border-color: #ff6a70; box-shadow: 0 0 14px rgba(255,50,50,.6); }
+  .spd { display: flex; gap: 14px; }
+  .spd .fd-track { height: 96px; }
+
+  /* ---- monitor mini ---- */
+  #mini { position: fixed; right: 14px; bottom: 14px; width: 380px; z-index: 35; background: #0b0c10;
+    border: 1px solid #343842; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.6); overflow: hidden; }
+  #mini .mini-h { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; font-size: 11px; color: var(--muted); background: #14161b; }
+  #mini .mini-h button { padding: 0 6px; }
+  #mini .stage { width: 100%; }
+
+  /* ---- peringatan ---- */
+  #warn { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.88); padding: 24px; }
+  #warn .box { max-width: 440px; background: #15171c; border: 1px solid #343842; border-radius: 10px; padding: 24px; line-height: 1.55; }
   #warn h2 { color: var(--warn); font-size: 18px; margin-bottom: 8px; }
   #warn p { color: var(--muted); margin-bottom: 16px; }
+  #warn .btns { display: flex; gap: 8px; }
 
   @media (prefers-reduced-motion: reduce) {
     .layer.standby span { animation: none; opacity: .8; }
@@ -282,78 +386,176 @@
 </head>
 <body>
 
-<div id="venue">
-  <div id="scene" aria-label="Panggung dengan videotron, lampu, dan line array">
+<header id="top">
+  <div class="brand">Stage Videotron</div>
+  <div id="status">Mode aktif: <b id="modeName">-</b></div>
+  <div class="hint">
+    <kbd>1</kbd>–<kbd>9</kbd> <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>0</kbd> cue langsung ·
+    <kbd>N</kbd> nomor lampu · <kbd>F</kbd> layar penuh
+  </div>
+  <button id="goStage" type="button">Panggung</button>
+  <button id="goControl" type="button">Ruang kontrol</button>
+  <button id="numBtn" type="button">Nomor lampu</button>
+  <button id="fsBtn" type="button">Layar penuh</button>
+</header>
+
+<section id="stageSec">
+  <div id="scene" class="stage" aria-label="Panggung dengan videotron, lampu, dan line array">
     <div class="backwall"></div>
     <div class="curtain l"></div><div class="curtain r"></div>
 
-    <section class="screen" id="screen-top"    data-name="Atas"></section>
-    <section class="screen" id="screen-left"   data-name="Kiri"></section>
-    <section class="screen" id="screen-center" data-name="Tengah"></section>
-    <section class="screen" id="screen-right"  data-name="Kanan"></section>
+    <section class="screen s-top"    id="screen-top"    data-name="Atas"></section>
+    <section class="screen s-left"   id="screen-left"   data-name="Kiri"></section>
+    <section class="screen s-center" id="screen-center" data-name="Tengah"></section>
+    <section class="screen s-right"  id="screen-right"  data-name="Kanan"></section>
 
     <div class="floor"></div>
     <div class="lip"></div>
-
     <div class="truss"></div>
     <div class="truss b"></div>
   </div>
-</div>
+</section>
 
-<footer id="bar">
-  <div id="row1">
-    <div id="status">Mode aktif: <b id="modeName">-</b></div>
-    <span><kbd>0</kbd>Gelap</span>
-    <span><kbd>N</kbd>Nomor lampu</span>
-    <span><kbd>F</kbd>Layar penuh</span>
-    <button id="numBtn" type="button">Nomor lampu</button>
-    <button id="fsBtn" type="button">Layar penuh</button>
+<section id="audience" aria-label="Penonton">
+  <div class="cap">PENONTON</div>
+  <div class="row r1"></div><div class="row r2"></div><div class="row r3"></div>
+</section>
+
+<section id="control" aria-label="Ruang kontrol">
+  <div class="room-title">
+    <b>Ruang kontrol (FOH)</b><span>di belakang penonton · komputer ProPresenter 7 dan mixer DMX 240</span>
+    <button id="backStage" type="button">↑ Ke panggung</button>
   </div>
-  <div id="modes"></div>
-</footer>
+  <div class="desk">
+
+    <div class="pc">
+      <div class="pc-bezel">
+        <div class="pp" id="pp">
+          <div class="pp-title"><span class="dots"><i></i><i></i><i></i></span><b>ProPresenter 7</b></div>
+          <div class="pp-tool">
+            <div class="seg">
+              <button type="button" data-tab="show" class="on">Show</button>
+              <button type="button" data-tab="reflow">Reflow</button>
+            </div>
+            <span class="sp"></span>
+            <div class="clr"><span>Clear</span>
+              <button type="button" data-clr="all">All</button>
+              <button type="button" data-clr="slide">Slide</button>
+              <button type="button" data-clr="media">Media</button>
+              <button type="button" data-clr="props">Props</button>
+              <button type="button" data-clr="msg">Messages</button>
+            </div>
+            <span class="sp"></span>
+            <button type="button" id="ppPrev" title="Slide sebelumnya">◀</button>
+            <button type="button" id="ppNext" title="Slide berikutnya">▶</button>
+          </div>
+          <div class="pp-body">
+            <aside class="pp-side">
+              <h4>Playlist · Pre Teens GPDI</h4>
+              <div id="ppList"></div>
+            </aside>
+            <div class="pp-center">
+              <div class="mons">
+                <div><div class="mon-h">Preview</div><div class="mon-box" id="monPrev"></div></div>
+                <div><div class="mon-h live">● Live (videotron)</div><div class="mon-box live"><div class="stage" id="monLive" style="width:100%"></div></div></div>
+              </div>
+              <div class="pp-main">
+                <div id="viewShow" class="grid"></div>
+                <div id="viewReflow" class="reflow" hidden>
+                  <div>
+                    <label for="rfSlides">Teks bebas — pisahkan slide dengan baris kosong</label>
+                    <textarea id="rfSlides" spellcheck="false"></textarea>
+                  </div>
+                  <div>
+                    <label for="rfLines">Running text (mode E) — satu baris per tulisan</label>
+                    <textarea id="rfLines" spellcheck="false"></textarea>
+                    <div class="row2"><label for="rfMs" style="margin:0">Waktu tiap tulisan (ms)</label><input type="number" id="rfMs" min="200" max="5000" step="50"></div>
+                    <div class="row2"><button type="button" id="rfApply" class="on">Terapkan</button><span class="toast" id="rfToast"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="pp-right">
+              <h4>Messages</h4>
+              <input type="text" id="msgText" placeholder="Ketik pesan lalu tekan Tampilkan">
+              <div class="row2"><button type="button" id="msgShow" class="on">Tampilkan</button><button type="button" id="msgHide">Sembunyikan</button></div>
+              <h4>Props</h4>
+              <div class="row2"><button type="button" id="logoToggle">Logo GPDI</button></div>
+              <h4>Timer (hitung mundur)</h4>
+              <div class="row2"><input type="number" id="tmMin" value="1" min="0" max="99"><span>mnt</span><input type="number" id="tmSec" value="0" min="0" max="59"><span>dtk</span></div>
+              <div class="row2"><button type="button" id="tmStart" class="on">Mulai</button><button type="button" id="tmStop">Stop</button></div>
+              <h4>Fitur</h4>
+              <div style="color:#7d808a;line-height:1.5">Library & playlist, grid slide, preview/live, clear group, media bin, pesan, props, timer, Reflow.</div>
+            </aside>
+          </div>
+          <div class="pp-bin">
+            <div class="mon-h">Media</div>
+            <div class="bin-tiles" id="binTiles"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-stand"></div><div class="pc-base"></div>
+    </div>
+
+    <div class="dmx" id="dmxPanel">
+      <div class="dmx-head">
+        <div class="dmx-brand">DMX <b>240</b><small>LIGHTING CONTROLLER</small></div>
+        <pre class="lcd" id="lcd"></pre>
+      </div>
+      <div class="bankbar" id="bankbar">
+        <button type="button" id="bkPrev">◀</button><span class="num" id="bkNum"></span><button type="button" id="bkNext">▶</button>
+        <span style="margin-left:10px;color:#7d808a">LONCAT</span>
+        <button type="button" data-jump="0">GLOBAL</button>
+        <button type="button" data-jump="1">PARLED</button>
+        <button type="button" data-jump="5">COB</button>
+        <button type="button" data-jump="10">MH BAWAH</button>
+        <button type="button" data-jump="13">MH DEPAN</button>
+      </div>
+      <div class="faders" id="faders"></div>
+      <div class="dmx-low">
+        <div><div class="lab">SCENE</div><div class="sgrid" id="sgrid"></div></div>
+        <div><div class="lab">CHASE</div><div class="chases" id="chases"></div></div>
+        <div class="spd" id="spd"></div>
+        <div><div class="lab">&nbsp;</div><button type="button" class="bo" id="blackout">BLACKOUT</button></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<aside id="mini" hidden>
+  <div class="mini-h"><span>Monitor panggung</span><button type="button" id="miniClose">×</button></div>
+  <div id="miniBody"></div>
+</aside>
 
 <div id="warn" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="warnTitle">
     <h2 id="warnTitle">Peringatan cahaya berkedip</h2>
-    <p>Mode strobo menampilkan kilatan cahaya cepat yang dapat memicu kejang pada orang dengan epilepsi fotosensitif. Pastikan penonton sudah diberi tahu sebelum memakainya.</p>
-    <button id="warnOk" type="button">Mengerti, mulai</button>
+    <p>Strobo menampilkan kilatan cahaya cepat yang dapat memicu kejang pada orang dengan epilepsi fotosensitif. Pastikan penonton sudah diberi tahu sebelum memakainya.</p>
+    <div class="btns"><button id="warnOk" type="button">Mengerti, mulai</button><button id="warnNo" type="button">Batal</button></div>
   </div>
 </div>
 
 <script>
-/* =====================================================
+/* =====================================================================
    KONFIGURASI
-   Videotron:
-     standby | black | white | red | split (merah atas, putih bawah)
-     fast / slow = strobo cepat / biasa
-     stripes     = garis-garis diam, hidup/mati
-
-   Lampu (properti "lights"):
-     state : off | white | red | flag | fast | slow
-     aim   : center = semua beam mengarah ke tengah stage
-             fwd    = beam mengarah ke depan (ke penonton)
-             free   = semua lampu bergerak bebas (menyapu)
-     off   : daftar kelompok yang dimatikan: "parled", "cob", "mh"
-
-   Penomoran lampu: dihitung dari KANAN ke KIRI
-     P1..P13 = parled    C1..C12 = COB 4 mata
-     B1..B8  = moving head bawah videotron
-     D1..D4  = moving head depan stage (menggantung)
-   ===================================================== */
-const FAST_HZ = 12;   // kedipan per detik, strobo cepat
-const SLOW_HZ = 4;    // kedipan per detik, strobo biasa
-
-const PARLED_COUNT = 13;
-const COB_PER_GAP  = 1;
-
+   Videotron: standby | black | white | red | split | green |
+              fast | slow | stripes | sponsor | marquee
+   Lampu ("lights"): state off|white|red|flag|fast|slow
+                     aim   center|fwd|free
+                     off   ["parled","cob","mh"]
+                     custom {ID: sudut}  (arah per lampu)
+   Penomoran lampu dari KANAN ke KIRI:
+     P1..P13 parled · C1..C12 COB · B1..B8 moving head bawah · D1..D4 moving head depan
+   ===================================================================== */
+const FAST_HZ = 12, SLOW_HZ = 4;           // strobo videotron
+const PARLED_COUNT = 13, COB_PER_GAP = 1;
 const SCREENS = ["top", "left", "center", "right"];
 
-/* Mode E: running text */
-const MARQUEE_LINES = ["LADIES", "AND", "GENTLEMAN", "WELCOME", "TO", "PRE TEENS", "GPDI", "ALFA OMEGA PALEMBANG"];
-const MARQUEE_MS = 800;      // waktu tiap tulisan (ms), makin kecil makin cepat
-const DIAG = 135;            // arah beam serong atas (derajat; 180 = tegak lurus ke atas, 90 = ke samping)
-/* D1,D2,B1-B4 (sisi kanan) serong kiri atas; lampu sebaliknya serong kanan atas */
-const LEAN_RIGHT_LEFT = {
+let MARQUEE_LINES = ["LADIES", "AND", "GENTLEMAN", "WELCOME", "TO", "PRE TEENS", "GPDI", "ALFA OMEGA PALEMBANG"];
+let MARQUEE_MS = 800;        // waktu tiap tulisan (ms)
+const DIAG = 135;            // arah beam serong atas (180 = tegak lurus ke atas)
+const LEAN = {
   D1: DIAG, D2: DIAG, B1: DIAG, B2: DIAG, B3: DIAG, B4: DIAG,
   D3: -DIAG, D4: -DIAG, B5: -DIAG, B6: -DIAG, B7: -DIAG, B8: -DIAG
 };
@@ -381,91 +583,155 @@ const MODES = {
          top: "black", left: "black", center: "sponsor", right: "black" },
   "w": { label: "Hijau keputihan", lights: { state: "off" },
          top: "green", left: "green", center: "green", right: "green" },
-  "e": { label: "Running text", lights: { custom: LEAN_RIGHT_LEFT, color: "#ff2a2a", hot: true },
+  "e": { label: "Running text", lights: { custom: LEAN, color: "#ffffff" },
          top: "black", left: "black", center: "marquee", right: "black" },
   "0": { label: "Gelap", lights: { state: "off" },
          top: "black", left: "black", center: "black", right: "black" }
 };
 
-/* =====================================================
-   BANGUN PANGGUNG: LAMPU + LINE ARRAY
-   ===================================================== */
-const scene = document.getElementById("scene");
-const add = html => scene.insertAdjacentHTML("beforeend", html);
+/* ---------- util ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const pad = (n, l = 2) => String(n).padStart(l, "0");
 
-const H_RATIO = 9 / 16 * 100;        // tinggi scene dalam cqw (= 56.25)
+/* =====================================================================
+   BANGUN PANGGUNG
+   ===================================================================== */
+const scene = $("#scene");
+const add = html => scene.insertAdjacentHTML("beforeend", html);
+const H_RATIO = 9 / 16 * 100;
 const TARGET = { x: 50, y: 80 * H_RATIO / 100 };   // tengah stage (cqw)
 
-// Line array kiri & kanan (12 box)
 ["l", "r"].forEach(side => {
   let boxes = "";
   for (let i = 0; i < 12; i++) boxes += `<div class="cab" style="--i:${i}"></div>`;
   add(`<div class="array ${side}">${boxes}</div>`);
 });
 
-/* membuat satu lampu + hitung arah ke tengah stage */
-function makeLight({ group, label, n, x, topPct, oy, cls, inner, extra = "" }) {
+/* ---------- lampu ---------- */
+const fixtures = [];
+const GRP = { parled: 0, cob: 1, mhb: 2, mhd: 3 };
+function makeLight({ group, label, n, x, topPct, oy, cls, inner, baseAngle }) {
+  const idx = fixtures.length;
   const px = x, py = topPct * H_RATIO / 100 + oy;
   const dx = TARGET.x - px, dy = TARGET.y - py;
-  const ang = Math.atan2(-dx, dy) * 180 / Math.PI;
-  const len = Math.hypot(dx, dy);
-  add(`<div class="lt ${cls}" data-g="${group}" data-n="${n}" data-id="${label}${n}" data-a="${ang.toFixed(1)}" data-len="${len.toFixed(1)}"
-        style="left:${x}%; top:${topPct}%; ${extra}">
+  add(`<div class="lt ${cls}" style="left:${x}%; top:${topPct}%">
         <div class="beam"></div><div class="flare"></div>${inner}<div class="num">${label}${n}</div></div>`);
+  const el = scene.lastElementChild;
+  const f = {
+    el, g: group, grp: GRP[group], n, id: label + n, idx, base: 17 + idx * 6,
+    a: Math.atan2(-dx, dy) * 180 / Math.PI, len: Math.hypot(dx, dy), baseAngle,
+    dur: 3 + (idx % 5) * .6
+  };
+  el.style.setProperty("--del", (-(idx * .5)) + "s");
+  fixtures.push(f);
 }
 
-/* Parled menggantung di rigging depan, lensa menghadap penonton.
-   P1 = paling kanan. */
-const x0 = 6, x1 = 94;
-const step = (x1 - x0) / (PARLED_COUNT - 1);
+const x0 = 6, x1 = 94, step = (x1 - x0) / (PARLED_COUNT - 1);
 for (let i = 0; i < PARLED_COUNT; i++) {
-  makeLight({
-    group: "parled", label: "P", n: i + 1, x: x1 - i * step, topPct: 3.5, oy: 2.6, cls: "parled",
-    extra: `--dur:${2.8 + (i % 5) * .6}s; --del:-${i * .45}s`,
-    inner: `<div class="hang"></div><div class="body"><div class="lens"></div></div>`
-  });
+  makeLight({ group: "parled", label: "P", n: i + 1, x: x1 - i * step, topPct: 3.5, oy: 2.6, cls: "parled", baseAngle: 0,
+    inner: `<div class="hang"></div><div class="body"><div class="lens"></div></div>` });
 }
-
-/* COB 4 mata di antara parled. C1 = paling kanan. */
 let cobN = 0;
 for (let i = 0; i < PARLED_COUNT - 1; i++) {
   for (let k = 0; k < COB_PER_GAP; k++) {
     cobN++;
     const x = x1 - i * step - step * (k + 1) / (COB_PER_GAP + 1);
-    makeLight({
-      group: "cob", label: "C", n: cobN, x, topPct: 3.5, oy: 2.4, cls: "cob",
-      extra: `--dur:${3.1 + (cobN % 4) * .7}s; --del:-${cobN * .55}s`,
-      inner: `<div class="hang"></div><div class="body"><div class="eye"></div><div class="eye"></div><div class="eye"></div><div class="eye"></div></div>`
-    });
+    makeLight({ group: "cob", label: "C", n: cobN, x, topPct: 3.5, oy: 2.4, cls: "cob", baseAngle: 0,
+      inner: `<div class="hang"></div><div class="body"><div class="eye"></div><div class="eye"></div><div class="eye"></div><div class="eye"></div></div>` });
   }
 }
-
-/* 8 moving head di bawah videotron (berdiri di lantai). B1 = paling kanan. */
 [89.5, 81.5, 67, 56, 44, 33, 18.5, 10.5].forEach((x, i) => {
-  makeLight({
-    group: "mhb", label: "B", n: i + 1, x, topPct: 70.8, oy: 1.45, cls: "mh stand",
-    extra: `--dur:${3.2 + (i % 4) * .7}s; --del:-${i * .6}s`,
-    inner: `<div class="m-head"><div class="eye"></div></div><div class="m-base"></div>`
-  });
+  makeLight({ group: "mhb", label: "B", n: i + 1, x, topPct: 70.8, oy: 1.45, cls: "mh stand", baseAngle: 180,
+    inner: `<div class="m-head"><div class="eye"></div></div><div class="m-base"></div>` });
 });
-
-/* 4 moving head di depan stage, di atas (menggantung). D1 = paling kanan. */
 [86, 64, 36, 14].forEach((x, i) => {
-  makeLight({
-    group: "mhd", label: "D", n: i + 1, x, topPct: 11.2, oy: 3.25, cls: "mh hung",
-    extra: `--dur:${3.6 + i * .5}s; --del:-${i * .9}s`,
-    inner: `<div class="hang"></div><div class="m-base"></div><div class="m-head"><div class="eye"></div></div>`
-  });
+  makeLight({ group: "mhd", label: "D", n: i + 1, x, topPct: 11.2, oy: 3.25, cls: "mh hung", baseAngle: 0,
+    inner: `<div class="hang"></div><div class="m-base"></div><div class="m-head"><div class="eye"></div></div>` });
 });
+/* total 37 lampu x 6 channel = 222 channel, mulai CH 17 */
 
-const lights = [...document.querySelectorAll(".lt")];
+/* =====================================================================
+   MESIN DMX  (240 channel)
+   CH 1-16  : global   1 master · 2 parled · 3 COB · 4 MH bawah · 5 MH depan
+                       6 R · 7 G · 8 B · 9 strobo · 10 sweep · 11 panjang beam
+   CH 17-238: tiap lampu 6 channel = DIM, R, G, B, STROBO, PAN
+              PAN 0 = ke depan (penonton), 1-255 = sudut -180..+180 (128 = ke bawah)
+   ===================================================================== */
+const dmx = new Uint8Array(241);
+const angleToValue = a => { a = (((a + 180) % 360) + 360) % 360 - 180; return clamp(Math.round(128 + a / 180 * 127), 1, 255); };
+const valueToAngle = v => (v - 128) / 127 * 180;
+let blackout = false, sceneLabel = "-", consoleReady = false;
 
-/* =====================================================
-   MESIN STAGE
-   ===================================================== */
+function specToDmx(spec) {
+  dmx.fill(0);
+  dmx[1] = 255; dmx[2] = dmx[3] = dmx[4] = dmx[5] = 255; dmx[6] = dmx[7] = dmx[8] = 255; dmx[11] = 128;
+  let sweep = false;
+  fixtures.forEach(f => {
+    const b = f.base, isMH = f.g.startsWith("mh");
+    let dim = 0, col = [255, 255, 255], strobe = 0, pan = 0;
+    if (spec.custom) {
+      const ang = spec.custom[f.id];
+      if (ang !== undefined) { dim = 255; col = hexRGB(spec.color || "#ffffff"); pan = angleToValue(ang); }
+    } else if (spec.state && spec.state !== "off" &&
+               !(spec.off || []).some(o => o === f.g || (o === "mh" && isMH))) {
+      dim = 255;
+      if (spec.state === "red") col = [255, 26, 16];
+      if (spec.state === "flag") col = f.n % 2 ? [255, 26, 16] : [255, 255, 255];
+      if (spec.state === "fast") strobe = 204;      // ~12 Hz
+      if (spec.state === "slow") strobe = 68;       // ~4 Hz
+      if (spec.aim === "center") pan = angleToValue(f.a);
+      else if (spec.aim === "free") { pan = angleToValue(f.baseAngle); sweep = true; }
+    }
+    dmx[b] = dim; dmx[b + 1] = col[0]; dmx[b + 2] = col[1]; dmx[b + 3] = col[2]; dmx[b + 4] = strobe; dmx[b + 5] = pan;
+  });
+  dmx[10] = sweep ? 128 : 0;
+}
+
+function renderLights() {
+  const mst = blackout ? 0 : dmx[1] / 255;
+  const grpDim = [dmx[2], dmx[3], dmx[4], dmx[5]].map(v => v / 255);
+  const gr = dmx[6] / 255, gg = dmx[7] / 255, gb = dmx[8] / 255;
+  const lenScale = .4 + 1.2 * dmx[11] / 255;
+  const mix = (base, c, d) => Math.round(base + (c - base) * d);
+  fixtures.forEach(f => {
+    const b = f.base, el = f.el;
+    const dim = dmx[b] / 255 * mst * grpDim[f.grp];
+    const r = Math.round(dmx[b + 1] * gr), g = Math.round(dmx[b + 2] * gg), bl = Math.round(dmx[b + 3] * gb);
+    el.style.setProperty("--c", `rgb(${r},${g},${bl})`);
+    el.style.setProperty("--lc", `rgb(${mix(23, r, dim)},${mix(24, g, dim)},${mix(29, bl, dim)})`);
+    el.style.setProperty("--i", dim.toFixed(3));
+
+    const sv = dmx[9] > 0 ? dmx[9] : dmx[b + 4];
+    if (sv > 0) { el.classList.add("sb"); el.style.setProperty("--sp", (1 / (sv / 255 * 15)).toFixed(3) + "s"); }
+    else el.classList.remove("sb");
+
+    const pv = dmx[b + 5];
+    if (pv === 0) {
+      el.classList.add("fwd"); el.classList.remove("free");
+    } else {
+      el.classList.remove("fwd");
+      const ang = valueToAngle(pv);
+      el.style.setProperty("--a", ang.toFixed(1) + "deg");
+      const aimed = Math.abs(ang - f.a) < 1.6;
+      el.style.setProperty("--len", ((aimed ? f.len : 40) * lenScale).toFixed(1) + "cqw");
+      if (dmx[10] > 0) {
+        el.classList.add("free");
+        el.style.setProperty("--dur", (f.dur * (1.6 - 1.2 * dmx[10] / 255)).toFixed(2) + "s");
+      } else el.classList.remove("free");
+    }
+  });
+}
+
+/* =====================================================================
+   VIDEOTRON
+   ===================================================================== */
 const els = {};
 SCREENS.forEach(id => {
-  const s = document.getElementById("screen-" + id);
+  const s = $("#screen-" + id);
   const layer = document.createElement("div");
   layer.className = "layer black";
   s.appendChild(layer);
@@ -474,19 +740,33 @@ SCREENS.forEach(id => {
   s.appendChild(tag);
   els[id] = layer;
 });
+/* overlay ProPresenter (pesan, logo, timer) di videotron tengah */
+$("#screen-center").insertAdjacentHTML("beforeend",
+  '<div class="ov"><div class="ov-logo" hidden>GPDI</div><div class="ov-timer" hidden>00:00</div><div class="ov-msg" hidden></div></div>');
 
 let timers = [];
-let strobeAllowed = false;
-let pending = null;
+let strobeAllowed = false, pendingFn = null;
+let liveRef = null, liveType = null;
+
+function fitText(rt, t) {
+  const lines = t.split("\n");
+  const longest = Math.max(...lines.map(l => l.length), 1);
+  const fs = Math.min(8, 44 / (longest * .72), 21 / (lines.length * 1.18));
+  rt.style.setProperty("--fs", fs.toFixed(2) + "cqw");
+}
 
 function applyType(layer, type) {
   layer.className = "layer";
   layer.innerHTML = "";
-  if (type === "fast" || type === "slow") {
-    layer.classList.add("fx", type);
-  } else if (type === "stripes") {
-    layer.classList.add("fx", "fast", "stripes");
-  } else {
+  if (type && typeof type === "object") {          // slide teks bebas
+    layer.classList.add("textslide");
+    layer.innerHTML = '<div class="rt"></div>';
+    const rt = $(".rt", layer); rt.textContent = type.text; fitText(rt, type.text);
+    return;
+  }
+  if (type === "fast" || type === "slow") layer.classList.add("fx", type);
+  else if (type === "stripes") layer.classList.add("fx", "fast", "stripes");
+  else {
     layer.classList.add(type);
     if (type === "standby") layer.innerHTML = "<span>STANDBY</span>";
     if (type === "sponsor") layer.innerHTML =
@@ -495,85 +775,31 @@ function applyType(layer, type) {
   }
 }
 
-function applyLights(spec) {
-  lights.forEach(el => {
-    const g = el.dataset.g, n = +el.dataset.n, isMH = g.startsWith("mh");
-    el.classList.remove("lit", "hot", "fx", "fast", "slow", "flash", "fwd", "free");
-    el.style.setProperty("--c", "#fff");
-
-    // arah dan warna ditentukan per lampu; lampu yang tidak terdaftar mati
-    if (spec.custom) {
-      const ang = spec.custom[el.dataset.id];
-      if (ang === undefined) return;
-      el.classList.add("lit");
-      if (spec.hot) el.classList.add("hot");
-      el.style.setProperty("--c", spec.color || "#ff2a2a");
-      el.style.setProperty("--a", ang + "deg");
-      el.style.setProperty("--len", "46cqw");
+/* running text: tampil satu kali, setelah selesai videotron langsung hitam */
+function startMarquee(layer) {
+  const rt = $(".rt", layer);
+  const steps = MARQUEE_LINES.slice();
+  let i = 0, h = null;
+  const show = () => {
+    if (i >= steps.length) {
+      clearInterval(h);
+      layer.className = "layer black"; layer.innerHTML = "";
       return;
     }
-
-    const off = spec.state === "off" ||
-      (spec.off || []).some(o => o === g || (o === "mh" && isMH));
-    if (off) return;
-
-    let c = "#ffffff";
-    if (spec.state === "white") el.classList.add("lit");
-    if (spec.state === "red")   { el.classList.add("lit"); c = "#ff1a10"; }
-    if (spec.state === "flag")  { el.classList.add("lit"); c = n % 2 ? "#ff1a10" : "#ffffff"; }
-    if (spec.state === "fast" || spec.state === "slow") el.classList.add("fx", spec.state);
-    el.style.setProperty("--c", c);
-
-    // arah beam
-    let aim = spec.aim;
-    if (aim === "fwd") {
-      el.classList.add("fwd");
-    } else if (aim === "free") {
-      el.classList.add("free");
-      el.style.setProperty("--a", g === "mhb" ? "180deg" : "0deg");  // bawah = ke atas, depan = ke bawah
-      el.style.setProperty("--len", "32cqw");
-    } else {   // center
-      el.style.setProperty("--a", el.dataset.a + "deg");
-      el.style.setProperty("--len", el.dataset.len + "cqw");
-    }
-  });
-}
-
-function startMarquee(layer) {
-  const rt = layer.querySelector(".rt");
-  const steps = MARQUEE_LINES.concat([""]);   // jeda singkat sebelum mengulang
-  let i = 0;
-  const show = () => {
-    const t = steps[i];
-    rt.textContent = t;
-    rt.style.setProperty("--fs", Math.min(8, 44 / (Math.max(t.length, 1) * 0.72)) + "cqw");
-    i = (i + 1) % steps.length;
+    rt.textContent = steps[i]; fitText(rt, steps[i]); i++;
   };
   show();
-  timers.push(setInterval(show, MARQUEE_MS));
+  h = setInterval(show, MARQUEE_MS);
+  timers.push(h);
 }
 
-function setMode(key) {
-  const mode = MODES[key];
-  if (!mode) return;
-
-  if (mode.strobe && !strobeAllowed) {
-    pending = key;
-    document.getElementById("warn").hidden = false;
-    document.getElementById("warnOk").focus();
-    return;
-  }
-
+function applyScreens(mode) {
   timers.forEach(clearInterval); timers = [];
   SCREENS.forEach(id => applyType(els[id], mode[id]));
-  applyLights(mode.lights);
-  document.querySelectorAll(".layer.marquee").forEach(startMarquee);
-
-  const sceneEl = document.getElementById("scene");
-
-  // strobo cepat & biasa berjalan sendiri-sendiri (layar + lampu)
+  $$(".layer.marquee").forEach(startMarquee);
+  const sceneEl = scene;
   [["fast", FAST_HZ], ["slow", SLOW_HZ]].forEach(([cls, hz]) => {
-    const targets = document.querySelectorAll(".fx." + cls);
+    const targets = $$(".layer.fx." + cls);
     if (!targets.length) return;
     let on = false;
     timers.push(setInterval(() => {
@@ -582,47 +808,354 @@ function setMode(key) {
       sceneEl.style.setProperty("--glow", on ? "rgba(255,255,255,.5)" : "transparent");
     }, 1000 / (hz * 2)));
   });
-
   const glowMap = { white: "rgba(255,255,255,.5)", red: "rgba(225,6,0,.6)", split: "rgba(225,6,0,.4)", green: "rgba(190,255,210,.5)" };
-  sceneEl.style.setProperty("--glow", glowMap[mode.center] || "transparent");
-
-  document.getElementById("modeName").textContent = key.toUpperCase() + ". " + mode.label;
-  document.querySelectorAll("#modes button").forEach(b => b.classList.toggle("active", b.dataset.key === key));
+  sceneEl.style.setProperty("--glow", glowMap[typeof mode.center === "string" ? mode.center : ""] || "transparent");
 }
 
-/* tombol di layar */
-const modesBox = document.getElementById("modes");
-["1","2","3","4","5","6","7","8","9","q","w","e"].forEach(k => {
-  const b = document.createElement("button");
-  b.type = "button"; b.dataset.key = k;
-  b.innerHTML = "<kbd>" + k.toUpperCase() + "</kbd>" + MODES[k].label;
-  b.addEventListener("click", () => setMode(k));
-  modesBox.appendChild(b);
+function guardStrobe(fn) {
+  if (strobeAllowed) return fn();
+  pendingFn = fn; $("#warn").hidden = false; $("#warnOk").focus();
+}
+$("#warnOk").addEventListener("click", () => {
+  strobeAllowed = true; $("#warn").hidden = true;
+  const f = pendingFn; pendingFn = null; if (f) f();
+});
+$("#warnNo").addEventListener("click", () => { pendingFn = null; $("#warn").hidden = true; });
+
+function setStatus(t) { $("#modeName").textContent = t; }
+
+/* cue: videotron + preset lampu (lewat DMX) */
+function setMode(key) {
+  const mode = typeof key === "string" ? MODES[key] : key;
+  if (!mode) return;
+  if (mode.strobe && !strobeAllowed) { guardStrobe(() => setMode(key)); return; }
+  stopChase(false);
+  applyScreens(mode);
+  loadScene(mode.lights, "CUE " + (typeof key === "string" ? key.toUpperCase() : "TEKS"));
+  liveRef = typeof key === "string" ? key : mode.ref; liveType = "slide";
+  setStatus((typeof key === "string" ? key.toUpperCase() + ". " : "") + mode.label);
+  if (typeof renderSlides === "function") renderSlides();
+}
+
+function loadScene(spec, label) {
+  specToDmx(spec); sceneLabel = label; renderLights(); updateConsole();
+}
+
+/* =====================================================================
+   PROPRESENTER 7
+   ===================================================================== */
+const PRES = [
+  { id: "open", name: "Pembukaan Pre Teens", color: "#2f6df4", slides: [
+      { label: "Standby", key: "1" }, { label: "Sponsor", key: "q" }, { label: "Running text", key: "e" },
+      { label: "Hijau keputihan", key: "w" }, { label: "Hitam", key: "0" } ] },
+  { id: "fx", name: "Efek Strobo", color: "#e0a82e", slides: [
+      { label: "Strobo cepat", key: "2" }, { label: "Strobo biasa", key: "3" }, { label: "Tengah strobo", key: "4" },
+      { label: "Samping & atas", key: "5" }, { label: "Garis-garis", key: "9" } ] },
+  { id: "warna", name: "Warna", color: "#e0262d", slides: [
+      { label: "Putih", key: "6" }, { label: "Merah", key: "7" }, { label: "Merah-putih", key: "8" } ] },
+  { id: "teks", name: "Teks Bebas", color: "#2fb67c", slides: [] }
+];
+let freeText = "SELAMAT DATANG\n\nPRE TEENS\nGPDI\n\nALFA OMEGA\nPALEMBANG";
+function rebuildFree() {
+  PRES.find(p => p.id === "teks").slides = freeText.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean)
+    .map((t, i) => ({ label: t.split("\n")[0], text: t, ref: "text:" + i }));
+}
+rebuildFree();
+
+const pp = { pres: "open", idx: 0 };
+const curPres = () => PRES.find(p => p.id === pp.pres);
+const textMode = s => ({ label: s.label, ref: s.ref, lights: { state: "off" },
+  top: "black", left: "black", center: { type: "text", text: s.text }, right: "black" });
+const modeOf = s => s.key ? MODES[s.key] : textMode(s);
+
+function thumb(mode, big) {
+  const cell = id => {
+    const v = mode[id];
+    const type = typeof v === "object" ? "text" : v;
+    const txt = typeof v === "object" ? esc(v.text.split("\n")[0].slice(0, 16)) : "";
+    return `<i class="b ${id === "top" ? "top" : ""} b-${type}">${txt}</i>`;
+  };
+  return `<div class="th ${big ? "big" : ""}">${cell("top")}${cell("left")}${cell("center")}${cell("right")}</div>`;
+}
+
+function renderPlaylist() {
+  $("#ppList").innerHTML = PRES.map(p =>
+    `<div class="pl-item ${p.id === pp.pres ? "on" : ""}" data-p="${p.id}"><i style="background:${p.color}"></i>${esc(p.name)}<em>${p.slides.length}</em></div>`).join("");
+}
+function renderSlides() {
+  const p = curPres();
+  const box = $("#viewShow");
+  if (!p.slides.length) { box.innerHTML = '<div class="empty">Belum ada slide. Buka tab Reflow untuk menulis teks bebas.</div>'; renderPreview(); return; }
+  box.innerHTML = p.slides.map((s, i) => {
+    const live = (s.key && s.key === liveRef) || (s.ref && s.ref === liveRef);
+    const cue = s.key ? s.key.toUpperCase() : "T" + (i + 1);
+    return `<div class="sl ${i === pp.idx ? "sel" : ""} ${live ? "live" : ""}" data-i="${i}" style="--gc:${p.color}">
+      <div class="sl-h"><b>${cue}</b><span>${esc(s.label)}</span></div>${thumb(modeOf(s))}</div>`;
+  }).join("");
+  renderPreview();
+}
+function renderPreview() {
+  const s = curPres().slides[pp.idx];
+  $("#monPrev").innerHTML = s ? thumb(modeOf(s), true) : '<div class="th"></div>';
+}
+function goSlide(i) {
+  const p = curPres(); if (!p.slides.length) return;
+  pp.idx = clamp(i, 0, p.slides.length - 1);
+  const s = p.slides[pp.idx];
+  setMode(s.key ? s.key : modeOf(s));
+  renderSlides();
+}
+
+$("#ppList").addEventListener("click", e => {
+  const it = e.target.closest(".pl-item"); if (!it) return;
+  pp.pres = it.dataset.p; pp.idx = 0; renderPlaylist(); renderSlides();
+});
+$("#viewShow").addEventListener("click", e => {
+  const sl = e.target.closest(".sl"); if (sl) goSlide(+sl.dataset.i);
+});
+$("#ppPrev").addEventListener("click", () => goSlide(pp.idx - 1));
+$("#ppNext").addEventListener("click", () => goSlide(pp.idx + 1));
+
+/* tab Show / Reflow */
+$$("#pp [data-tab]").forEach(b => b.addEventListener("click", () => {
+  $$("#pp [data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  const reflow = b.dataset.tab === "reflow";
+  $("#viewShow").hidden = reflow; $("#viewReflow").hidden = !reflow;
+  if (reflow) { $("#rfSlides").value = freeText; $("#rfLines").value = MARQUEE_LINES.join("\n"); $("#rfMs").value = MARQUEE_MS; }
+}));
+$("#rfApply").addEventListener("click", () => {
+  freeText = $("#rfSlides").value;
+  const lines = $("#rfLines").value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (lines.length) MARQUEE_LINES = lines;
+  MARQUEE_MS = clamp(+$("#rfMs").value || 800, 200, 5000);
+  rebuildFree(); renderPlaylist(); renderSlides();
+  $("#rfToast").textContent = "Tersimpan";
+  setTimeout(() => $("#rfToast").textContent = "", 1800);
 });
 
+/* media bin */
+const MEDIA = [["Hitam", "black"], ["Putih", "white"], ["Merah", "red"], ["Hijau keputihan", "green"], ["Merah-putih", "split"], ["Standby", "standby"]];
+$("#binTiles").innerHTML = MEDIA.map(([n, t]) =>
+  `<div class="tile" data-t="${t}"><i class="b-${t}"></i>${n}</div>`).join("");
+$("#binTiles").addEventListener("click", e => {
+  const t = e.target.closest(".tile"); if (!t) return;
+  applyScreens({ top: t.dataset.t, left: t.dataset.t, center: t.dataset.t, right: t.dataset.t });
+  liveRef = "media:" + t.dataset.t; liveType = "media";
+  setStatus("Media: " + t.textContent.trim()); renderSlides();
+});
+
+/* clear group */
+function clearScreens() {
+  applyScreens({ top: "black", left: "black", center: "black", right: "black" });
+  liveRef = null; liveType = null; setStatus("Clear"); renderSlides();
+}
+function clearMsg() { $(".ov-msg").hidden = true; }
+function clearProps() { $(".ov-logo").hidden = true; stopTimer(); $(".ov-timer").hidden = true; }
+$$("#pp [data-clr]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.clr;
+  if (k === "all") { clearScreens(); clearMsg(); clearProps(); }
+  if (k === "slide" && liveType === "slide") clearScreens();
+  if (k === "media" && liveType === "media") clearScreens();
+  if (k === "props") clearProps();
+  if (k === "msg") clearMsg();
+}));
+
+/* messages, props, timer */
+$("#msgShow").addEventListener("click", () => {
+  const t = $("#msgText").value.trim(); if (!t) return;
+  const m = $(".ov-msg"); m.textContent = t; m.hidden = false;
+});
+$("#msgHide").addEventListener("click", clearMsg);
+$("#logoToggle").addEventListener("click", () => { const l = $(".ov-logo"); l.hidden = !l.hidden; });
+let tm = { sec: 0, h: null };
+const drawTimer = () => { $(".ov-timer").textContent = pad(Math.floor(tm.sec / 60)) + ":" + pad(tm.sec % 60); };
+function stopTimer() { clearInterval(tm.h); tm.h = null; }
+$("#tmStart").addEventListener("click", () => {
+  stopTimer();
+  tm.sec = clamp(+$("#tmMin").value || 0, 0, 99) * 60 + clamp(+$("#tmSec").value || 0, 0, 59);
+  $(".ov-timer").hidden = false; drawTimer();
+  tm.h = setInterval(() => { if (tm.sec > 0) { tm.sec--; drawTimer(); } else stopTimer(); }, 1000);
+});
+$("#tmStop").addEventListener("click", stopTimer);
+
+/* =====================================================================
+   MIXER DMX 240 (interaktif)
+   ===================================================================== */
+const BANKS = 15;
+let bank = 0, manual = false, chaseTimer = null, chaseDef = -1, chaseMs = 900;
+const SCENE_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "q", "w", "e"];
+const CHASES = [{ name: "CHASE 1", keys: ["6", "7", "8"] }, { name: "CHASE 2", keys: ["2", "3", "4", "5"] }];
+const GLOBAL_LBL = ["MASTER", "PARLED", "COB", "MH BWH", "MH DPN", "R", "G", "B", "STROBO", "SWEEP", "PANJANG"];
+const FN = ["DIM", "R", "G", "B", "STB", "PAN"];
+const isStrobeCh = ch => ch === 9 || (ch >= 17 && ch <= 238 && (ch - 17) % 6 === 4);
+
+function chInfo(ch) {
+  if (ch <= 16) return { id: ch <= 11 ? "GLB" : "-", fn: GLOBAL_LBL[ch - 1] || "-" };
+  if (ch <= 238) { const k = ch - 17; return { id: fixtures[Math.floor(k / 6)].id, fn: FN[k % 6] }; }
+  return { id: "-", fn: "-" };
+}
+
+function setChannel(ch, v) {
+  if (isStrobeCh(ch) && v > 0 && !strobeAllowed) { guardStrobe(() => setChannel(ch, v)); return; }
+  dmx[ch] = v; manual = true; sceneLabel = "MANUAL";
+  stopChase(false); renderLights(); updateConsole();
+}
+
+function createFader(cfg) {
+  const el = document.createElement("div"); el.className = "fd";
+  el.innerHTML = '<div class="fd-id"></div><div class="fd-fn"></div><div class="fd-track" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="255"><div class="fd-cap"></div></div><div class="fd-ch"></div><div class="fd-val"></div>';
+  const track = $(".fd-track", el);
+  const set = v => cfg.set(clamp(Math.round(v), 0, 255));
+  const fromEvent = e => {
+    const r = track.getBoundingClientRect();
+    set(clamp(1 - (e.clientY - r.top - 9) / (r.height - 18), 0, 1) * 255);
+  };
+  let drag = false;
+  track.addEventListener("pointerdown", e => { drag = true; track.setPointerCapture(e.pointerId); fromEvent(e); });
+  track.addEventListener("pointermove", e => { if (drag) fromEvent(e); });
+  const end = () => { drag = false; };
+  track.addEventListener("pointerup", end); track.addEventListener("pointercancel", end);
+  track.addEventListener("keydown", e => {
+    const v = cfg.get();
+    if (e.key === "ArrowUp") { set(v + 8); e.preventDefault(); }
+    else if (e.key === "ArrowDown") { set(v - 8); e.preventDefault(); }
+    else if (e.key === "Home") set(0); else if (e.key === "End") set(255);
+  });
+  const update = () => {
+    const v = cfg.get();
+    el.style.setProperty("--p", v / 255);
+    $(".fd-id", el).textContent = cfg.id ? cfg.id() : "";
+    $(".fd-fn", el).textContent = cfg.fn ? cfg.fn() : "";
+    $(".fd-ch", el).textContent = cfg.ch ? cfg.ch() : "";
+    $(".fd-val", el).textContent = v;
+    track.setAttribute("aria-valuenow", v);
+  };
+  return { el, update };
+}
+
+/* 16 fader channel */
+const bankFaders = [];
+for (let i = 0; i < 16; i++) {
+  const chOf = () => bank * 16 + 1 + i;
+  const f = createFader({
+    get: () => dmx[chOf()], set: v => setChannel(chOf(), v),
+    id: () => chInfo(chOf()).id, fn: () => chInfo(chOf()).fn, ch: () => pad(chOf(), 3)
+  });
+  bankFaders.push(f); $("#faders").appendChild(f.el);
+}
+/* master & kecepatan chase */
+const masterFader = createFader({ get: () => dmx[1], set: v => setChannel(1, v), id: () => "MASTER", fn: () => "CH 001", ch: () => "", });
+const speedFader = createFader({ get: () => Math.round((1 - (chaseMs - 200) / 2800) * 255),
+  set: v => { chaseMs = Math.round(3000 - 2800 * v / 255); if (chaseTimer) startChase(chaseDef, true); updateConsole(); },
+  id: () => "SPEED", fn: () => "CHASE", ch: () => "" });
+$("#spd").append(masterFader.el, speedFader.el);
+
+/* tombol scene */
+$("#sgrid").innerHTML = SCENE_KEYS.map((k, i) => `<button type="button" class="kb" data-s="${k}" title="${MODES[k].label}">S${i + 1}</button>`).join("");
+$("#sgrid").addEventListener("click", e => {
+  const b = e.target.closest(".kb"); if (!b) return;
+  const k = b.dataset.s, spec = MODES[k].lights;
+  const run = () => { stopChase(false); manual = false; loadScene(spec, "SCENE " + pad(SCENE_KEYS.indexOf(k) + 1)); };
+  (spec.state === "fast" || spec.state === "slow") ? guardStrobe(run) : run();
+});
+/* chase */
+$("#chases").innerHTML = CHASES.map((c, i) => `<button type="button" class="kb" data-c="${i}">${c.name}</button>`).join("");
+$("#chases").addEventListener("click", e => {
+  const b = e.target.closest(".kb"); if (!b) return;
+  const i = +b.dataset.c;
+  if (chaseDef === i && chaseTimer) { stopChase(true); return; }
+  const needs = CHASES[i].keys.some(k => ["fast", "slow"].includes(MODES[k].lights.state));
+  needs ? guardStrobe(() => startChase(i)) : startChase(i);
+});
+function startChase(i, keepStep) {
+  clearInterval(chaseTimer); chaseDef = i;
+  let n = keepStep ? (startChase.n || 0) : 0;
+  const step = () => {
+    const k = CHASES[i].keys[n % CHASES[i].keys.length];
+    manual = false; loadScene(MODES[k].lights, CHASES[i].name); startChase.n = ++n;
+  };
+  step(); chaseTimer = setInterval(step, chaseMs); updateConsole();
+}
+function stopChase(ui) { clearInterval(chaseTimer); chaseTimer = null; chaseDef = -1; if (ui) updateConsole(); }
+
+$("#blackout").addEventListener("click", () => { blackout = !blackout; renderLights(); updateConsole(); });
+
+/* bank */
+$("#bkPrev").addEventListener("click", () => { bank = (bank + BANKS - 1) % BANKS; updateConsole(); });
+$("#bkNext").addEventListener("click", () => { bank = (bank + 1) % BANKS; updateConsole(); });
+$$("#bankbar [data-jump]").forEach(b => b.addEventListener("click", () => { bank = +b.dataset.jump; updateConsole(); }));
+
+function updateConsole() {
+  if (!consoleReady) return;
+  bankFaders.forEach(f => f.update()); masterFader.update(); speedFader.update();
+  const first = bank * 16 + 1;
+  $("#bkNum").textContent = `BANK ${pad(bank + 1)}/${BANKS}`;
+  $("#lcd").textContent =
+    `BANK ${pad(bank + 1)}/${BANKS}   CH ${pad(first, 3)}-${pad(first + 15, 3)}\n` +
+    `MASTER ${Math.round(dmx[1] / 255 * 100)}%   ${blackout ? "** BLACKOUT **" : sceneLabel}\n` +
+    `SWEEP ${dmx[10] ? "ON " : "OFF"}   STROBO ${dmx[9] ? "GLOBAL" : "PER LAMPU"}`;
+  $$("#sgrid .kb").forEach(b => b.classList.toggle("act", !manual && !chaseTimer && sceneLabel === "SCENE " + pad(SCENE_KEYS.indexOf(b.dataset.s) + 1)));
+  $$("#chases .kb").forEach((b, i) => b.classList.toggle("act", !!chaseTimer && chaseDef === i));
+  $("#blackout").classList.toggle("act", blackout);
+}
+
+/* =====================================================================
+   CERMIN (monitor live ProPresenter + monitor panggung mini)
+   ===================================================================== */
+function stripIds(n) { n.removeAttribute("id"); n.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); }
+function syncNode(s, d) {
+  if (d.className !== s.className) d.className = s.className;
+  const st = s.getAttribute("style") || "";
+  if ((d.getAttribute("style") || "") !== st) d.setAttribute("style", st);
+  const sc = s.children, dc = d.children;
+  if (sc.length !== dc.length) { d.innerHTML = s.innerHTML; stripIds(d); return; }
+  if (!sc.length) { if (d.textContent !== s.textContent) d.textContent = s.textContent; return; }
+  for (let i = 0; i < sc.length; i++) syncNode(sc[i], dc[i]);
+}
+function makeMirror(host, sources) {
+  const pairs = sources.map(src => { const c = src.cloneNode(true); stripIds(c); host.appendChild(c); return [src, c]; });
+  return () => pairs.forEach(([s, d]) => syncNode(s, d));
+}
+const tickLive = makeMirror($("#monLive"), $$(".screen", scene));
+const tickMini = makeMirror($("#miniBody"), [scene]);
+let miniOpen = false, miniDismissed = false;
+setInterval(() => { tickLive(); if (miniOpen) tickMini(); }, 80);
+
+new IntersectionObserver(([en]) => {
+  miniOpen = !en.isIntersecting && !miniDismissed;
+  $("#mini").hidden = !miniOpen;
+  if (en.isIntersecting) miniDismissed = false;
+}, { threshold: .2 }).observe($("#stageSec"));
+$("#miniClose").addEventListener("click", () => { miniDismissed = true; miniOpen = false; $("#mini").hidden = true; });
+
+/* =====================================================================
+   NAVIGASI & PINTASAN
+   ===================================================================== */
 function toggleNum() { scene.classList.toggle("show-num"); }
 function toggleFs() {
   if (document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen?.();
 }
+$("#fsBtn").addEventListener("click", toggleFs);
+$("#numBtn").addEventListener("click", toggleNum);
+$("#goStage").addEventListener("click", () => $("#stageSec").scrollIntoView());
+$("#backStage").addEventListener("click", () => $("#stageSec").scrollIntoView());
+$("#goControl").addEventListener("click", () => $("#control").scrollIntoView());
 
 document.addEventListener("keydown", e => {
-  if (e.repeat) return;
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest("input, textarea, [contenteditable]")) return;
   const k = e.key.toLowerCase();
   if (MODES[k]) setMode(k);
   else if (k === "f") toggleFs();
   else if (k === "n") toggleNum();
 });
-document.getElementById("fsBtn").addEventListener("click", toggleFs);
-document.getElementById("numBtn").addEventListener("click", toggleNum);
 
-document.getElementById("warnOk").addEventListener("click", () => {
-  strobeAllowed = true;
-  document.getElementById("warn").hidden = true;
-  if (pending) setMode(pending);
-  pending = null;
-});
-
+/* =====================================================================
+   MULAI
+   ===================================================================== */
+renderPlaylist(); renderSlides();
+consoleReady = true;
 setMode("1");
 </script>
 </body>
