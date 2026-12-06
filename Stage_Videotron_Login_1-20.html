@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Videotron Control Room — Stage & Control</title>
+<style>
+  :root{
+    --bg:#0d0f12; --panel:#15181d; --panel-2:#1b1f26; --panel-3:#22272f;
+    --line:#2c323c; --txt:#e8ebf0; --txt-dim:#8b95a5;
+    --accent:#00e0a4; --accent-2:#ff2d75; --warn:#ffb020;
+    --danger:#ff4d4d; --blue:#3d9bff;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:13px;overflow:hidden;}
+  button{font-family:inherit;cursor:pointer;}
+  input,select,textarea{font-family:inherit;}
+
+  /* ============ LOGIN ============ */
+  #loginScreen{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1a2029 0%,#080a0d 70%);}
+  .login-box{width:420px;max-width:92vw;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+  .login-box h1{font-size:19px;margin:0 0 4px;letter-spacing:.5px;}
+  .login-box h1 span{color:var(--accent);}
+  .login-box p.sub{color:var(--txt-dim);margin:0 0 20px;font-size:12px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--txt-dim);margin-bottom:6px;}
+  .field input,.field select{width:100%;padding:10px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--txt);font-size:13px;outline:none;}
+  .field input:focus,.field select:focus{border-color:var(--accent);}
+  .mode-row{display:flex;gap:10px;margin-bottom:16px;}
+  .mode-btn{flex:1;padding:12px 8px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);color:var(--txt-dim);font-size:12px;font-weight:600;letter-spacing:.5px;transition:.15s;}
+  .mode-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,224,164,.08);}
+  .btn-primary{width:100%;padding:12px;border-radius:10px;border:none;background:var(--accent);color:#04110d;font-weight:700;font-size:13px;letter-spacing:.5px;}
+  .btn-primary:hover{filter:brightness(1.1);}
+  .login-err{color:var(--danger);font-size:12px;min-height:16px;margin-top:10px;}
+
+  /* ============ SHELL ============ */
+  #app{display:none;height:100vh;flex-direction:column;}
+  #app.on{display:flex;}
+  .topbar{height:46px;flex:0 0 46px;display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);}
+  .topbar .logo{font-weight:700;letter-spacing:1px;font-size:13px;}
+  .topbar .logo span{color:var(--accent);}
+  .badge-mode{font-size:10px;padding:3px 8px;border-radius:20px;background:rgba(0,224,164,.12);color:var(--accent);border:1px solid rgba(0,224,164,.35);letter-spacing:1px;text-transform:uppercase;}
+  .badge-mode.stage{background:rgba(255,176,32,.12);color:var(--warn);border-color:rgba(255,176,32,.35);}
+  .topbar .spacer{flex:1;}
+  .topbar .clock{font-variant-numeric:tabular-nums;color:var(--txt-dim);font-size:12px;}
+  .topbar .user{color:var(--txt-dim);font-size:12px;}
+  .topbar button.logout{background:transparent;border:1px solid var(--line);color:var(--txt-dim);padding:6px 12px;border-radius:7px;font-size:11px;}
+  .topbar button.logout:hover{border-color:var(--danger);color:var(--danger);}
+
+  .workspace{flex:1;display:grid;grid-template-columns:230px 1fr 330px;gap:8px;padding:8px;min-height:0;}
+  .col{display:flex;flex-direction:column;gap:8px;min-height:0;}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+  .panel-head{flex:0 0 30px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--panel-2);border-bottom:1px solid var(--line);font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--txt-dim);font-weight:600;}
+  .panel-head .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  .panel-head .dot.pink{background:var(--accent-2);}
+  .panel-head .dot.blue{background:var(--blue);}
+  .panel-head .dot.warn{background:var(--warn);}
+  .panel-head .right{margin-left:auto;display:flex;gap:6px;align-items:center;}
+  .panel-head button.mini{background:var(--panel-3);border:1px solid var(--line);color:var(--txt);border-radius:5px;font-size:10px;padding:2px 7px;}
+  .panel-head button.mini:hover{border-color:var(--accent);color:var(--accent);}
+  .panel-body{flex:1;overflow-y:auto;min-height:0;}
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-track{background:var(--panel);}
+  ::-webkit-scrollbar-thumb{background:#333b47;border-radius:5px;}
+  ::-webkit-scrollbar-thumb:hover{background:#46505f;}
+
+  /* ============ PLAYLIST ============ */
+  .pl-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #1f242b;font-size:12px;cursor:pointer;}
+  .pl-item:hover{background:var(--panel-2);}
+  .pl-item.active{background:rgba(0,224,164,.1);border-left:3px solid var(--accent);}
+  .pl-item .num{color:var(--txt-dim);font-size:10px;width:18px;flex:0 0 18px;}
+  .pl-item .title{flex:1;outline:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pl-item .title:focus{background:var(--panel-3);border-radius:4px;padding:2px 4px;}
+  .pl-item .del{color:var(--txt-dim);opacity:0;font-size:11px;}
+  .pl-item:hover .del{opacity:1;}
+  .pl-item .del:hover{color:var(--danger);}
+  .pl-add{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);background:var(--panel-2);}
+  .pl-add input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px;font-size:11px;outline:none;}
+  .pl-add input:focus{border-color:var(--accent);}
+  .pl-add button{background:var(--accent);border:none;color:#04110d;border-radius:6px;padding:0 10px;font-weight:700;font-size:14px;}
+
+  /* ============ BACKGROUND ============ */
+  .bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;}
+  .bg-swatch{height:44px;border-radius:7px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center;}
+  .bg-swatch.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,224,164,.25);}
+  .bg-swatch span{position:absolute;bottom:3px;left:5px;font-size:9px;color:#fff;text-shadow:0 1px 3px #000;letter-spacing:.3px;}
+  .bg-upload{margin:0 8px 8px;padding:8px;border:1px dashed var(--line);border-radius:7px;text-align:center;color:var(--txt-dim);font-size:11px;cursor:pointer;}
+  .bg-upload:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ============ SEARCH ============ */
+  .search-wrap{padding:8px;}
+  .search-wrap input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 9px;font-size:12px;outline:none;}
+  .search-wrap input:focus{border-color:var(--accent);}
+  .search-result{padding:6px 10px;font-size:11px;border-bottom:1px solid #1f242b;cursor:pointer;display:flex;justify-content:space-between;gap:6px;}
+  .search-result:hover{background:var(--panel-2);}
+  .search-result .tag{color:var(--txt-dim);font-size:9px;text-transform:uppercase;}
+
+  /* ============ CLIPS ============ */
+  .clip-row{display:flex;gap:6px;padding:8px;overflow-x:auto;}
+  .clip{flex:0 0 150px;height:74px;border-radius:7px;background:var(--panel-3);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:7px 9px;font-size:11px;cursor:pointer;position:relative;transition:.12s;}
+  .clip:hover{border-color:#4a5563;}
+  .clip.active{border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(255,45,117,.2);}
+  .clip .c-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .clip .c-meta{color:var(--txt-dim);font-size:9px;display:flex;justify-content:space-between;}
+  .clip .c-bar{height:3px;border-radius:2px;background:var(--accent-2);opacity:.7;}
+  .clip .c-del{position:absolute;top:3px;right:5px;font-size:10px;color:var(--txt-dim);opacity:0;}
+  .clip:hover .c-del{opacity:1;}
+  .clip .c-del:hover{color:var(--danger);}
+  .clip.empty{border-style:dashed;color:var(--txt-dim);align-items:center;justify-content:center;background:transparent;}
+
+  /* ============ DMX ============ */
+  .dmx-toolbar{display:flex;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--panel-2);flex-wrap:wrap;}
+  .dmx-toolbar button{background:var(--panel-3);border:1px solid var(--line);color:var(--txt);border-radius:5px;font-size:10px;padding:4px 9px;}
+  .dmx-toolbar button:hover{border-color:var(--accent);color:var(--accent);}
+  .dmx-toolbar .sep{width:1px;height:16px;background:var(--line);margin:0 3px;}
+  .dmx-toolbar .lbl{font-size:10px;color:var(--txt-dim);text-transform:uppercase;letter-spacing:1px;}
+  .dmx-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;padding:8px;}
+  .dmx-cell{position:relative;height:34px;border-radius:4px;background:#12161b;border:1px solid #232a33;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:ns-resize;user-select:none;overflow:hidden;}
+  .dmx-cell .fill{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,rgba(0,224,164,.55),rgba(0,224,164,.15));pointer-events:none;}
+  .dmx-cell .ch{font-size:8px;color:var(--txt-dim);position:relative;z-index:1;}
+  .dmx-cell .val{font-size:10px;font-weight:700;position:relative;z-index:1;}
+  .dmx-cell.nonzero{border-color:rgba(0,224,164,.45);}
+  .dmx-cell.sel{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn);}
+
+  /* ============ OUTPUT ============ */
+  .output-screen{aspect-ratio:16/9;background:#000;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .output-screen .bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;transition:background .3s;}
+  .output-screen .txt-layer{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-size:clamp(10px,2.2vw,22px);font-weight:700;color:#fff;text-shadow:0 2px 8px #000;padding:0 10px;}
+  .output-screen .free-layer{position:absolute;top:10%;left:0;right:0;text-align:center;font-size:clamp(9px,1.6vw,16px);color:#fff;text-shadow:0 2px 6px #000;}
+  .output-screen .badge-live{position:absolute;top:6px;left:6px;font-size:8px;letter-spacing:1px;background:rgba(255,45,117,.85);padding:2px 6px;border-radius:3px;font-weight:700;}
+  .output-screen .res{position:absolute;bottom:4px;right:6px;font-size:8px;color:#8b95a5;}
+
+  /* ============ MANUAL / CHASE / SCENE ============ */
+  .manual-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px;}
+  .manual-btn{height:38px;border-radius:6px;background:var(--panel-3);border:1px solid var(--line);color:var(--txt);font-size:13px;font-weight:700;transition:.1s;}
+  .manual-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .manual-btn:active,.manual-btn.pressed{background:var(--accent);color:#04110d;border-color:var(--accent);}
+  .manual-btn small{display:block;font-size:8px;font-weight:400;color:var(--txt-dim);}
+  .manual-btn.pressed small{color:#04110d;}
+  .chase-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px;}
+  .chase-btn{height:34px;border-radius:6px;background:var(--panel-3);border:1px solid var(--line);color:var(--txt);font-size:11px;font-weight:600;}
+  .chase-btn:hover{border-color:var(--accent-2);color:var(--accent-2);}
+  .chase-btn.active{background:var(--accent-2);border-color:var(--accent-2);color:#fff;}
+  .scene-list{padding:0 8px 8px;}
+  .scene-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-size:11px;cursor:pointer;border:1px solid transparent;}
+  .scene-row:hover{background:var(--panel-2);}
+  .scene-row.active{border-color:var(--accent);background:rgba(0,224,164,.08);}
+  .scene-row .s-num{width:20px;height:20px;border-radius:4px;background:var(--panel-3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+  .scene-row .s-name{flex:1;}
+
+  /* ============ TOAST ============ */
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel-3);border:1px solid var(--accent);color:var(--txt);padding:9px 18px;border-radius:8px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:1000;}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+  .stage-lock{opacity:.45;pointer-events:none;filter:grayscale(.4);}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h1>VIDEOTRON <span>CONTROL</span></h1>
+    <p class="sub">Pilih mode akses, nomor perangkat 1–20, lalu masukkan password.</p>
+    <div class="mode-row">
+      <button class="mode-btn active" data-mode="control">CONTROL</button>
+      <button class="mode-btn" data-mode="stage">STAGE</button>
+    </div>
+    <div class="field">
+      <label>Nomor Perangkat</label>
+      <select id="phoneSelect" aria-label="Nomor perangkat"></select>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="passInput" placeholder="••••••••" autocomplete="off">
+    </div>
+    <button class="btn-primary" id="loginBtn">MASUK</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <div class="topbar">
+    <div class="logo">VIDEOTRON <span>CONTROL</span></div>
+    <div class="badge-mode" id="modeBadge">CONTROL</div>
+    <div class="spacer"></div>
+    <div class="user" id="userLabel">—</div>
+    <div class="clock" id="clock">--:--:--</div>
+    <button class="logout" id="logoutBtn">KELUAR</button>
+  </div>
+
+  <div class="workspace">
+    <!-- KIRI -->
+    <div class="col">
+      <div class="panel" style="flex:1.4;">
+        <div class="panel-head"><span class="dot"></span>Playlist</div>
+        <div class="panel-body" id="playlistBody"></div>
+        <div class="pl-add">
+          <input id="plInput" placeholder="Judul lagu baru…">
+          <button id="plAddBtn">+</button>
+        </div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-head"><span class="dot pink"></span>Background</div>
+        <div class="panel-body">
+          <div class="bg-grid" id="bgGrid"></div>
+          <div class="bg-upload" id="bgUpload">+ Upload gambar</div>
+          <input type="file" id="bgFile" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-head"><span class="dot blue"></span>Search</div>
+        <div class="panel-body">
+          <div class="search-wrap"><input id="searchInput" placeholder="Cari scene, lagu, chase…"></div>
+          <div id="searchResults"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TENGAH -->
+    <div class="col">
+      <div class="panel" style="flex:0 0 auto;">
+        <div class="panel-head"><span class="dot pink"></span>Announcements / Teks Lirik
+          <div class="right"><button class="mini" data-addclip="lyric">+ Klip</button></div>
+        </div>
+        <div class="clip-row" id="lyricRow"></div>
+      </div>
+      <div class="panel" style="flex:0 0 auto;">
+        <div class="panel-head"><span class="dot warn"></span>Countdown
+          <div class="right"><button class="mini" data-addclip="countdown">+ Klip</button></div>
+        </div>
+        <div class="clip-row" id="countdownRow"></div>
+      </div>
+      <div class="panel" style="flex:0 0 auto;">
+        <div class="panel-head"><span class="dot"></span>Background Clips
+          <div class="right"><button class="mini" data-addclip="bg">+ Klip</button></div>
+        </div>
+        <div class="clip-row" id="bgRow"></div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-head"><span class="dot warn"></span>Area DMX — 512 Channel</div>
+        <div class="dmx-toolbar">
+          <span class="lbl">Ch</span>
+          <button id="dmxAllZero">Semua 0</button>
+          <button id="dmxAllFull">Semua 255</button>
+          <div class="sep"></div>
+          <span class="lbl">Preset</span>
+          <button data-dmxpreset="warm">Warm</button>
+          <button data-dmxpreset="cool">Cool</button>
+          <button data-dmxpreset="rainbow">Rainbow</button>
+          <button data-dmxpreset="pulse">Pulse</button>
+          <div class="sep"></div>
+          <span class="lbl" id="dmxSelLabel">Sel: —</span>
+        </div>
+        <div class="panel-body"><div class="dmx-grid" id="dmxGrid"></div></div>
+      </div>
+    </div>
+
+    <!-- KANAN -->
+    <div class="col">
+      <div class="panel" style="flex:0 0 auto;">
+        <div class="panel-head"><span class="dot pink"></span>Layar Output
+          <div class="right"><button class="mini" id="openOutput">Buka</button></div>
+        </div>
+        <div class="output-screen" id="outputScreen">
+          <div class="bg-layer" id="outBg"></div>
+          <div class="free-layer" id="outFree"></div>
+          <div class="txt-layer" id="outText"></div>
+          <div class="badge-live">LIVE</div>
+          <div class="res">1920 × 1080</div>
+        </div>
+      </div>
+      <div class="panel" style="flex:0 0 auto;">
+        <div class="panel-head"><span class="dot"></span>Tombol Manual</div>
+        <div class="manual-grid" id="manualGrid"></div>
+      </div>
+      <div class="panel" style="flex:0 0 auto;">
+        <div class="panel-head"><span class="dot warn"></span>Chase</div>
+        <div class="chase-grid" id="chaseGrid"></div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-head"><span class="dot blue"></span>Scene</div>
+        <div class="panel-body"><div class="scene-list" id="sceneList"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   STATE
+   ========================================================= */
+const state = {
+  mode: 'control',
+  user: null,
+  playlist: [
+    { title: 'Lagu Pembuka', active: false },
+    { title: 'Teks / Lirik 01', active: false },
+    { title: 'Teks / Lirik 02', active: false },
+    { title: 'Interlude', active: false },
+    { title: 'Lagu Penutup', active: false }
+  ],
+  lyricClips: [
+    { title: 'Lirik Bait 1', dur: '00:12' },
+    { title: 'Lirik Reff', dur: '00:18' },
+    { title: 'Lirik Bridge', dur: '00:10' }
+  ],
+  countdownClips: [
+    { title: 'Countdown 10s', dur: '00:10' },
+    { title: 'Countdown 60s', dur: '01:00' }
+  ],
+  bgClips: [
+    { title: 'Background Gelap', dur: '—' },
+    { title: 'Background Neon', dur: '—' },
+    { title: 'Background Partikel', dur: '—' }
+  ],
+  dmx: new Array(512).fill(0),
+  selectedChannel: null,
+  activeScene: 0,
+  activeChase: null,
+  freeText: '',
+  runningText: '',
+  bgColor: '#101820',
+  chaseTimer: null
+};
+
+const DEVICE_NUMBERS = Array.from({ length: 20 }, (_, i) => String(i + 1));
+const LOGIN_PASSWORD = '2708';
+
+const SCENES = [
+  { name: 'Opening — Warm', dmx: 'warm' },
+  { name: 'Verse — Cool', dmx: 'cool' },
+  { name: 'Chorus — Rainbow', dmx: 'rainbow' },
+  { name: 'Bridge — Pulse', dmx: 'pulse' },
+  { name: 'Closing — Blackout', dmx: 'blackout' }
+];
+
+const CHASES = ['Chase 1','Chase 2','Chase 3','Chase 4','Chase 5','Chase 6'];
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+const phoneSelect = document.getElementById('phoneSelect');
+DEVICE_NUMBERS.forEach(number => {
+  const opt = document.createElement('option');
+  opt.value = number;
+  opt.textContent = number;
+  phoneSelect.appendChild(opt);
+});
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.mode = btn.dataset.mode;
+  });
+});
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const deviceNumber = phoneSelect.value;
+  const pass = document.getElementById('passInput').value;
+  const err = document.getElementById('loginErr');
+
+  if (pass !== LOGIN_PASSWORD) {
+    err.textContent = 'Password salah.';
+    return;
+  }
+  err.textContent = '';
+  state.user = deviceNumber;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').classList.add('on');
+
+  const badge = document.getElementById('modeBadge');
+  badge.textContent = state.mode.toUpperCase();
+  badge.classList.toggle('stage', state.mode === 'stage');
+  document.getElementById('userLabel').textContent = 'Perangkat ' + deviceNumber;
+
+  if (state.mode === 'stage') {
+    document.querySelectorAll('.dmx-toolbar, #dmxGrid, .pl-add, .bg-upload').forEach(el => {
+      el.classList.add('stage-lock');
+    });
+  }
+  initApp();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => location.reload());
+
+/* =========================================================
+   CLOCK + TOAST
+   ========================================================= */
+setInterval(() => {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString('id-ID', { hour12: false });
+}, 1000);
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 1600);
+}
+
+/* =========================================================
+   PLAYLIST
+   ========================================================= */
+function renderPlaylist() {
+  const body = document.getElementById('playlistBody');
+  body.innerHTML = '';
+  state.playlist.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'pl-item' + (item.active ? ' active' : '');
+    row.innerHTML =
+      '<span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="title" contenteditable="true"></span>' +
+      '<span class="del">✕</span>';
+    row.querySelector('.title').textContent = item.title;
+    row.querySelector('.title').addEventListener('input', e => {
+      state.playlist[i].title = e.target.textContent;
+    });
+    row.querySelector('.title').addEventListener('click', e => e.stopPropagation());
+    row.querySelector('.del').addEventListener('click', e => {
+      e.stopPropagation();
+      state.playlist.splice(i, 1);
+      renderPlaylist();
+    });
+    row.addEventListener('click', () => {
+      state.playlist.forEach(p => p.active = false);
+      state.playlist[i].active = true;
+      state.runningText = state.playlist[i].title;
+      renderPlaylist();
+      updateOutput();
+      toast('Playlist: ' + state.playlist[i].title);
+    });
+    body.appendChild(row);
+  });
+}
+
+document.getElementById('plAddBtn').addEventListener('click', () => {
+  const input = document.getElementById('plInput');
+  const v = input.value.trim();
+  if (!v) return;
+  state.playlist.push({ title: v, active: false });
+  input.value = '';
+  renderPlaylist();
+});
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+const BG_PRESETS = [
+  { name: 'Gelap', color: '#101820' },
+  { name: 'Neon', color: '#1a0033' },
+  { name: 'Merah', color: '#2a0a0a' },
+  { name: 'Biru', color: '#0a1a2a' },
+  { name: 'Hijau', color: '#0a2a1a' },
+  { name: 'Ungu', color: '#1f0f2f' }
+];
+
+function renderBgGrid() {
+  const grid = document.getElementById('bgGrid');
+  grid.innerHTML = '';
+  BG_PRESETS.forEach(bg => {
+    const el = document.createElement('div');
+    el.className = 'bg-swatch' + (state.bgColor === bg.color ? ' active' : '');
+    el.style.background = bg.color;
+    el.innerHTML = '<span>' + bg.name + '</span>';
+    el.addEventListener('click', () => {
+      state.bgColor = bg.color;
+      renderBgGrid();
+      updateOutput();
+    });
+    grid.appendChild(el);
+  });
+}
+
+document.getElementById('bgUpload').addEventListener('click', () => {
+  document.getElementById('bgFile').click();
+});
+
+document.getElementById('bgFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    state.bgColor = 'url(' + ev.target.result + ')';
+    BG_PRESETS.unshift({ name: 'Upload', color: state.bgColor });
+    renderBgGrid();
+    updateOutput();
+    toast('Background diupload');
+  };
+  reader.readAsDataURL(file);
+});
+
+/* =========================================================
+   CLIPS
+   ========================================================= */
+const CLIP_MAP = {
+  lyric: { key: 'lyricClips', row: 'lyricRow', type: 'Lirik' },
+  countdown: { key: 'countdownClips', row: 'countdownRow', type: 'Countdown' },
+  bg: { key: 'bgClips', row: 'bgRow', type: 'Background' }
+};
+
+function renderClips() {
+  Object.keys(CLIP_MAP).forEach(k => {
+    const cfg = CLIP_MAP[k];
+
+    const list = state[cfg.key];
+    const row = document.getElementById(cfg.row);
+    row.innerHTML = '';
+
+    list.forEach((clip, i) => {
+      const el = document.createElement('div');
+      el.className = 'clip';
+      el.innerHTML =
+        '<div class="c-title"></div>' +
+        '<div class="c-bar"></div>' +
+        '<div class="c-meta"><span>' + cfg.type + '</span><span class="dur"></span></div>' +
+        '<span class="c-del">✕</span>';
+      el.querySelector('.c-title').textContent = clip.title;
+      el.querySelector('.dur').textContent = clip.dur || '—';
+
+      el.querySelector('.c-del').addEventListener('click', e => {
+        e.stopPropagation();
+        list.splice(i, 1);
+        renderClips();
+      });
+
+      el.addEventListener('click', () => {
+        row.querySelectorAll('.clip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        if (k === 'countdown') {
+          startCountdown(clip.dur);
+        } else {
+          state.runningText = clip.title;
+          updateOutput();
+          toast(cfg.type + ': ' + clip.title);
+        }
+      });
+
+      row.appendChild(el);
+    });
+
+    const add = document.createElement('div');
+    add.className = 'clip empty';
+    add.textContent = '+ Klip baru';
+    add.addEventListener('click', () => {
+      const title = prompt('Judul klip ' + cfg.type + ':');
+      if (!title) return;
+      const dur = k === 'countdown' ? (prompt('Durasi (mm:ss):', '00:10') || '00:10') : '—';
+      list.push({ title: title, dur: dur });
+      renderClips();
+    });
+    row.appendChild(add);
+  });
+}
+
+document.querySelectorAll('[data-addclip]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.addclip;
+    const cfg = CLIP_MAP[k];
+    const title = prompt('Judul klip ' + cfg.type + ':');
+    if (!title) return;
+    const dur = k === 'countdown' ? (prompt('Durasi (mm:ss):', '00:10') || '00:10') : '—';
+    state[cfg.key].push({ title: title, dur: dur });
+    renderClips();
+  });
+});
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+let countdownTimer = null;
+
+function startCountdown(durStr) {
+  clearInterval(countdownTimer);
+  const parts = (durStr || '00:10').split(':');
+  let total = (parseInt(parts[0]) || 0) * 60 + (parseInt(parts[1]) || 0);
+  const tick = () => {
+    const m = String(Math.floor(total / 60)).padStart(2, '0');
+    const s = String(total % 60).padStart(2, '0');
+    state.runningText = 'COUNTDOWN  ' + m + ':' + s;
+    updateOutput();
+    if (total <= 0) {
+      clearInterval(countdownTimer);
+      state.runningText = 'MULAI!';
+      updateOutput();
+      return;
+    }
+    total--;
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+
+/* =========================================================
+   DMX
+   ========================================================= */
+function renderDmx() {
+  const grid = document.getElementById('dmxGrid');
+  if (grid.children.length !== 512) {
+    grid.innerHTML = '';
+    for (let i = 0; i < 512; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'dmx-cell';
+      cell.dataset.ch = i;
+      cell.innerHTML =
+        '<div class="fill"></div>' +
+        '<span class="ch">' + (i + 1) + '</span>' +
+        '<span class="val">0</span>';
+
+      let dragging = false;
+      const setFromEvent = e => {
+        const rect = cell.getBoundingClientRect();
+        const ratio = 1 - (e.clientY - rect.top) / rect.height;
+        setChannel(i, Math.round(Math.max(0, Math.min(1, ratio)) * 255));
+      };
+
+      cell.addEventListener('mousedown', e => {
+        dragging = true;
+        state.selectedChannel = i;
+        setFromEvent(e);
+        e.preventDefault();
+      });
+      window.addEventListener('mousemove', e => {
+        if (dragging) setFromEvent(e);
+      });
+      window.addEventListener('mouseup', () => dragging = false);
+
+      cell.addEventListener('wheel', e => {
+        e.preventDefault();
+        const step = e.deltaY < 0 ? 5 : -5;
+        setChannel(i, state.dmx[i] + step);
+      }, { passive: false });
+
+      grid.appendChild(cell);
+    }
+  }
+  updateDmxCells();
+}
+
+function setChannel(i, v) {
+  state.dmx[i] = Math.max(0, Math.min(255, v));
+  updateDmxCells();
+}
+
+function updateDmxCells() {
+  const grid = document.getElementById('dmxGrid');
+  for (let i = 0; i < 512; i++) {
+    const cell = grid.children[i];
+    if (!cell) continue;
+    const v = state.dmx[i];
+    cell.querySelector('.fill').style.height = (v / 255 * 100) + '%';
+    cell.querySelector('.val').textContent = v;
+    cell.classList.toggle('nonzero', v > 0);
+    cell.classList.toggle('sel', state.selectedChannel === i);
+  }
+  const lbl = document.getElementById('dmxSelLabel');
+  lbl.textContent = state.selectedChannel === null
+    ? 'Sel: —'
+    : 'Sel: CH' + (state.selectedChannel + 1) + ' = ' + state.dmx[state.selectedChannel];
+}
+
+document.getElementById('dmxAllZero').addEventListener('click', () => {
+  state.dmx.fill(0);
+  updateDmxCells();
+  toast('Semua channel → 0');
+});
+
+document.getElementById('dmxAllFull').addEventListener('click', () => {
+  state.dmx.fill(255);
+  updateDmxCells();
+  toast('Semua channel → 255');
+});
+
+const DMX_PRESETS = {
+  warm:    i => Math.round(180 + 75 * Math.sin(i / 12)),
+  cool:    i => Math.round(120 + 100 * Math.cos(i / 9)),
+  rainbow: i => Math.round(127 + 127 * Math.sin(i / 6)),
+  pulse:   i => Math.round(127 + 127 * Math.sin(i / 3)),
+  blackout: () => 0
+};
+
+function applyDmxPreset(name) {
+  const fn = DMX_PRESETS[name] || DMX_PRESETS.blackout;
+  for (let i = 0; i < 512; i++) state.dmx[i] = Math.max(0, Math.min(255, fn(i)));
+  updateDmxCells();
+}
+
+document.querySelectorAll('[data-dmxpreset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyDmxPreset(btn.dataset.dmxpreset);
+    toast('Preset DMX: ' + btn.dataset.dmxpreset);
+  });
+});
+
+/* =========================================================
+   OUTPUT SCREEN
+   ========================================================= */
+function updateOutput() {
+  const bg = document.getElementById('outBg');
+  if (state.bgColor.startsWith('url(')) {
+    bg.style.backgroundImage = state.bgColor;
+    bg.style.backgroundColor = '#000';
+  } else {
+    bg.style.backgroundImage = 'none';
+    bg.style.backgroundColor = state.bgColor;
+  }
+  document.getElementById('outText').textContent = state.runningText;
+  document.getElementById('outFree').textContent = state.freeText;
+}
+
+document.getElementById('openOutput').addEventListener('click', () => {
+  const w = window.open('', 'outputScreen', 'width=1280,height=720');
+  if (!w) { toast('Popup diblokir browser'); return; }
+  w.document.write(
+    '<html><head><title>Output</title><style>' +
+    'html,body{margin:0;height:100%;background:#000;overflow:hidden;}' +
+    '#s{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;}' +
+    '#b{position:absolute;inset:0;background-size:cover;background-position:center;}' +
+    '#t{position:absolute;left:0;right:0;bottom:14%;text-align:center;font:700 6vh "Segoe UI",sans-serif;color:#fff;text-shadow:0 2px 12px #000;}' +
+    '#f{position:absolute;top:10%;left:0;right:0;text-align:center;font:400 4vh "Segoe UI",sans-serif;color:#fff;text-shadow:0 2px 8px #000;}' +
+    '</style></head><body><div id="s"><div id="b"></div><div id="f"></div><div id="t"></div></div></body></html>'
+  );
+  w.document.close();
+  const sync = () => {
+    if (w.closed) return;
+    const b = w.document.getElementById('b');
+    if (state.bgColor.startsWith('url(')) {
+      b.style.backgroundImage = state.bgColor;
+      b.style.backgroundColor = '#000';
+    } else {
+      b.style.backgroundImage = 'none';
+      b.style.backgroundColor = state.bgColor;
+    }
+    w.document.getElementById('t').textContent = state.runningText;
+    w.document.getElementById('f').textContent = state.freeText;
+  };
+  sync();
+  setInterval(sync, 300);
+  toast('Layar output dibuka');
+});
+
+/* =========================================================
+   TOMBOL MANUAL 0-9 & Q-P
+   ========================================================= */
+const KEY_ACTIONS = {};
+const MANUAL_KEYS = ['0','1','2','3','4','5','6','7','8','9','q','w','e','r','t','y','u','i','o','p'];
+
+function renderManual() {
+  const grid = document.getElementById('manualGrid');
+  grid.innerHTML = '';
+  MANUAL_KEYS.forEach((k, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'manual-btn';
+    btn.dataset.key = k;
+    const label = idx < 10 ? 'Scene ' + (idx + 1) : 'Chase ' + (idx - 9);
+    btn.innerHTML = k.toUpperCase() + '<small>' + label + '</small>';
+    btn.addEventListener('click', () => fireManual(k));
+    grid.appendChild(btn);
+  });
+}
+
+function fireManual(k) {
+  const idx = MANUAL_KEYS.indexOf(k);
+  const btn = document.querySelector('.manual-btn[data-key="' + k + '"]');
+  if (btn) {
+    btn.classList.add('pressed');
+    setTimeout(() => btn.classList.remove('pressed'), 180);
+  }
+  if (idx < 10) {
+    activateScene(idx % SCENES.length);
+  } else {
+    activateChase(idx - 10);
+  }
+}
+
+window.addEventListener('keydown', e => {
+  if (!document.getElementById('app').classList.contains('on')) return;
+  if (e.target.isContentEditable || e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (MANUAL_KEYS.includes(k)) {
+    e.preventDefault();
+    fireManual(k);
+  }
+  if (e.key === 'ArrowUp' && state.selectedChannel !== null) {
+    e.preventDefault();
+    setChannel(state.selectedChannel, state.dmx[state.selectedChannel] + 5);
+  }
+  if (e.key === 'ArrowDown' && state.selectedChannel !== null) {
+    e.preventDefault();
+    setChannel(state.selectedChannel, state.dmx[state.selectedChannel] - 5);
+  }
+});
+
+/* =========================================================
+   SCENE
+   ========================================================= */
+function renderScenes() {
+  const list = document.getElementById('sceneList');
+  list.innerHTML = '';
+  SCENES.forEach((s, i) => {
+    const row = document.createElement('div');
+    row.className = 'scene-row' + (state.activeScene === i ? ' active' : '');
+    row.innerHTML =
+      '<span class="s-num">' + (i + 1) + '</span>' +
+      '<span class="s-name">' + s.name + '</span>';
+    row.addEventListener('click', () => activateScene(i));
+    list.appendChild(row);
+  });
+}
+
+function activateScene(i) {
+  state.activeScene = i;
+  applyDmxPreset(SCENES[i].dmx);
+  renderScenes();
+  toast('Scene: ' + SCENES[i].name);
+}
+
+/* =========================================================
+   CHASE
+   ========================================================= */
+function renderChases() {
+  const grid = document.getElementById('chaseGrid');
+  grid.innerHTML = '';
+  CHASES.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'chase-btn' + (state.activeChase === i ? ' active' : '');
+    btn.textContent = c;
+    btn.addEventListener('click', () => activateChase(i));
+    grid.appendChild(btn);
+  });
+}
+
+function activateChase(i) {
+  clearInterval(state.chaseTimer);
+  if (state.activeChase === i) {
+    state.activeChase = null;
+    renderChases();
+    toast('Chase berhenti');
+    return;
+  }
+  state.activeChase = i;
+  renderChases();
+  let step = 0;
+  state.chaseTimer = setInterval(() => {
+    step++;
+    for (let ch = 0; ch < 512; ch++) {
+      state.dmx[ch] = Math.round((Math.sin((ch + step) / 4) + 1) * 127.5);
+    }
+    updateDmxCells();
+  }, 120);
+  toast('Chase aktif: ' + CHASES[i]);
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+
+function runSearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  searchResults.innerHTML = '';
+  if (!q) return;
+
+  const hits = [];
+  state.playlist.forEach(p => {
+    if (p.title.toLowerCase().includes(q)) hits.push({ tag: 'Lagu', name: p.title, type: 'playlist' });
+  });
+  SCENES.forEach((s, i) => {
+    if (s.name.toLowerCase().includes(q)) hits.push({ tag: 'Scene', name: s.name, type: 'scene', idx: i });
+  });
+  CHASES.forEach((c, i) => {
+    if (c.toLowerCase().includes(q)) hits.push({ tag: 'Chase', name: c, type: 'chase', idx: i });
+  });
+  Object.keys(CLIP_MAP).forEach(k => {
+    state[CLIP_MAP[k].key].forEach(c => {
+      if (c.title.toLowerCase().includes(q)) hits.push({ tag: CLIP_MAP[k].type, name: c.title, type: 'clip', clipKey: k });
+    });
+  });
+
+  if (!hits.length) {
+    searchResults.innerHTML = '<div class="search-result">Tidak ada hasil.</div>';
+    return;
+  }
+
+  hits.forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'search-result';
+    el.innerHTML = '<span>' + h.name + '</span><span class="tag">' + h.tag + '</span>';
+    el.addEventListener('click', () => {
+      if (h.type === 'scene') activateScene(h.idx);
+      if (h.type === 'chase') activateChase(h.idx);
+      if (h.type === 'playlist') {
+        state.runningText = h.name;
+        updateOutput();
+        toast('Playlist: ' + h.name);
+      }
+      if (h.type === 'clip') {
+        state.runningText = h.name;
+        updateOutput();
+        toast(h.tag + ': ' + h.name);
+      }
+    });
+    searchResults.appendChild(el);
+  });
+}
+
+searchInput.addEventListener('input', runSearch);
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function initApp() {
+  renderPlaylist();
+  renderBgGrid();
+  renderClips();
+  renderDmx();
+  renderManual();
+  renderScenes();
+  renderChases();
+  updateOutput();
+}
+</script>
+
+</body>
+</html>
