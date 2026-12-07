@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stage Videotron</title>
-
-
 <style>
-:root {
+  :root {
     --bg: #07080b;
     --frame: #22252c;
     --text: #e8e9ec;
@@ -524,8 +522,8 @@
     .lt.free .beam { animation: none; }
     .rb.armed::before { animation: none; }
   }
-
-/* --- MERGED STYLE BLOCK --- */
+</style>
+<style>
 /* ================= MULTI DEVICE ================= */
 #multiDevicePanel{position:fixed;right:12px;bottom:12px;z-index:9999;width:min(360px,calc(100vw - 24px));max-height:85vh;overflow:auto;background:#11151d;border:1px solid #3b4352;border-radius:12px;padding:12px;box-shadow:0 12px 40px #000a;color:#eef2f7;font:13px system-ui}
 #multiDevicePanel h3{font-size:15px;margin:0 0 8px}
@@ -546,8 +544,8 @@ body.stage-mode #multiDevicePanel{top:calc(var(--top-h) + 8px);bottom:auto;right
 body.stage-mode.md-connected #multiDevicePanel{display:none}
 body.stage-mode.md-connected #mdToggle{display:block}
 @media(max-width:600px){#multiDevicePanel{left:8px;right:8px;bottom:8px;width:auto}.md-grid{grid-template-columns:1fr 1fr}}
-
-/* --- MERGED STYLE BLOCK --- */
+</style>
+<style>
 /* ===== PATCH: 1 videotron besar ===== */
 .screen.s-top,.screen.s-left,.screen.s-right,.tag{display:none!important}
 .screen.s-center{left:6%;width:88%;top:21%;height:48%}
@@ -559,87 +557,95 @@ body.stage-mode.md-connected #mdToggle{display:block}
 .th .b{font-size:9px}.th.big .b{font-size:13px}
 #multiDevicePanel details input{margin-bottom:2px}
 
-/* ================= TATA LETAK 3 KOLOM SESUAI REFERENSI ================= */
-#control .desk.layout-3col {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 330px;
-  gap: 12px;
-  padding: 14px;
-  align-items: start;
+/* ===== LAYOUT 3 KOLOM ===== */
+html,body{height:100%}
+body:not(.stage-mode){overflow:hidden}
+body:not(.stage-mode) #stageSec{display:none}
+#top,#audience,#control,#mini{display:none!important}
+body.stage-mode #app{display:none!important}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:230px minmax(0,1fr) 400px;gap:6px;padding:6px;background:#0a0b0f;z-index:30;font-size:13px}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+.box{display:flex;flex-direction:column;min-height:0;min-width:0;background:#14161c;border:1px solid #2b2f39;border-radius:8px;overflow:hidden}
+.box>h3{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#b6bdca;background:#1c1f28;border-bottom:1px solid #2b2f39}
+.box>h3 span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.box>h3 button{padding:3px 8px;font-size:11px;font-weight:700}
+.bx-body{flex:1;min-height:0;overflow:auto;padding:8px}
+#colL .box:nth-child(1){flex:4}#colL .box:nth-child(2){flex:3}#colL .box:nth-child(3){flex:3}
+#colC #bxSlides{flex:0 0 33%}#colC #bxMid{flex:0 0 29%}#colC #bxDmx{flex:1;min-height:180px}
+#colR #bxOut,#colR #bxMan{flex:none}#colR #bxLogin{flex:1}
+#outHost{background:#000;line-height:0}#outHost .stage{width:100%}
+.pl2{display:flex;align-items:center;gap:6px;padding:8px 8px;margin-bottom:4px;border-radius:6px;cursor:pointer;background:#1d2029;color:#fff;font-size:15px;font-weight:800;line-height:1.2}
+.pl2.on{background:#2f6df4}.pl2:hover{filter:brightness(1.15)}
+.pl2 .pn{opacity:.6;font-size:12px;min-width:18px}.pl2 .pt2{flex:1;min-width:0;word-break:break-word}
+.pl2 button{padding:1px 6px;font-size:13px;background:rgba(0,0,0,.3)}
+.ptin{flex:1;min-width:0;font:800 15px system-ui;background:#fff;color:#000;border-radius:4px;padding:3px 5px}
+.tab{display:block;width:100%;text-align:left;margin-bottom:4px;padding:6px 10px;font-size:14px;font-weight:800;border-radius:6px}
+.tab.on{background:#2f6df4;border-color:#2f6df4;color:#fff}
+.srw{padding:6px 8px 0}.srw input,#slGrid textarea,#txIn{width:100%;background:#0e0f12;color:#fff;border:1px solid #343842;border-radius:6px;padding:7px 9px;font:inherit;font-weight:700}
+#slGrid textarea,#txIn{min-height:110px;font-size:16px;resize:vertical}
+.sr{display:block;width:100%;text-align:left;margin-bottom:4px;padding:7px 9px;font-weight:700}.sr.on{background:#236b50;border-color:#3ddc97}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.card{position:relative;min-height:84px;border:3px solid transparent;border-radius:6px;padding:8px;cursor:pointer;background:#b8236f;color:#fff;font:800 18px/1.15 system-ui;white-space:pre-line;overflow:hidden;word-break:break-word}
+.card b{display:block;font-size:11px;opacity:.75;margin-bottom:2px}
+.card.live{border-color:#fff;box-shadow:0 0 0 2px #ff4747}.card .x{position:absolute;top:2px;right:2px;padding:0 6px;background:rgba(0,0,0,.45)}
+.bgc{position:relative;height:84px;border:3px solid transparent;border-radius:6px;cursor:pointer;background:#222 center/cover no-repeat}
+.bgc.live{border-color:#fff;box-shadow:0 0 0 2px #ff4747}
+.bgc span{position:absolute;left:0;right:0;bottom:0;padding:2px 5px;font-size:11px;font-weight:700;background:rgba(0,0,0,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgc .x{position:absolute;top:2px;right:2px;padding:0 6px;background:rgba(0,0,0,.6)}
+.pane .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.pane button.on,.row button.on{background:#2f6df4;border-color:#2f6df4;color:#fff}
+.hint{color:#8b8f99;font-size:11px}.empty{color:#8b8f99;padding:12px}
+.camgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin-bottom:8px}
+.camb{padding:9px 4px;font-weight:800}.camb.online{border-color:#3ddc97;color:#7dff9a}.camb.sel{background:#2f6df4;border-color:#2f6df4;color:#fff}
+.pane .cam-panel{max-width:none;flex:none}.pane .cam-view{max-width:360px}
+#manGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;min-height:48px}
+.mb b{font-size:17px}.mb small{font-size:9px;color:#9aa3b2;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mb.on{background:#2f6df4;border-color:#2f6df4}.mb.on small{color:#fff}
+#loginHost #multiDevicePanel{position:static;width:auto;max-height:none;overflow:visible;background:transparent;border:0;box-shadow:none;padding:0}
+#loginHost #multiDevicePanel>h3,#loginHost #mdTogglePanel,#loginHost #mdHelp{display:none}
+#phBox{margin-top:10px}#phBox h4{font-size:13px;margin-bottom:6px;color:#fff}
+#phGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.ph{padding:9px 0;font-weight:800;font-size:14px}
+.ph.taken{background:#b3202a;border-color:#ff5d5d;color:#fff;cursor:not-allowed;opacity:1}
+.ph.mine{background:#1f9d61;border-color:#3ddc97;color:#fff}
+#lgNote{margin-top:8px;padding:7px;border-radius:6px;background:#202632;color:#c8d1df;font-size:12px;min-height:1.2em}
+.lyr{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.lyr.off{display:none}
+.lyr .rt{text-shadow:0 .2cqw .8cqw rgba(0,0,0,.95),0 0 1.5cqw rgba(0,0,0,.8)}
+.layer.bgimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dmx{max-width:none;width:100%}
+@media(max-width:1000px){
+ body:not(.stage-mode){overflow:auto}
+ #app{position:static;display:flex;flex-direction:column;overflow:visible}
+ #colL .box,#colC .box,#colR .box{flex:none!important}
+ .bx-body{max-height:70vh}#bxDmx .bx-body{max-height:none}
 }
-.col-left, .col-center, .col-right {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-.panel-box {
-  background: #1b1c20;
-  border: 1px solid #323744;
-  border-radius: 10px;
-  padding: 10px;
-  color: #d8dae0;
-  font-size: 12px;
-}
-.box-hdr {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  color: #9aa3b2;
-  margin-bottom: 8px;
-  border-bottom: 1px solid #2a2d36;
-  padding-bottom: 5px;
-}
-.box-hdr button { padding: 2px 7px; font-size: 11px; }
-.scroll-area { max-height: 210px; overflow-y: auto; }
-.side-bin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-.side-bin .tile { width: 100%; }
-.cam-mini-box { border-top: 1px solid #2a2d36; padding-top: 8px; }
-.cam-mini-box .cam-head { font-size: 11px; margin-bottom: 5px; }
-.cam-mini-box .cam-ctl { gap: 4px; margin-top: 6px; }
-.cam-mini-box .cam-ctl select { max-width: 100%; width: 100%; font-size: 11px; padding: 4px; }
-.cam-mini-box .cam-ctl button { padding: 4px 6px; font-size: 11px; flex: 1; }
-.box-search input[type="text"], .box-search textarea, .box-search select {
-  width: 100%; background: #121317; color: #e5e7ec; border: 1px solid #3a3c45;
-  border-radius: 5px; padding: 5px 7px; font: inherit; font-size: 12px;
-}
-.search-tools details { margin-top: 7px; background: #15161a; border: 1px solid #2c2f38; border-radius: 6px; padding: 6px; }
-.search-tools summary { cursor: pointer; font-size: 11px; font-weight: 600; color: #b8becb; }
-.sub-drawer { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
-.box-lyrics .pp-tool { border-radius: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-.box-lyrics .pp-main { max-height: 280px; overflow-y: auto; padding: 4px; }
-.bg-quick-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.bg-quick-row button { padding: 8px 4px; font-size: 11px; font-weight: 700; text-align: center; background: #25272e; }
-.bg-quick-row button:hover { border-color: var(--accent); }
-.dmx-center-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 10px; }
-.dmx-center-grid .faders { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; padding: 8px 4px 6px; }
-.dmx-center-grid .fd-track { width: 100%; max-width: 24px; height: 120px; }
-.dmx-center-grid .fd-cap { width: 26px; height: 18px; }
-.dmx-center-grid .knobs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
-.dmx-center-grid .kn-dial { width: 36px; height: 36px; }
-.mons-right { display: grid; grid-template-columns: 1.6fr 1fr; gap: 6px; align-items: start; }
-.box-manual .cuepad { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-.box-manual .kb.cue { height: 42px; }
-.box-manual .kb.cue b { font-size: 13px; }
-.qp-extra-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 5px; }
-.qp-extra-row .kb { height: 32px; font-size: 10px; }
-.masters-mini { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #2a2d36; }
-.masters-mini .fd { flex-direction: row; align-items: center; gap: 6px; flex: 1; }
-.masters-mini .fd-track { width: 14px; height: 54px; }
-.masters-mini .fd-cap { width: 20px; height: 14px; }
-.masters-mini .bo { width: 96px; height: 44px; font-size: 11px; }
-.box-chase-scene .sgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-.box-chase-scene .cgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.box-chase-scene .kb { height: 28px; font-size: 10px; }
-.box-chase-scene .chedit { grid-template-columns: 88px 1fr auto; gap: 4px; margin-top: 6px; }
-@media (max-width: 1200px) {
-  #control .desk.layout-3col { grid-template-columns: 1fr; }
-  .dmx-center-grid { grid-template-columns: 1fr; }
-}
-
+.layer{animation:lfade var(--fd,.45s) ease both}.layer.fx{animation:none}
+@keyframes lfade{from{opacity:0}to{opacity:1}}
+.layer.cb{background:#0a22ff}.layer.cg{background:#00d84a}.layer.ca{background:#ffb000}.layer.cp{background:#9b30ff}.layer.co{background:#ff6a00}
+.layer.pattern{display:block;background:#000}
+.pat{position:absolute;inset:0;display:flex;flex-direction:column}.pat>div{display:flex;flex:1}.pat>.pt{flex:3}.pat i{flex:1}
+.layer.timer{background:#000}
+.tmbig{font-size:17cqw;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.03em;text-shadow:0 0 2cqw rgba(255,255,255,.3)}
+.tmbig.warn{color:#ff4d4d}
+.screen:has(.layer.cb){box-shadow:0 0 6cqw 1cqw rgba(10,34,255,.55)}
+.screen:has(.layer.cg){box-shadow:0 0 6cqw 1cqw rgba(0,216,74,.5)}
+.screen:has(.layer.ca){box-shadow:0 0 6cqw 1cqw rgba(255,176,0,.5)}
+.screen:has(.layer.cp){box-shadow:0 0 6cqw 1cqw rgba(155,48,255,.5)}
+.screen:has(.layer.co){box-shadow:0 0 6cqw 1cqw rgba(255,106,0,.5)}
+.b-cb{background:#0a22ff}.b-cg{background:#00d84a}.b-ca{background:#ffb000}.b-cp{background:#9b30ff}.b-co{background:#ff6a00}
+.b-pattern{background:linear-gradient(90deg,#fff 14%,#ffe600 14% 28%,#00e5ff 28% 43%,#00d84a 43% 57%,#ff2bd6 57% 71%,#ff1a1a 71% 86%,#1a2bff 86%)}
+.b-timer{background:#000}.b-timer::after{content:"00:00";color:#fff}
+.b[class*="b-marquee"]{background:#000}.b[class*="b-marquee"]::after{content:"TEKS"}
+.spot{--oy:2.6cqw;--ny:5.4cqw}
+.spot .body{width:2.8cqw;height:2.8cqw;border-radius:50%;background:linear-gradient(#1f2127,#0d0e11);border:.15cqw solid #3a3e48;display:flex;align-items:center;justify-content:center}
+.spot .lens{width:1.8cqw;height:1.8cqw;border-radius:50%}
+.spot .beam{width:3.2cqw;margin-left:-1.6cqw;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);opacity:calc(var(--i)*.9)}
+.wash{--oy:2.2cqw;--ny:4.6cqw}
+.wash .body{width:4.4cqw;height:2.8cqw;border-radius:.5cqw;background:linear-gradient(#1f2127,#0d0e11);border:.15cqw solid #3a3e48;display:flex;align-items:center;justify-content:center}
+.wash .lens{width:3.4cqw;height:1.8cqw;border-radius:.4cqw}
+.wash .beam{width:18cqw;margin-left:-9cqw;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:calc(var(--i)*.4)}
 </style>
 </head>
 <body>
@@ -704,247 +710,238 @@ body.stage-mode.md-connected #mdToggle{display:block}
 
 <section id="control" aria-label="Ruang kontrol">
   <div class="room-title">
-    <b>Ruang kontrol (FOH)</b><span>ProPresenter 7, kamera live, dan konsol DMX 240 (Tata Letak 3 Kolom)</span>
+    <b>Ruang kontrol (FOH)</b><span>di belakang penonton · ProPresenter 7, kamera live, dan konsol DMX 240</span>
     <button id="backStage" type="button">↑ Ke panggung</button>
   </div>
+  <div class="desk">
 
-  <div class="desk layout-3col" id="pp">
-    <!-- ==================== KOLOM KIRI: PLAYLIST, BACKGROUND, SEARCH ==================== -->
-    <div class="col-left">
-      <!-- 1. Tempat Playlist -->
-      <div class="panel-box box-playlist">
-        <div class="box-hdr">
-          <span>TEMPAT PLAYLIST</span>
-          <button type="button" id="slAdd" title="Tambah slide teks baru">+ Slide</button>
-        </div>
-        <div id="ppList" class="scroll-area"></div>
-      </div>
-
-      <!-- 2. Tempat Background & Kamera -->
-      <div class="panel-box box-bg-side">
-        <div class="box-hdr">
-          <span>TEMPAT BACKGROUND</span>
-        </div>
-        <div class="bin-tiles side-bin" id="binTiles"></div>
-        <div class="cam-mini-box">
-          <div class="cam-head"><b>Kamera Live</b><span id="camMsg">Kamera mati</span></div>
-          <div class="cam-view">
-            <video id="camView" autoplay muted playsinline></video>
-            <div class="cam-off" id="camOff">KAMERA MATI</div>
-            <span class="cam-rec" id="camRec" hidden>● LIVE</span>
+    <!-- ===== PROPRESENTER 7 ===== -->
+    <div class="pc">
+      <div class="pc-bezel">
+        <div class="pp" id="pp">
+          <div class="pp-title"><span class="dots"><i></i><i></i><i></i></span><b>ProPresenter 7</b></div>
+          <div class="pp-tool">
+            <div class="seg">
+              <button type="button" data-tab="show" class="on">Show</button>
+              <button type="button" data-tab="reflow">Reflow</button>
+            </div>
+            <span class="sp"></span>
+            <div class="clr"><span>Clear</span>
+              <button type="button" data-clr="all">All</button>
+              <button type="button" data-clr="slide">Slide</button>
+              <button type="button" data-clr="media">Media</button>
+              <button type="button" data-clr="props">Props</button>
+              <button type="button" data-clr="msg">Messages</button>
+            </div>
+            <span class="sp"></span>
+            <button type="button" id="ppPrev" title="Slide sebelumnya">◀</button>
+            <button type="button" id="ppNext" title="Slide berikutnya">▶</button>
           </div>
-          <div class="cam-ctl">
-            <select id="camSel" aria-label="Pilih sumber kamera">
-              <option value="back">Kamera belakang HP</option>
-              <option value="front">Kamera depan HP</option>
-              <option value="laptop">Kamera laptop / webcam</option>
-            </select>
-            <button type="button" id="camStart" class="on">Nyalakan</button>
-            <button type="button" id="camStop">Matikan</button>
-            <button type="button" id="camSend">Live (C)</button>
-            <div class="tp" id="camTp"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Tempat Search & Overlay Tools -->
-      <div class="panel-box box-search">
-        <div class="box-hdr"><span>TEMPAT SEARCH &amp; OVERLAY</span></div>
-        <input type="text" id="slideSearch" placeholder="🔍 Cari lirik / slide..." aria-label="Cari slide">
-        <div class="search-tools">
-          <details>
-            <summary>Edit Slide Teks &amp; Text Layers</summary>
-            <div class="sub-drawer">
-              <div id="slHint" style="color:#7d808a;font-size:11px;line-height:1.4">Buka playlist <b>Teks Bebas</b> lalu klik slide untuk mengedit.</div>
+          <div class="pp-body">
+            <aside class="pp-side">
+              <h4>Playlist · Pre Teens GPDI</h4>
+              <div id="ppList"></div>
+            </aside>
+            <div class="pp-center">
+              <div class="mons">
+                <div><div class="mon-h">Preview</div><div class="mon-box" id="monPrev"></div></div>
+                <div><div class="mon-h live">● Live (videotron)</div><div class="mon-box live"><div class="stage" id="monLive" style="width:100%"></div></div></div>
+              </div>
+              <div class="pp-main">
+                <div id="viewShow" class="grid"></div>
+                <div id="viewReflow" class="reflow" hidden>
+                  <div>
+                    <label for="rfLines">Running text (mode E) — satu baris per tulisan</label>
+                    <textarea id="rfLines" spellcheck="false"></textarea>
+                    <div class="row2"><label for="rfMs" style="margin:0">Waktu tiap tulisan (ms)</label><input type="number" id="rfMs" min="200" max="5000" step="50"></div>
+                    <label style="margin-top:10px">Tampil di layar</label>
+                    <div class="tp" id="rfTp"></div>
+                  </div>
+                  <div>
+                    <label for="rfSp">Sponsor (videotron atas) — satu nama per baris</label>
+                    <textarea id="rfSp" spellcheck="false"></textarea>
+                    <div class="row2"><button type="button" id="rfApply" class="on">Terapkan</button><span class="toast" id="rfToast"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="pp-right">
+              <h4>Slide teks</h4>
+              <div id="slHint" style="color:#7d808a;line-height:1.5">Buka playlist <b>Teks Bebas</b>, lalu klik slide untuk mengubah tulisan dan tempatnya.</div>
               <div id="slEd" hidden>
                 <textarea id="slText" spellcheck="false" placeholder="Tulisan slide"></textarea>
+                <div class="mon-h" style="margin-top:6px">Tampil di</div>
                 <div class="tp" id="slTp"></div>
-                <div class="row2"><button type="button" id="slSave" class="on">Simpan</button><button type="button" id="slLive">Live</button><button type="button" id="slDel">Hapus</button></div>
+                <div class="row2"><button type="button" id="slSave" class="on">Simpan</button><button type="button" id="slLive">Simpan &amp; Live</button><button type="button" id="slDel">Hapus</button></div>
+              </div>
+              <div class="row2"><button type="button" id="slAdd">+ Slide baru</button></div>
+
+              <div class="tl-editor" id="timerPanel">
+                <h4>TIMER · tombol 0</h4>
+                <label for="ftType">Jenis timer</label>
+                <select id="ftType"><option value="down">Hitung mundur</option><option value="up">Hitung maju</option><option value="to">Menuju jam tertentu</option><option value="clock">Jam sekarang</option></select>
+                <div id="ftDur"><label>Durasi</label><div class="row2"><input type="number" id="ftMin" value="5" min="0" max="999"><span>mnt</span><input type="number" id="ftSec" value="0" min="0" max="59"><span>dtk</span></div></div>
+                <div id="ftAt" hidden><label for="ftTime">Sampai jam</label><input type="time" id="ftTime" value="19:00"></div>
+                <div class="row2"><button type="button" id="ftStart" class="on">Mulai</button><button type="button" id="ftStop">Jeda</button><button type="button" id="ftReset">Reset</button><button type="button" id="ftShow">Tampilkan (0)</button></div>
+                <div class="tl-note" id="ftNote"></div>
+              </div>
+              <div class="tl-editor" id="rtPanel">
+                <h4>RUNNING TEXT · tombol W E R T Y</h4>
+                <div class="tl-targets" id="rtSlots"></div>
+                <label for="rtName">Nama</label><input id="rtName" type="text" maxlength="30">
+                <label for="rtLines">Tulisan (satu baris = satu tampilan)</label><textarea id="rtLines" spellcheck="false"></textarea>
+                <label for="rtMs">Waktu tiap tulisan (ms)</label><input id="rtMs" type="number" min="200" max="5000" step="50" value="800">
+                <div class="row2"><button type="button" id="rtSave" class="on">Simpan</button><button type="button" id="rtShow">Simpan &amp; tampilkan</button></div>
               </div>
               <div class="tl-editor" id="textLayerPanel">
-                <h4>TEXT LAYERS</h4>
-                <div class="row2"><button type="button" id="tlAdd" class="on">+ Teks</button><button type="button" id="tlDelete">Hapus</button></div>
+                <h4>TEXT LAYERS · TEKS TAMBAHAN</h4>
+                <div class="tl-note">Teks tambahan berada di atas background/kamera dan tidak mengganti slide yang sedang tampil. Maksimal 20 layer teks.</div>
+                <div class="row2"><button type="button" id="tlAdd" class="on">+ Tambah teks</button><button type="button" id="tlDelete">Hapus layer</button></div>
                 <div class="tl-list" id="tlList"></div>
-                <input id="tlName" type="text" maxlength="40" placeholder="Nama layer">
-                <textarea id="tlText" placeholder="Ketik teks tambahan..."></textarea>
-                <div class="tl-targets" id="tlTargets"></div>
+                <label for="tlName">Nama layer</label><input id="tlName" type="text" maxlength="40" placeholder="Contoh: Judul lagu">
+                <label for="tlText">Isi teks</label><textarea id="tlText" placeholder="Ketik teks tambahan..."></textarea>
+                <label>Area layar</label><div class="tl-targets" id="tlTargets"></div>
+                <label for="tlPosition">Posisi teks</label>
                 <select id="tlPosition">
                   <option value="top-left">Atas · kiri</option><option value="top-center">Atas · tengah</option><option value="top-right">Atas · kanan</option>
                   <option value="middle-left">Tengah · kiri</option><option value="center" selected>Tengah</option><option value="middle-right">Tengah · kanan</option>
                   <option value="bottom-left">Bawah · kiri</option><option value="bottom-center">Bawah · tengah</option><option value="bottom-right">Bawah · kanan</option>
                 </select>
                 <div class="row2">
-                  <input id="tlColor" type="color" value="#ffffff" title="Warna teks">
-                  <input id="tlSize" type="number" min="0.5" max="12" step="0.5" value="3" title="Ukuran">
-                  <label style="display:flex;align-items:center;gap:4px;font-size:11px"><input id="tlBold" type="checkbox" checked> Bold</label>
+                  <label style="flex:1">Warna<input id="tlColor" type="color" value="#ffffff"></label>
+                  <label style="width:70px">Ukuran<input id="tlSize" type="number" min="0.5" max="12" step="0.5" value="3"></label>
                 </div>
-                <input id="tlOpacity" type="range" min="10" max="100" value="100" title="Transparansi teks">
-                <input id="tlBgFile" type="file" accept="image/*">
-                <div class="row2"><input id="tlBgOpacity" type="range" min="0" max="100" value="70"><button type="button" id="tlBgRemove">Hapus BG</button></div>
-                <div class="tl-note" id="tlBgStatus">Background opsional di belakang teks.</div>
-                <div class="row2"><button type="button" id="tlSave" class="on">Simpan</button><button type="button" id="tlLive">Tampilkan</button><button type="button" id="tlHide">Sembunyi</button></div>
+                <div class="row2"><label style="flex:1">Transparansi teks<input id="tlOpacity" type="range" min="10" max="100" value="100"></label><label style="display:flex;align-items:center;gap:5px"><input id="tlBold" type="checkbox" checked> Tebal</label></div>
+                <label for="tlBgFile">Background gambar untuk teks (juga bisa di atas kamera)</label><input id="tlBgFile" type="file" accept="image/*">
+                <div class="row2"><label style="flex:1">Transparansi background<input id="tlBgOpacity" type="range" min="0" max="100" value="70"></label><button type="button" id="tlBgRemove">Hapus background</button></div>
+                <div class="tl-note" id="tlBgStatus">Background akan berada di belakang teks dan di atas tampilan slide/kamera.</div>
+                <div class="row2"><button type="button" id="tlSave" class="on">Simpan teks</button><button type="button" id="tlLive">Simpan &amp; tampilkan</button><button type="button" id="tlHide">Sembunyikan</button></div>
               </div>
-            </div>
-          </details>
-          <details>
-            <summary>Messages, Logo &amp; Timer</summary>
-            <div class="sub-drawer">
-              <input type="text" id="msgText" placeholder="Pesan running bawah...">
-              <div class="row2"><button type="button" id="msgShow" class="on">Tampil</button><button type="button" id="msgHide">Tutup</button><button type="button" id="logoToggle">Logo GPDI</button></div>
-              <div class="row2"><input type="number" id="tmMin" value="1" min="0" max="99"><span>m</span><input type="number" id="tmSec" value="0" min="0" max="59"><span>d</span><button type="button" id="tmStart" class="on">Start</button><button type="button" id="tmStop">Stop</button></div>
-            </div>
-          </details>
+
+              <h4>Messages</h4>
+              <input type="text" id="msgText" placeholder="Ketik pesan lalu tekan Tampilkan">
+              <div class="row2"><button type="button" id="msgShow" class="on">Tampilkan</button><button type="button" id="msgHide">Sembunyikan</button></div>
+              <h4>Props</h4>
+              <div class="row2"><button type="button" id="logoToggle">Logo GPDI</button></div>
+              <h4>Timer kecil (tampil di atas slide)</h4>
+              <div class="row2"><input type="number" id="tmMin" value="1" min="0" max="99"><span>mnt</span><input type="number" id="tmSec" value="0" min="0" max="59"><span>dtk</span></div>
+              <div class="row2"><button type="button" id="tmStart" class="on">Mulai</button><button type="button" id="tmStop">Stop</button></div>
+            </aside>
+          </div>
+          <div class="pp-bin">
+            <div class="mon-h">Media</div>
+            <div class="bin-tiles" id="binTiles"></div>
+          </div>
         </div>
+      </div>
+      <div class="pc-stand"></div><div class="pc-base"></div>
+    </div>
+
+    <!-- ===== KAMERA LIVE ===== -->
+    <div class="cam-panel">
+      <div class="cam-head"><b>Kamera live</b><span id="camMsg">Kamera belum dinyalakan</span></div>
+      <div class="cam-view">
+        <video id="camView" autoplay muted playsinline></video>
+        <div class="cam-off" id="camOff">KAMERA MATI</div>
+        <span class="cam-rec" id="camRec" hidden>● LIVE</span>
+      </div>
+      <div class="cam-ctl">
+        <select id="camSel" aria-label="Pilih sumber kamera"><option value="back">Kamera belakang HP</option><option value="front">Kamera depan HP</option><option value="laptop">Kamera laptop / webcam</option></select>
+        <button type="button" id="camStart" class="on">Nyalakan</button>
+        <button type="button" id="camStop">Matikan</button>
+        <button type="button" id="camSend">Kirim ke videotron (C)</button>
+        <span class="cam-lab">Tampil di</span>
+        <div class="tp" id="camTp"></div>
       </div>
     </div>
 
-    <!-- ==================== KOLOM TENGAH: TEKS/LIRIK, BACKGROUND, AREA DMX ==================== -->
-    <div class="col-center">
-      <!-- Baris Atas: Toolbar + Grid Teks/Lirik -->
-      <div class="panel-box box-lyrics">
-        <div class="pp-tool">
-          <div class="seg">
-            <button type="button" data-tab="show" class="on">Teks / Lirik</button>
-            <button type="button" data-tab="reflow">Reflow &amp; Sponsor</button>
-          </div>
-          <span class="sp"></span>
-          <div class="clr"><span>Clear:</span>
-            <button type="button" data-clr="all">All</button>
-            <button type="button" data-clr="slide">Slide</button>
-            <button type="button" data-clr="media">BG</button>
-            <button type="button" data-clr="props">Props</button>
-            <button type="button" data-clr="msg">Msg</button>
-          </div>
-          <span class="sp"></span>
-          <button type="button" id="ppPrev" title="Slide sebelumnya">◀</button>
-          <button type="button" id="ppNext" title="Slide berikutnya">▶</button>
-        </div>
-        <div class="pp-main">
-          <div id="viewShow" class="grid"></div>
-          <div id="viewReflow" class="reflow" hidden>
-            <div>
-              <label for="rfLines">Running text (mode E) — satu baris per tulisan</label>
-              <textarea id="rfLines" spellcheck="false"></textarea>
-              <div class="row2"><label for="rfMs" style="margin:0">Waktu tiap tulisan (ms)</label><input type="number" id="rfMs" min="200" max="5000" step="50"></div>
-              <div class="tp" id="rfTp"></div>
-            </div>
-            <div>
-              <label for="rfSp">Sponsor — satu nama per baris</label>
-              <textarea id="rfSp" spellcheck="false"></textarea>
-              <div class="row2"><button type="button" id="rfApply" class="on">Terapkan</button><span class="toast" id="rfToast"></span></div>
-            </div>
-          </div>
+    <!-- ===== DMX 240 ===== -->
+    <div class="dmx" id="dmxPanel">
+      <i class="scr tl"></i><i class="scr tr"></i><i class="scr bl"></i><i class="scr br"></i>
+      <div class="dmx-head">
+        <div class="dmx-brand">DMX <b>240</b> PRO<small>LIGHTING CONTROLLER · 35 FIXTURE · 210 CHANNEL</small></div>
+        <pre class="lcd" id="lcd"></pre>
+        <div class="armrow">
+          <button type="button" class="rb" id="armSave" title="Tekan SAVE lalu tekan tombol Scene">SAVE</button>
+          <button type="button" class="rb unsv" id="armUnsave" title="Tekan UNSAVE lalu tekan Scene/Chase untuk menghapus">UNSAVE</button>
+          <button type="button" class="rb edt" id="armEdit" title="Tekan EDIT lalu tekan Scene/Chase untuk dimuat ke programmer">EDIT</button>
+          <button type="button" class="rb" id="clrPgm" title="Kosongkan programmer">CLR PGM</button>
+          <button type="button" class="rb" id="stopAll" title="Matikan semua program yang sedang main">STOP ALL</button>
+          <button type="button" class="rb" id="btnExport" title="Unduh semua program sebagai file">EXPORT</button>
+          <button type="button" class="rb" id="btnImport" title="Muat program dari file">IMPORT</button>
+          <input type="file" id="impFile" accept="application/json,.json" hidden>
         </div>
       </div>
 
-      <!-- Baris Tengah: Background Bar -->
-      <div class="panel-box box-bg-strip">
-        <div class="box-hdr">
-          <span>BACKGROUND CEPAT (KLIK UNTUK GANTI LATAR VIDEOTRON)</span>
-          <span style="font-size:10px;color:#8b8f99">Tampil di belakang teks/overlay</span>
+      <div class="dmx-main">
+        <!-- pilih lampu + programmer cepat -->
+        <div class="mod">
+          <div class="lab">PILIH LAMPU</div>
+          <div class="grpbar" id="grpbar"></div>
+          <div class="fixgrid" id="fixgrid"></div>
+          <div class="selinfo" id="selinfo"></div>
+          <div class="lab">WARNA</div><div class="swatches" id="swatches"></div>
+          <div class="lab">DIM</div><div class="qrow" id="qdim"></div>
+          <div class="lab">STROBO</div><div class="qrow" id="qstb"></div>
+          <div class="lab">ARAH</div><div class="qrow" id="qaim"></div>
         </div>
-        <div class="bg-quick-row" id="bgQuickRow">
-          <button type="button" data-bg="black">⬛ Hitam</button>
-          <button type="button" data-bg="standby">🌌 Standby</button>
-          <button type="button" data-bg="white">⬜ Putih</button>
-          <button type="button" data-bg="red">🟥 Merah</button>
-          <button type="button" data-bg="split">🚩 Merah-Putih</button>
-          <button type="button" data-bg="green">🟩 Hijau</button>
-        </div>
-      </div>
 
-      <!-- Baris Bawah: Area DMX -->
-      <div class="dmx" id="dmxPanel">
-        <div class="dmx-head">
-          <div class="dmx-brand">AREA DMX <b>240</b><small>37 FIXTURE · 240 CHANNEL</small></div>
-          <pre class="lcd" id="lcd"></pre>
-          <div class="armrow">
-            <button type="button" class="rb" id="armSave" title="Tekan SAVE lalu pilih Scene & Chase">SAVE</button>
-            <button type="button" class="rb unsv" id="armUnsave" title="Hapus Scene/Chase">UNSAVE</button>
-            <button type="button" class="rb edt" id="armEdit" title="Edit Scene/Chase">EDIT</button>
-            <button type="button" class="rb" id="clrPgm">CLR PGM</button>
-            <button type="button" class="rb" id="stopAll">STOP ALL</button>
-            <button type="button" class="rb" id="btnExport">EXPORT</button>
-            <button type="button" class="rb" id="btnImport">IMPORT</button>
-            <input type="file" id="impFile" accept="application/json,.json" hidden>
+        <!-- fader channel + encoder -->
+        <div class="mod">
+          <div class="bankbar" id="bankbar">
+            <button type="button" id="bkPrev">◀</button><span class="bknum" id="bkNum"></span><button type="button" id="bkNext">▶</button>
+            <span class="jl">LONCAT</span>
+            <button type="button" data-jump="0">GLOBAL</button>
+            <button type="button" data-jump="1">PARLED</button>
+            <button type="button" data-jump="5">COB</button>
+            <button type="button" data-jump="10">MH BAWAH</button>
+            <button type="button" data-jump="13">MH DEPAN</button>
           </div>
+          <div class="faders" id="faders"></div>
+          <div class="lab">ENCODER GLOBAL</div>
+          <div class="knobs" id="knobs"></div>
         </div>
 
-        <div class="dmx-center-grid">
-          <div class="mod">
-            <div class="lab">PILIH LAMPU &amp; WARNA</div>
-            <div class="grpbar" id="grpbar"></div>
-            <div class="fixgrid" id="fixgrid"></div>
-            <div class="selinfo" id="selinfo"></div>
-            <div class="swatches" id="swatches" style="margin-top:6px"></div>
-            <div class="qrow" id="qdim" style="margin-top:6px"></div>
-            <div class="qrow" id="qstb" style="margin-top:5px"></div>
-            <div class="qrow" id="qaim" style="margin-top:5px"></div>
-          </div>
-
-          <div class="mod">
-            <div class="bankbar" id="bankbar">
-              <button type="button" id="bkPrev">◀</button><span class="bknum" id="bkNum"></span><button type="button" id="bkNext">▶</button>
-              <button type="button" data-jump="0">GLB</button>
-              <button type="button" data-jump="1">PAR</button>
-              <button type="button" data-jump="5">COB</button>
-              <button type="button" data-jump="8">MHB</button>
-              <button type="button" data-jump="11">MHD</button>
-            </div>
-            <div class="faders" id="faders"></div>
-            <div class="lab">ENCODER GLOBAL</div>
-            <div class="knobs" id="knobs"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== KOLOM KANAN: LAYAR OUTPUT, TOMBOL MANUAL 0-9 & Q-P, CHASE & SCENE ==================== -->
-    <div class="col-right">
-      <!-- 1. Layar Output -->
-      <div class="panel-box box-output">
-        <div class="box-hdr"><span style="color:#ff5b5b">● LAYAR OUTPUT (LIVE)</span><span>Preview</span></div>
-        <div class="mons-right">
-          <div class="mon-box live"><div class="stage" id="monLive" style="width:100%"></div></div>
-          <div class="mon-box" id="monPrev"></div>
-        </div>
-      </div>
-
-      <!-- 2. Tombol Manual 0-9 & Q-P -->
-      <div class="panel-box box-manual">
-        <div class="box-hdr"><span>TOMBOL MANUAL (0–9 &amp; Q–P)</span></div>
-        <div class="cuepad" id="cuepad"></div>
-        <div class="qp-extra-row" id="qpExtra"></div>
-        <div class="masters-mini" id="spd">
-          <button type="button" class="bo" id="blackout">BLACKOUT</button>
-        </div>
-      </div>
-
-      <!-- 3. Tombol Chase & Scene -->
-      <div class="panel-box box-chase-scene">
-        <div class="box-hdr"><span>TOMBOL CHASE &amp; SCENE</span></div>
-        <div class="lab" style="margin-top:2px">SCENE (S1–S24)</div>
-        <div class="sgrid" id="sgrid"></div>
-        <div class="lab">CHASE (CH1–CH16)</div>
-        <div class="cgrid" id="cgrid"></div>
-        <div class="chedit">
-          <select id="chSel" aria-label="Pilih chase"></select>
-          <input type="text" id="chSteps" placeholder="Langkah: 1 3 5">
-          <button type="button" class="rb" id="chRec" title="Rekam ke chase">REC</button>
-        </div>
-        <details style="margin-top:8px">
-          <summary style="cursor:pointer;font-size:11px;color:#9aa3b2">Tautkan Cue ke Scene/Chase</summary>
-          <div class="lkrow" style="margin-top:6px">
+        <!-- playback -->
+        <div class="mod">
+          <div class="lab">CUE PAD (sama dengan tombol keyboard)</div>
+          <div class="cuepad" id="cuepad"></div>
+          <div class="lab">PROGRAM DMX UNTUK CUE</div>
+          <div class="lkrow">
             <label>Cue<select id="lkCue" aria-label="Pilih cue"></select></label>
-            <div id="lkSlots" style="display:grid;gap:4px">
-              <label>Prog A<select data-s="0"></select></label>
-              <label>Prog B<select data-s="1"></select></label>
-              <label>Prog C<select data-s="2"></select></label>
+            <div id="lkSlots" style="display:grid;gap:6px">
+              <label>Program A<select data-s="0"></select></label>
+              <label>Program B<select data-s="1"></select></label>
+              <label>Program C<select data-s="2"></select></label>
             </div>
           </div>
-        </details>
+          <div class="howto">Satu cue bisa memutar sampai 3 program DMX (scene/chase) sekaligus. Saat tombol cue ditekan, tombol DMX-nya ikut menyala.</div>
+          <div class="lab">MASTER · KECEPATAN CHASE</div>
+          <div class="masters" id="spd">
+            <div><button type="button" class="bo" id="blackout">BLACKOUT</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dmx-low">
+        <div class="mod">
+          <div class="lab">SCENE (S1–S24)</div>
+          <div class="sgrid" id="sgrid"></div>
+          <div class="howto"><b>Simpan program:</b> atur lampu → tekan <b>SAVE</b> → pilih nomor <b>SCENE</b> → pilih nomor <b>CHASE</b>. Setelah tombol Chase ditekan, lampu indikator SAVE otomatis mati dan program selesai tersimpan. <b>Hapus:</b> UNSAVE → pilih Scene/Chase. <b>Edit:</b> EDIT → pilih Scene, ubah, lalu SAVE kembali.</div>
+        </div>
+        <div class="mod">
+          <div class="lab">CHASE (1–16)</div>
+          <div class="cgrid" id="cgrid"></div>
+          <div class="chedit">
+            <select id="chSel" aria-label="Pilih chase"></select>
+            <input type="text" id="chSteps" placeholder="Langkah = nomor scene, mis. 1 3 5 2">
+            <button type="button" class="rb" id="chRec" title="Simpan programmer ke scene kosong berikutnya dan tambahkan ke chase ini">REC STEP</button>
+          </div>
+          <div class="howto">Chase akan berisi Scene yang kamu tambahkan melalui urutan <b>SAVE → SCENE → CHASE</b>. Scene baru ditambahkan ke urutan Chase yang dipilih. Kecepatan diatur fader SPEED.</div>
+        </div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -961,8 +958,6 @@ body.stage-mode.md-connected #mdToggle{display:block}
   </div>
 </div>
 
-
-
 <script>
 /* =====================================================================
    KONFIGURASI
@@ -975,7 +970,7 @@ const FAST_HZ = 12, SLOW_HZ = 4;
 const PARLED_COUNT = 13, COB_PER_GAP = 1;
 const SCREENS = ["center"];
 const DIAG = 135;                          // arah beam serong atas (180 = tegak lurus ke atas)
-const NSCENE = 24, NCHASE = 16, BANKS = 13;
+const NSCENE = 24, NCHASE = 16, BANKS = 15;
 
 let MARQUEE_LINES = ["LADIES", "AND", "GENTLEMAN", "WELCOME", "TO", "PRE TEENS", "GPDI", "ALFA OMEGA PALEMBANG"];
 let MARQUEE_MS = 800;
@@ -1016,7 +1011,7 @@ const CUE_SHORT = { "1": "Standby", "2": "Strobo cepat", "3": "Strobo biasa", "4
 /* cue "e" dan "c" mengikuti pilihan layar (atas/kiri/tengah/kanan) */
 function resolveMode(k) {
   const m = MODES[k]; if (!m) return null;
-  if (k === "e" || k === "c") {
+  if (k === "c") {
     const t = k === "e" ? marqTargets : camTargets, type = k === "e" ? "marquee" : "cam";
     const o = { label: m.label };
     SCREENS.forEach(s => o[s] = type);
@@ -1036,15 +1031,15 @@ const pad = (n, l = 2) => String(n).padStart(l, "0");
 /* ---------- simpan otomatis (localStorage) + export/import ---------- */
 const LS_KEY = "stageVideotron.v2";
 function snapshot() {
-  return { v: 3, layout: 2, store, freeSlides, textLayers, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
+  return { v: 3, layout: 3, store, freeSlides, textLayers, runTexts: window.runTexts, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
 }
 function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(snapshot())); } catch (e) { /* penyimpanan tidak tersedia */ } }
 function restore(o) {
   if (!o || typeof o !== "object") return false;
-  if (o.store && o.layout === 2) {
+  if (o.store && o.layout === 3) {
     store.scenes = Array.from({ length: NSCENE }, (_, i) => (o.store.scenes && o.store.scenes[i]) || null);
     store.chases = Array.from({ length: NCHASE }, (_, i) => (o.store.chases && o.store.chases[i]) || null);
-    store.links = o.store.links || {};
+    store.links = o.store.links || {}; store.names = o.store.names || {};
   }
   if (Array.isArray(o.freeSlides)) freeSlides = o.freeSlides.filter(s => s && typeof s.text === "string").map(s => ({ text: s.text, targets: s.targets || { center: true } }));
   if (Array.isArray(o.textLayers)) textLayers = o.textLayers.slice(0, 20).filter(x => x && typeof x.text === "string").map((x, i) => ({
@@ -1116,7 +1111,11 @@ for (let i = 0; i < PARLED_COUNT - 1; i++) {
   makeLight({ group: "mhd", label: "D", n: i + 1, x, topPct: 11.2, oy: 3.25, cls: "mh hung", baseAngle: 0,
     inner: `<div class="hang"></div><div class="m-base"></div><div class="m-head"><div class="eye"></div></div>` });
 });
-/* total 37 lampu x 6 channel = 222 channel, mulai CH 17 */
+GRP.spot = 4; GRP.wash = 5;
+[55, 45].forEach((x, i) => makeLight({ group: "spot", label: "S", n: i + 1, x, topPct: 11.3, oy: 2.6, cls: "spot", baseAngle: 0,
+  inner: `<div class="hang"></div><div class="body"><div class="lens"></div></div>` }));
+[97.2, 2.8].forEach((x, i) => makeLight({ group: "wash", label: "W", n: i + 1, x, topPct: 3.5, oy: 2.2, cls: "wash", baseAngle: 0,
+  inner: `<div class="hang"></div><div class="body"><div class="lens"></div></div>` }));
 
 /* =====================================================================
    MESIN DMX  (240 channel)
@@ -1133,6 +1132,7 @@ const pgm = new Uint8Array(241);        // programmer (atur manual)
 const touched = new Uint8Array(241);    // channel yang dipegang programmer
 const glb = new Uint8Array(17);         // channel global (master, grup, warna, panjang)
 for (let c = 1; c <= 8; c++) glb[c] = 255;
+glb[12] = 255; glb[13] = 255;
 glb[11] = 128;
 
 const angleToValue = a => { a = (((a + 180) % 360) + 360) % 360 - 180; return clamp(Math.round(128 + a / 180 * 127), 1, 255); };
@@ -1187,7 +1187,7 @@ function mergeData(d) {
 function compute() {
   dmx.fill(0);
   for (let c = 1; c <= 8; c++) dmx[c] = glb[c];
-  dmx[11] = glb[11];
+  dmx[11] = glb[11]; dmx[12] = glb[12]; dmx[13] = glb[13];
   layers.forEach(L => { const d = layerData(L); if (d) mergeData(d); });
   if (touched[9]) dmx[9] = pgm[9];
   if (touched[10]) dmx[10] = pgm[10];
@@ -1197,14 +1197,15 @@ function compute() {
 function renderLights() {
   const sweepActive = activeSweepSet();
   const mst = blackout ? 0 : dmx[1] / 255;
-  const grpDim = [dmx[2], dmx[3], dmx[4], dmx[5]].map(v => v / 255);
+  const grpDim = [dmx[2], dmx[3], dmx[4], dmx[5], dmx[12], dmx[13]].map(v => v / 255);
   const gr = dmx[6] / 255, gg = dmx[7] / 255, gb = dmx[8] / 255;
   const lenScale = .4 + 1.2 * dmx[11] / 255;
   const mix = (base, c, d) => Math.round(base + (c - base) * d);
   fixtures.forEach(f => {
     const b = f.base, el = f.el;
     const dim = dmx[b] / 255 * mst * grpDim[f.grp];
-    const r = Math.round(dmx[b + 1] * gr), g = Math.round(dmx[b + 2] * gg), bl = Math.round(dmx[b + 3] * gb);
+    const fw = f.g === "spot";
+    const r = fw ? 255 : Math.round(dmx[b + 1] * gr), g = fw ? 255 : Math.round(dmx[b + 2] * gg), bl = fw ? 255 : Math.round(dmx[b + 3] * gb);
     el.style.setProperty("--c", `rgb(${r},${g},${bl})`);
     el.style.setProperty("--lc", `rgb(${mix(23, r, dim)},${mix(24, g, dim)},${mix(29, bl, dim)})`);
     el.style.setProperty("--i", dim.toFixed(3));
@@ -1213,7 +1214,7 @@ function renderLights() {
     if (sv > 0) { el.classList.add("sb"); el.style.setProperty("--sp", (1 / (sv / 255 * 15)).toFixed(3) + "s"); }
     else el.classList.remove("sb");
 
-    const pv = f.g === "cob" ? 0 : (dmx[b + 5] || (dmx[10] > 0 ? angleToValue(f.a) : 0));
+    const pv = f.g === "cob" ? 0 : (f.g === "spot" || f.g === "wash") ? angleToValue(f.a) : (dmx[b + 5] || (dmx[10] > 0 ? angleToValue(f.a) : 0));
     if (pv === 0) {
       el.classList.add("fwd"); el.classList.remove("free");
     } else {
@@ -1222,7 +1223,7 @@ function renderLights() {
       el.style.setProperty("--a", ang.toFixed(1) + "deg");
       const aimed = Math.abs(ang - f.a) < 1.6;
       el.style.setProperty("--len", ((aimed ? f.len : 40) * lenScale).toFixed(1) + "cqw");
-      if ((sweepActive.has(f.idx) || dmx[10] > 0) && f.g !== "cob") {
+      if ((sweepActive.has(f.idx) || dmx[10] > 0) && f.g !== "cob" && f.g !== "spot" && f.g !== "wash") {
         el.classList.add("free");
         el.style.setProperty("--dur", f.dur.toFixed(2) + "s");
       } else el.classList.remove("free");
@@ -1259,7 +1260,8 @@ function touchFix(f, k) {
   touched[ch] = 1;
 }
 function setFixCh(f, k, v) {
-  if (k === 5 && f.g === "cob") return;
+  if (k === 5 && (f.g === "cob" || f.g === "spot" || f.g === "wash")) return;
+  if (f.g === "spot" && k >= 1 && k <= 4) return;
   const b = f.base;
   touchFix(f, k);
   const mark = (channel, value) => { pgm[channel] = value; touched[channel] = 1; };
@@ -1278,7 +1280,7 @@ function setFixCh(f, k, v) {
 const isStrobeCh = ch => ch === 9 || (ch >= 17 && ch <= 238 && (ch - 17) % 6 === 4);
 function setChannel(ch, v) {
   if (isStrobeCh(ch) && v > 0 && !strobeAllowed) { guardStrobe(() => setChannel(ch, v)); return; }
-  if (ch <= 8 || ch === 11) glb[ch] = v;
+  if (ch <= 8 || ch === 11 || ch === 12 || ch === 13) glb[ch] = v;
   else if (ch === 9 || ch === 10) { touched[ch] = 1; pgm[ch] = v; }
   else if (ch >= 17 && ch <= 16 + fixtures.length * 6) { const k = ch - 17; setFixCh(fixtures[Math.floor(k / 6)], k % 6, v); }
   else return;
@@ -1550,7 +1552,7 @@ function setMode(key) {
   const isCue = typeof key === "string";
   const mode = isCue ? resolveMode(key) : key;
   if (!mode) return;
-  const videoOnlyCue = isCue && (key === "e" || key === "c");
+  const videoOnlyCue = isCue && "wertyc".includes(key);
   const links = isCue && !videoOnlyCue ? linkRefs(key) : [];
   if ((mode.strobe || links.some(needsStrobe)) && !strobeAllowed) { guardStrobe(() => setMode(key)); return; }
   applyScreens(mode);
@@ -2138,7 +2140,7 @@ $("#impFile").addEventListener("change", e => {
   const r = new FileReader();
   r.onload = () => {
     try {
-      restore(JSON.parse(r.result)); rebuildFree(); clearLayers(); edKey = null;
+      { const _o = JSON.parse(r.result); restore(_o); if (window.loadRunTexts) window.loadRunTexts(_o); } rebuildFree(); clearLayers(); edKey = null;
       storeChanged(); renderPlaylist(); renderSlides(); flashMsg("IMPORT SELESAI");
     } catch (err) { flashMsg("FILE TIDAK VALID"); }
     e.target.value = "";
@@ -2220,7 +2222,7 @@ $("#qaim").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.a === "sweep") {
     if (!sel.size) { flashMsg("PILIH MOVING HEAD YANG AKAN DI-SWEEP"); return; }
-    const candidates = fixtures.filter(f => sel.has(f.idx) && f.g !== "cob");
+    const candidates = fixtures.filter(f => sel.has(f.idx) && f.g !== "cob" && f.g !== "spot" && f.g !== "wash");
     if (!candidates.length) { flashMsg("SWEEP HANYA UNTUK MOVING HEAD / PARLED"); return; }
     const turnOn = candidates.some(f => !sweepPgm.has(f.idx));
     candidates.forEach(f => {
@@ -2274,8 +2276,10 @@ function updateConsole() {
 function stripIds(n) { n.removeAttribute("id"); n.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); }
 function syncNode(s, d) {
   if (d.className !== s.className) d.className = s.className;
+  if (s.hidden !== d.hidden) d.hidden = s.hidden;
   const st = s.getAttribute("style") || "";
   if ((d.getAttribute("style") || "") !== st) d.setAttribute("style", st);
+  if (s.tagName === "IMG") { const sv = s.getAttribute("src"); if (d.getAttribute("src") !== sv) d.setAttribute("src", sv); return; }
   if (s.tagName === "VIDEO") {
     if (d.srcObject !== s.srcObject) {
       d.srcObject = s.srcObject; d.muted = true;
@@ -2348,20 +2352,39 @@ renderPlaylist(); renderSlides();
 buildLinkUi(); buildChaseSel(); renderSel();
 consoleReady = true;
 setMode("1");
+</script>
 
-/* --- MERGED PATCH SCRIPT --- */
-/* ====== PATCH: 1 videotron besar, DMX preset, strobo fix ====== */
-/* (Opsional) tempel konfigurasi Firebase di sini SEKALI, lalu kolom konfigurasi tidak perlu diisi lagi */
+<script>
+/* ====== PATCH: 1 videotron besar, spot+wash, cue baru, timer, running text, transisi ====== */
+/* (Opsional) tempel konfigurasi Firebase di sini SEKALI */
 window.STAGE_FIREBASE_CONFIG = { apiKey: "", authDomain: "", databaseURL: "", projectId: "", appId: "" };
-
-/* videotron tunggal */
 SCR_DIM.center = [82, 24, 13];
-Object.assign(MODES["4"], { label: "Strobo videotron + lampu menyapu" });
-Object.assign(MODES["5"], { label: "Lampu strobo (videotron gelap)" });
-MODES.q.center = "sponsor"; MODES.q.label = "Sponsor";
-CUE_SHORT["4"] = "Strobo+sweep"; CUE_SHORT["5"] = "Lampu strobo";
-PRES.find(p => p.id === "fx").slides.forEach(s => { if (s.key === "4") s.label = "Strobo + sweep"; if (s.key === "5") s.label = "Lampu strobo"; });
-$$("#cuepad .kb").forEach(b => { const k = b.dataset.k; b.title = MODES[k].label; b.querySelector("small").textContent = CUE_SHORT[k]; });
+
+/* ---------- peta cue baru ---------- */
+Object.keys(MODES).forEach(k => delete MODES[k]);
+Object.keys(CUE_SHORT).forEach(k => delete CUE_SHORT[k]);
+const NEWM = [
+  ["1", "Standby", "standby", "Standby"], ["2", "Hitam", "black", "Hitam"], ["3", "Putih", "white", "Putih"],
+  ["4", "Biru gelap terang", "cb", "Biru"], ["5", "Hijau", "cg", "Hijau"], ["6", "Amber", "ca", "Amber"],
+  ["7", "Ungu", "cp", "Ungu"], ["8", "Oranye", "co", "Oranye"], ["9", "Test pattern warna", "pattern", "Test pattern"],
+  ["0", "Timer", "timer", "Timer"], ["q", "Sponsor", "sponsor", "Sponsor"],
+  ["w", "Running text 1", "marquee1", "Run 1"], ["e", "Running text 2", "marquee2", "Run 2"], ["r", "Running text 3", "marquee3", "Run 3"],
+  ["t", "Running text 4", "marquee4", "Run 4"], ["y", "Running text 5", "marquee5", "Run 5"],
+  ["u", "Transisi (Standby)", "standby", "Transisi"], ["c", "Kamera live", "cam", "Kamera"]
+];
+NEWM.forEach(([k, l, c, s]) => { MODES[k] = { label: l, center: c }; CUE_SHORT[k] = s; });
+MODES.u.fade = "slow";
+CUE_KEYS.length = 0; NEWM.forEach(m => CUE_KEYS.push(m[0]));
+$("#cuepad").innerHTML = CUE_KEYS.map(k => `<button type="button" class="kb cue" data-k="${k}" title="${esc(MODES[k].label)}"><b>${k.toUpperCase()}</b><small>${esc(CUE_SHORT[k])}</small></button>`).join("");
+$("#top .hint").innerHTML = '<kbd>1</kbd>–<kbd>0</kbd> <kbd>Q</kbd> <kbd>W</kbd>–<kbd>Y</kbd> <kbd>U</kbd> <kbd>C</kbd> cue langsung · <kbd>N</kbd> nomor lampu · <kbd>F</kbd> layar penuh';
+
+PRES.length = 0;
+const _sl = (label, key) => ({ label, key });
+PRES.push(
+  { id: "open", name: "Pembukaan Pre Teens", color: "#2f6df4", slides: [_sl("Standby", "1"), _sl("Transisi", "u"), _sl("Sponsor", "q"), _sl("Kamera", "c"), _sl("Timer", "0"), _sl("Hitam", "2")] },
+  { id: "warna", name: "Warna", color: "#e0262d", slides: [_sl("Putih", "3"), _sl("Biru", "4"), _sl("Hijau", "5"), _sl("Amber", "6"), _sl("Ungu", "7"), _sl("Oranye", "8"), _sl("Test pattern", "9")] },
+  { id: "teks", name: "Teks Bebas", color: "#2fb67c", slides: [] });
+pp.pres = "open"; pp.idx = 0; rebuildFree();
 
 function thumb(mode, big) {
   const v = mode.center, type = typeof v === "object" ? "text" : v;
@@ -2373,11 +2396,123 @@ function thumb(mode, big) {
   e.style.display = "none";
   const p = e.previousElementSibling; if (p && /Tampil|Layar|Area/i.test(p.textContent)) p.style.display = "none";
 });
+{ const L = $("#rfLines"); if (L) L.closest("#viewReflow > div").style.display = "none"; }
 
-/* COB tidak bergerak; lompat bank disesuaikan */
-{ const a = $('#bankbar [data-jump="10"]'), b = $('#bankbar [data-jump="13"]'); if (a) a.dataset.jump = "8"; if (b) b.dataset.jump = "11"; }
+/* ---------- transisi halus + tipe layar baru ---------- */
+const GLOWS = { cb: "rgba(10,34,255,.5)", cg: "rgba(0,216,74,.5)", ca: "rgba(255,176,0,.5)", cp: "rgba(155,48,255,.5)", co: "rgba(255,106,0,.5)" };
+{ const _as = applyScreens;
+  applyScreens = function (mode) {
+    _as.apply(this, arguments);
+    const l = els.center; if (!l || l.classList.contains("fx")) return;
+    l.style.setProperty("--fd", mode && mode.fade === "slow" ? ".9s" : ".45s");
+    l.style.animation = "none"; void l.offsetWidth; l.style.animation = "";
+    if (mode && GLOWS[mode.center]) scene.style.setProperty("--glow", GLOWS[mode.center]);
+  }; }
+const PATTERN = '<div class="pat"><div class="pt">' + ["#fff", "#ffe600", "#00e5ff", "#00d84a", "#ff2bd6", "#ff1a1a", "#1a2bff"].map(c => `<i style="background:${c}"></i>`).join("") +
+  '</div><div class="pb">' + ["#1a2bff", "#000", "#ff2bd6", "#000", "#00e5ff", "#000", "#fff"].map(c => `<i style="background:${c}"></i>`).join("") + '</div></div>';
+{ const _at = applyType;
+  applyType = function (layer, type, id) {
+    if (typeof type === "string" && /^marquee\d$/.test(type)) { _at(layer, "marquee", id); layer.dataset.rt = type.slice(7); return; }
+    if (type === "timer") { _at(layer, "timer", id); layer.innerHTML = '<div class="tmbig">00:00</div>'; ftTick(); return; }
+    if (type === "pattern") { _at(layer, "pattern", id); layer.innerHTML = PATTERN; return; }
+    return _at(layer, type, id);
+  }; }
+startMarquee = function (layer) {
+  const rt = $(".rt", layer), id = layer.dataset.scr, slot = runTexts[(+layer.dataset.rt || 1) - 1];
+  const steps = slot.lines.slice(); let i = 0, h = null;
+  const show = () => {
+    if (i >= steps.length) { clearInterval(h); layer.className = "layer black"; layer.innerHTML = ""; return; }
+    rt.textContent = steps[i]; fitText(rt, steps[i], id);
+    rt.style.animation = "none"; void rt.offsetWidth; rt.style.animation = "lfade .25s ease both"; i++;
+  };
+  show(); h = setInterval(show, slot.ms); timers.push(h);
+};
 
-/* strobo */
+/* ---------- running text 5 slot ---------- */
+let _rawRT = []; try { _rawRT = (JSON.parse(localStorage.getItem(LS_KEY)) || {}).runTexts || []; } catch (e) {}
+const _rtItem = (r, i) => ({ name: String(r.name || "Running text " + (i + 1)), lines: r.lines.map(String), ms: clamp(+r.ms || 800, 200, 5000) });
+window.runTexts = Array.from({ length: 5 }, (_, i) => {
+  const r = _rawRT[i];
+  return r && Array.isArray(r.lines) && r.lines.length ? _rtItem(r, i) : { name: "Running text " + (i + 1), lines: i === 0 ? MARQUEE_LINES.slice() : ["TEKS " + (i + 1)], ms: MARQUEE_MS };
+});
+const RT_KEYS = ["w", "e", "r", "t", "y"]; let rtSel = 0;
+function rtDraw() {
+  $("#rtSlots").innerHTML = RT_KEYS.map((k, i) => `<button type="button" data-i="${i}" class="${i === rtSel ? "on" : ""}">${k.toUpperCase()} · ${esc(runTexts[i].name)}</button>`).join("");
+  const r = runTexts[rtSel]; $("#rtName").value = r.name; $("#rtLines").value = r.lines.join("\n"); $("#rtMs").value = r.ms;
+}
+window.loadRunTexts = o => {
+  if (o && Array.isArray(o.runTexts)) o.runTexts.slice(0, 5).forEach((r, i) => { if (r && Array.isArray(r.lines) && r.lines.length) runTexts[i] = _rtItem(r, i); });
+  rtDraw();
+};
+function rtSave() {
+  const lines = $("#rtLines").value.split("\n").map(s => s.trim()).filter(Boolean);
+  runTexts[rtSel] = { name: $("#rtName").value.trim() || "Running text " + (rtSel + 1), lines: lines.length ? lines : ["TEKS"], ms: clamp(+$("#rtMs").value || 800, 200, 5000) };
+  persist(); rtDraw();
+}
+$("#rtSlots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { rtSel = +b.dataset.i; rtDraw(); } });
+$("#rtSave").addEventListener("click", rtSave);
+$("#rtShow").addEventListener("click", () => { rtSave(); setMode(RT_KEYS[rtSel]); });
+rtDraw();
+
+/* ---------- timer layar penuh (tombol 0) ---------- */
+const FT = { run: false, end: 0, t0: 0, left: null, el: 0 };
+const ftTotal = () => clamp(+$("#ftMin").value || 0, 0, 999) * 60 + clamp(+$("#ftSec").value || 0, 0, 59);
+const ftFmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(s % 60); };
+function ftValue() {
+  const t = $("#ftType").value, now = Date.now();
+  if (t === "clock") { const d = new Date(); return [pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()), false]; }
+  if (t === "to") {
+    const [H, M] = ($("#ftTime").value || "00:00").split(":").map(Number), d = new Date(); d.setHours(H, M, 0, 0);
+    if (d <= now) d.setDate(d.getDate() + 1);
+    const s = Math.ceil((d - now) / 1000); return [ftFmt(s), s <= 10];
+  }
+  if (t === "up") return [ftFmt(FT.run ? FT.el + (now - FT.t0) / 1000 : FT.el), false];
+  const rem = FT.run ? Math.max(0, Math.ceil((FT.end - now) / 1000)) : (FT.left === null ? ftTotal() : FT.left);
+  if (FT.run && rem === 0) { FT.run = false; FT.left = 0; }
+  return [ftFmt(rem), rem <= 10 && (FT.run || FT.left === 0)];
+}
+function ftTick() {
+  if (!$("#ftType")) return;
+  const [txt, warn] = ftValue();
+  $$(".tmbig", scene).forEach(e => { if (e.textContent !== txt) e.textContent = txt; e.classList.toggle("warn", warn); });
+  $("#ftNote").textContent = "Tampil: " + txt;
+}
+function ftSync() {
+  const t = $("#ftType").value;
+  $("#ftDur").hidden = t === "to" || t === "clock"; $("#ftAt").hidden = t !== "to";
+  $("#ftStart").hidden = $("#ftStop").hidden = $("#ftReset").hidden = t === "to" || t === "clock";
+}
+function ftReset() { FT.run = false; FT.left = null; FT.el = 0; ftTick(); }
+$("#ftType").addEventListener("change", () => { ftReset(); ftSync(); });
+["ftMin", "ftSec"].forEach(id => $("#" + id).addEventListener("change", ftReset));
+$("#ftStart").addEventListener("click", () => {
+  if (FT.run) return; const now = Date.now();
+  if ($("#ftType").value === "up") { FT.t0 = now; FT.run = true; }
+  else { const base = FT.left > 0 ? FT.left : ftTotal(); FT.end = now + base * 1000; FT.run = true; }
+  ftTick();
+});
+$("#ftStop").addEventListener("click", () => {
+  if (!FT.run) return; const now = Date.now();
+  if ($("#ftType").value === "up") FT.el += (now - FT.t0) / 1000; else FT.left = Math.max(0, Math.ceil((FT.end - now) / 1000));
+  FT.run = false; ftTick();
+});
+$("#ftReset").addEventListener("click", ftReset);
+$("#ftShow").addEventListener("click", () => setMode("0"));
+setInterval(ftTick, 250); ftSync(); ftTick();
+
+/* ---------- konsol: grup spot/wash, bank, label ---------- */
+GLOBAL_LBL.push("SPOT", "WASH");
+GROUPS.splice(GROUPS.length - 1, 0, ["SPOT", f => f.g === "spot"], ["WASH", f => f.g === "wash"]);
+$("#grpbar").innerHTML = GROUPS.map(([n], i) => `<button type="button" data-g="${i}">${n}</button>`).join("") +
+  '<button type="button" id="addMode" title="Aktifkan agar grup menambah pilihan, bukan mengganti">+ TAMBAH</button>';
+{ const jb = g => Math.floor((fixtures.find(f => f.g === g).base - 1) / 16);
+  $$("#bankbar [data-jump]").forEach(b => { const m = { PARLED: "parled", COB: "cob", "MH BAWAH": "mhb", "MH DEPAN": "mhd" }[b.textContent.trim()]; if (m) b.dataset.jump = jb(m); });
+  [["SPOT", "spot"], ["WASH", "wash"]].forEach(([t, g]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.dataset.jump = jb(g);
+    b.addEventListener("click", () => { bank = +b.dataset.jump; updateConsole(); }); $("#bankbar").appendChild(b);
+  }); }
+
+/* ---------- strobo ---------- */
 function clearPgmStrobe() { touched[9] = 0; pgm[9] = 0; fixtures.forEach(f => { touched[f.base + 4] = 0; pgm[f.base + 4] = 0; }); }
 function stopStrobe() {
   clearPgmStrobe();
@@ -2386,12 +2521,12 @@ function stopStrobe() {
   flashMsg("SEMUA STROBO MATI"); refresh();
 }
 { const _sm = setMode;
-  setMode = function (key) { if (typeof key === "string" && key !== "e" && key !== "c") clearPgmStrobe(); return _sm.apply(this, arguments); }; }
+  setMode = function (key) { if (typeof key === "string" && !"wertyc".includes(key)) clearPgmStrobe(); return _sm.apply(this, arguments); }; }
 $("#stopAll").addEventListener("click", () => { clearPgmStrobe(); refresh(); });
 
-/* PRESET DMX bawaan: semua cue langsung punya program lampu */
+/* ---------- preset DMX bawaan ---------- */
 function loadFactory() {
-  const C = { W: [255, 255, 255], R: [255, 26, 16], G: [20, 255, 60], B: [30, 60, 255], Y: [255, 220, 20], C: [0, 230, 255], M: [255, 30, 220], O: [255, 120, 10], GW: [212, 255, 224] };
+  const C = { W: [255, 255, 255], R: [255, 26, 16], BL: [10, 34, 255], GR: [0, 220, 60], AM: [255, 176, 0], PU: [155, 48, 255], OR: [255, 106, 0], Y: [255, 220, 20], C: [0, 230, 255], M: [255, 30, 220] };
   const inw = f => angleToValue(f.x > 50 ? DIAG : -DIAG), ctr = f => angleToValue(f.a);
   const isMh = f => f.g === "mhb" || f.g === "mhd";
   const mk = fn => {
@@ -2402,46 +2537,36 @@ function loadFactory() {
       d[b] = s.dim === undefined ? 255 : s.dim; d[b + 1] = c[0]; d[b + 2] = c[1]; d[b + 3] = c[2];
       if (s.stb) d[b + 4] = s.stb;
       let pan = f.g === "mhb" ? inw(f) : f.g === "mhd" ? ctr(f) : 0;
-      if (s.sw && f.g !== "cob") { sw.push(f.idx); if (!pan) pan = ctr(f); }
-      if (f.g === "cob") pan = 0;
+      if (s.sw && (f.g === "parled" || isMh(f))) { sw.push(f.idx); if (!pan) pan = ctr(f); }
       if (pan) d[b + 5] = pan;
     });
     return { d, sweep: sw };
   };
-  const all = (c, o = {}) => mk(() => Object.assign({ c }, o));
+  const col = (c, dim) => mk(f => f.g === "spot" ? null : { c, dim: dim === undefined ? 255 : dim });
   const list = [
-    mk(f => ({ c: C.B, dim: isMh(f) ? 110 : 90 })),                                   // S1 standby
-    all(C.W, { stb: 204 }),                                                            // S2 strobo cepat
-    all(C.W, { stb: 68 }),                                                             // S3 strobo biasa
-    mk(f => ({ c: [C.C, C.M, C.B, C.Y][f.idx % 4], sw: f.g !== "cob" })),              // S4 sweep warna
-    mk(f => ({ c: [C.C, C.M][f.idx % 2], stb: 204, sw: isMh(f) })),                    // S5 lampu strobo warna
-    all(C.W), all(C.R),                                                                // S6 putih, S7 merah
-    mk(f => ({ c: f.idx % 2 ? C.W : C.R })),                                           // S8 merah-putih
-    mk(f => f.idx % 2 ? { c: C.W, stb: 204 } : { c: C.R, dim: 140 }),                  // S9 garis-garis
-    all(C.GW),                                                                         // S10 hijau keputihan
-    all(C.O, { dim: 150 }),                                                            // S11 hangat
-    mk(f => isMh(f) ? null : { c: C.W, dim: 140 }),                                    // S12 kamera
-    all(C.G), all(C.B), all(C.Y),                                                      // S13-15
-    mk(f => ({ c: f.idx % 2 ? C.M : C.C }))                                            // S16
+    mk(f => f.g === "spot" ? null : { c: C.BL, dim: isMh(f) ? 110 : 90 }),            // S1 standby
+    null,                                                                              // S2 hitam (lampu mati)
+    mk(() => ({ c: C.W })),                                                            // S3 putih (+spot)
+    col(C.BL), col(C.GR), col(C.AM), col(C.PU), col(C.OR),                             // S4-S8
+    mk(f => f.g === "spot" ? null : { c: [C.R, C.Y, C.GR, C.C, C.BL, C.M, C.W][f.idx % 7], sw: true }), // S9 test pattern
+    col(C.W, 110), col(C.OR, 150), col(C.R)                                            // S10 timer, S11 sponsor, S12 merah
   ];
-  store.scenes = Array(NSCENE).fill(null);
-  list.forEach((s, i) => store.scenes[i] = s);
+  store.scenes = Array(NSCENE).fill(null); list.forEach((s, i) => store.scenes[i] = s);
   store.chases = Array(NCHASE).fill(null);
-  store.chases[0] = { steps: [6, 12, 13, 14] };
-  store.chases[1] = { steps: [5, 6] };
-  store.chases[2] = { steps: [6, 14, 12, 13, 15] };
-  store.links = { "1": ["S1"], "2": ["S2"], "3": ["S3"], "4": ["S4"], "5": ["S5"], "6": ["S6"], "7": ["S7"], "8": ["S8"], "9": ["S9"], q: ["S11"], w: ["S10"] };
+  store.chases[0] = { steps: [11, 4, 3, 5] }; store.chases[1] = { steps: [2, 11] }; store.chases[2] = { steps: [3, 6, 7, 5, 4] };
+  store.links = { "1": ["S1"], "3": ["S3"], "4": ["S4"], "5": ["S5"], "6": ["S6"], "7": ["S7"], "8": ["S8"], "9": ["S9"], "0": ["S10"], q: ["S11"], u: ["S1"] };
+  store.names = { S1: "Standby", S3: "Putih", S4: "Biru", S5: "Hijau", S6: "Amber", S7: "Ungu", S8: "Oranye", S9: "Test pattern", S10: "Timer", S11: "Sponsor", S12: "Merah", C1: "Warna bergantian", C2: "Putih-Merah", C3: "Pelangi" };
   clearLayers(); persist(); buildLinkUi(); buildChaseSel(); refresh();
 }
 { let raw = {}; try { raw = JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) {}
-  if (raw.layout !== 2) loadFactory(); }
+  if (raw.layout !== 3) loadFactory(); }
 
 { const ar = $(".armrow");
   const mkb = (id, t, fn, title) => { const b = document.createElement("button"); b.type = "button"; b.className = "rb"; b.id = id; b.textContent = t; b.title = title; b.addEventListener("click", fn); ar.appendChild(b); };
   mkb("stbOff", "STROBO OFF", stopStrobe, "Matikan semua strobo (lampu & videotron)");
-  mkb("btnFactory", "PRESET", () => { if (confirm("Muat ulang program DMX bawaan (Scene 1-16, Chase 1-3, tautan cue)? Scene/Chase tersebut akan ditimpa.")) loadFactory(); }, "Muat program DMX bawaan"); }
+  mkb("btnFactory", "PRESET", () => { if (confirm("Muat ulang program DMX bawaan (Scene 1-12, Chase 1-3, tautan cue)? Scene/Chase tersebut akan ditimpa.")) loadFactory(); }, "Muat program DMX bawaan"); }
 
-/* panel multi-device: konfigurasi Firebase disembunyikan */
+/* ---------- multi-device: konfigurasi Firebase disembunyikan ---------- */
 { const panel = $("#multiDevicePanel");
   const lab = [...panel.querySelectorAll(":scope > label")].find(l => l.textContent.includes("Firebase"));
   if (lab) { const det = document.createElement("details"); det.id = "mdAdv";
@@ -2451,52 +2576,361 @@ function loadFactory() {
 renderPlaylist(); renderSlides(); buildLinkUi(); buildChaseSel(); updateConsole();
 setMode("1");
 
-/* ===== TAMBAHAN TATA LETAK 3 KOLOM: SEARCH, BG QUICK, TOMBOL Q-P ===== */
-(function() {
-  const searchInp = document.getElementById("slideSearch");
-  if (searchInp) {
-    searchInp.addEventListener("input", () => {
-      const q = searchInp.value.trim().toLowerCase();
-      document.querySelectorAll("#viewShow .sl").forEach(card => {
-        const txt = card.textContent.toLowerCase();
-        card.style.display = !q || txt.includes(q) ? "" : "none";
-      });
-    });
-  }
+</script>
+<script>
+/* ===== LAYOUT 3 KOLOM: playlist | slide-background-DMX | output-manual-login ===== */
+(function () {
+  const say = m => { const n = document.getElementById("lgNote"); if (n) n.textContent = m; };
+  const guard = (name, fn) => { try { fn(); } catch (err) { console.error("[layout:" + name + "]", err); say("Error " + name + ": " + err.message); } };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const emit = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
+  const LS_SONGS = "stageVideotron.songs", LS_BG = "stageVideotron.bg", LS_TX = "stageVideotron.bebas";
+  const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { say("Penyimpanan browser penuh. Hapus beberapa background."); return false; } };
+  let songs = load(LS_SONGS, []), bgLib = load(LS_BG, []), bebas = load(LS_TX, []);
+  if (!Array.isArray(songs) || !songs.length) songs = [
+    { id: uid(), title: "Lagu 1 (klik ✎ untuk ubah judul)", slides: ["Tulis lirik baris 1\nbaris 2", "Slide ke-2", "Slide ke-3"] },
+    { id: uid(), title: "Lagu 2", slides: ["Lirik lagu 2"] },
+    { id: uid(), title: "Lagu 3", slides: ["Lirik lagu 3"] }];
+  if (!Array.isArray(bgLib)) bgLib = []; if (!Array.isArray(bebas)) bebas = [];
+  let curSong = songs[0].id, editing = false, litKey = "", liveBg = "", pendingBg = "", phones = {}, myNo = 0;
+  window.__camSel = 0; window.__myNo = 0; window.__bgLib = () => bgLib;
+  const cur = () => songs.find(s => s.id === curSong) || songs[0];
 
-  const bgRow = document.getElementById("bgQuickRow");
-  if (bgRow) {
-    bgRow.addEventListener("click", e => {
-      const btn = e.target.closest("button[data-bg]");
-      if (!btn) return;
-      const t = btn.dataset.bg;
-      applyScreens({ top: t, left: t, center: t, right: t });
-      liveRef = "media:" + t;
-      liveType = "media";
-      setStatus("Background: " + btn.textContent.trim());
-      renderSlides();
-    });
-  }
+  const APP = `
+<div id="app">
+ <div class="col" id="colL">
+  <section class="box" id="bxPl"><h3><span>PLAYLIST</span><button id="plAdd" type="button">+ Lagu</button></h3><div class="bx-body" id="plList"></div></section>
+  <section class="box" id="bxTab"><h3><span>BACKGROUND</span></h3><div class="bx-body" id="tabMenu"></div></section>
+  <section class="box" id="bxSearch"><h3><span>SEARCH</span></h3><div class="srw"><input id="srQ" type="text" placeholder="search: [scene] [chase]" autocomplete="off"></div><div class="bx-body" id="srRes"></div></section>
+ </div>
+ <div class="col" id="colC">
+  <section class="box" id="bxSlides"><h3><span id="slTitle">LIRIK</span><button id="btnEdit" type="button">Edit lirik</button><button id="btnClr" type="button">Hapus teks</button></h3><div class="bx-body" id="slGrid"></div></section>
+  <section class="box" id="bxMid"><h3><span id="midTitle">BACKGROUND</span></h3><div class="bx-body" id="midBody">
+    <div class="pane" id="pane-bg"><div class="row"><button type="button" id="bgUp" class="on">+ Upload background</button><input type="file" id="bgFile" accept="image/*" multiple hidden><span class="hint" id="bgNote">Gambar dari perangkat ini (otomatis dikecilkan 1280×720)</span></div><div class="cards" id="bgGrid"></div></div>
+    <div class="pane" id="pane-cam" hidden><div class="camgrid" id="camGrid"></div></div>
+    <div class="pane" id="pane-rt" hidden></div>
+    <div class="pane" id="pane-tx" hidden><textarea id="txIn" spellcheck="false" placeholder="Ketik teks bebas…"></textarea><div class="row"><button type="button" id="txShow" class="on">Tampilkan</button><button type="button" id="txSave">Simpan ke daftar</button><button type="button" id="txHide">Hapus teks</button></div><div class="cards" id="txList"></div></div>
+    <div class="pane" id="pane-tm" hidden></div>
+  </div></section>
+  <section class="box" id="bxDmx"><h3><span>AREA DMX (geser untuk melihat semua kontrol)</span></h3><div class="bx-body" id="dmxHost"></div></section>
+ </div>
+ <div class="col" id="colR">
+  <section class="box" id="bxOut"><h3><span>LAYAR OUTPUT</span><button id="btnOpenStage" type="button">Buka Output</button><button id="btnFs" type="button">Layar penuh</button><button id="btnNum" type="button">No. lampu</button></h3><div id="outHost"></div></section>
+  <section class="box" id="bxMan"><h3><span>TOMBOL MANUAL 0-9 &amp; Q-P</span></h3><div class="bx-body"><div id="manGrid"></div></div></section>
+  <section class="box" id="bxLogin"><h3><span>LOGIN</span></h3><div class="bx-body" id="loginHost"></div></section>
+ </div>
+</div>`;
 
-  // Tombol tambahan R, T, Y, U, I, O, P agar deretan Q-P lengkap memicu Scene 1-7
-  const qpHost = document.getElementById("qpExtra");
-  const extraKeys = [
-    ["r", "S1"], ["t", "S2"], ["y", "S3"], ["u", "S4"], ["i", "S5"], ["o", "C1"], ["p", "C2"]
-  ];
-  if (qpHost) {
-    qpHost.innerHTML = extraKeys.map(([k, ref]) =>
-      `<button type="button" class="kb" data-qpref="${ref}" data-key="${k}" title="Tombol ${k.toUpperCase()} -> ${ref}"><b>${k.toUpperCase()}</b><br><small style="font-size:8px;color:#8a8e9a">${ref}</small></button>`
-    ).join("");
-    qpHost.addEventListener("click", e => {
-      const b = e.target.closest("button[data-qpref]");
-      if (b) toggleRef(b.dataset.qpref);
-    });
+  /* ---------- 1. bangun layout & pindahkan panel lama ---------- */
+  guard("dom", () => {
+    document.body.insertAdjacentHTML("beforeend", APP);
+    miniDismissed = true;
+    $("#dmxHost").appendChild($("#dmxPanel"));
+    $("#loginHost").appendChild($("#multiDevicePanel"));
+    const cp = $(".cam-panel"); if (cp) $("#pane-cam").appendChild(cp);
+    const rp = $("#rtPanel"); if (rp) $("#pane-rt").appendChild(rp);
+    const tp = $("#timerPanel"); if (tp) $("#pane-tm").appendChild(tp);
+    const pb = document.createElement("div"); pb.id = "phBox"; pb.hidden = true;
+    pb.innerHTML = '<h4>Pilih nomor HP (1–20)</h4><div id="phGrid"></div><div class="hint">Merah = sudah dipakai perangkat lain · Hijau = nomor Anda</div>';
+    $("#multiDevicePanel").appendChild(pb);
+    const note = document.createElement("div"); note.id = "lgNote"; $("#loginHost").appendChild(note);
+  });
+
+  /* ---------- 2. overlay lirik/teks (di atas background) ---------- */
+  const lyr = document.createElement("div"); lyr.className = "lyr off"; lyr.innerHTML = '<div class="rt"></div>';
+  guard("lyr", () => { $("#screen-center").appendChild(lyr); });
+  function applyLyric(text) {
+    const rt = $(".rt", lyr);
+    if (!text) { rt.textContent = ""; lyr.classList.add("off"); return; }
+    lyr.classList.remove("off"); rt.textContent = text; fitText(rt, text, "center");
+    rt.style.animation = "none"; void rt.offsetWidth; rt.style.animation = "lfade .35s ease both";
   }
-  document.addEventListener("keydown", e => {
-    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.closest("input, textarea, select, [contenteditable]")) return;
-    const hit = extraKeys.find(([k]) => k === e.key.toLowerCase());
-    if (hit) toggleRef(hit[1]);
+  function showText(text) { applyLyric(text); emit("cmd-out", { t: "lyric", text }); }
+  function clearText() { litKey = ""; applyLyric(""); emit("cmd-out", { t: "lyric", text: "" }); drawSlides(); }
+
+  /* ---------- 3. background ---------- */
+  function applyBg(id) {
+    const it = bgLib.find(x => x.id === id);
+    if (!it) { pendingBg = id; return; }
+    pendingBg = ""; timers.forEach(clearInterval); timers = [];
+    const l = els.center; l.className = "layer bgimg"; l.innerHTML = "";
+    const img = new Image(); img.src = it.data; l.appendChild(img);
+    l.style.setProperty("--fd", ".45s"); l.style.animation = "none"; void l.offsetWidth; l.style.animation = "";
+    liveRef = "bg:" + id; liveType = "bg"; liveBg = id; setStatus("Background: " + it.name);
+    scene.style.setProperty("--glow", "transparent"); drawBg();
+  }
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("Gambar tidak bisa dibuka")); i.src = src; });
+  async function toData(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await loadImg(url), sc = Math.min(1, 1280 / img.width, 720 / img.height), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .72);
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function thumbOf(data) {
+    const img = await loadImg(data), c = document.createElement("canvas"); c.width = 160; c.height = 90;
+    c.getContext("2d").drawImage(img, 0, 0, 160, 90); return c.toDataURL("image/jpeg", .6);
+  }
+  function drawBg() {
+    const g = $("#bgGrid"); if (!g) return;
+    g.innerHTML = bgLib.map(b => `<div class="bgc ${liveBg === b.id ? "live" : ""}" data-id="${b.id}" style="background-image:url('${b.thumb || b.data}')"><span>${esc(b.name)}</span><button type="button" class="x" data-del="1" title="Hapus">×</button></div>`).join("") || '<div class="empty">Belum ada background. Klik "+ Upload background".</div>';
+  }
+  guard("bg", () => {
+    $("#bgUp").addEventListener("click", e => { if (e.isTrusted) $("#bgFile").click(); });
+    $("#bgFile").addEventListener("change", async e => {
+      if (!e.isTrusted) return;
+      const files = [...(e.target.files || [])].filter(f => f.type.startsWith("image/"));
+      for (const f of files) {
+        try {
+          const data = await toData(f), thumb = await thumbOf(data);
+          const it = { id: uid(), name: f.name.replace(/\.[^.]+$/, "").slice(0, 30), data, thumb };
+          bgLib.push(it); save(LS_BG, bgLib); drawBg(); emit("bg-add", { id: it.id, name: it.name, data: it.data });
+        } catch (err) { say("Gagal membaca " + f.name + ": " + err.message); }
+      }
+      e.target.value = "";
+    });
+    $("#bgGrid").addEventListener("click", e => {
+      if (!e.isTrusted) return;
+      const c = e.target.closest(".bgc"); if (!c) return;
+      const id = c.dataset.id;
+      if (e.target.dataset.del) {
+        if (!confirm("Hapus background ini?")) return;
+        bgLib = bgLib.filter(b => b.id !== id); save(LS_BG, bgLib); drawBg(); emit("bg-del", { id }); return;
+      }
+      applyBg(id); emit("cmd-out", { t: "bg", id });
+    });
+    drawBg();
+  });
+
+  /* ---------- 4. playlist lagu + lirik ---------- */
+  const saveSongs = () => save(LS_SONGS, songs);
+  function drawPl() {
+    $("#plList").innerHTML = songs.map((s, i) => `<div class="pl2 ${s.id === curSong ? "on" : ""}" data-id="${s.id}"><span class="pn">${i + 1}</span><span class="pt2">${esc(s.title)}</span><button type="button" data-act="ren" title="Ubah judul">✎</button><button type="button" data-act="del" title="Hapus lagu">×</button></div>`).join("");
+  }
+  function drawSlides() {
+    const s = cur(), g = $("#slGrid"); $("#slTitle").textContent = "LIRIK · " + s.title;
+    $("#btnEdit").textContent = editing ? "Batal edit" : "Edit lirik";
+    if (editing) {
+      g.innerHTML = `<textarea id="lyEd" spellcheck="false">${esc(s.slides.join("\n\n"))}</textarea><div class="row"><button type="button" id="lySave" class="on">Simpan lirik</button><span class="hint">Pisahkan tiap slide dengan 1 baris kosong</span></div>`; return;
+    }
+    g.innerHTML = '<div class="cards">' + s.slides.map((t, i) => `<div class="card ${litKey === s.id + ":" + i ? "live" : ""}" data-i="${i}"><b>${i + 1}</b>${esc(t)}</div>`).join("") + "</div>" ||
+      "";
+    if (!s.slides.length) g.innerHTML = '<div class="empty">Belum ada lirik. Klik "Edit lirik".</div>';
+  }
+  function stepSlide(d) {
+    const s = cur(); if (!s.slides.length) return;
+    const k = litKey.startsWith(s.id + ":") ? +litKey.split(":")[1] : -1;
+    const n = Math.max(0, Math.min(s.slides.length - 1, k + d));
+    litKey = s.id + ":" + n; showText(s.slides[n]); drawSlides();
+  }
+  guard("playlist", () => {
+    $("#plAdd").addEventListener("click", e => {
+      if (!e.isTrusted) return;
+      const s = { id: uid(), title: "Lagu " + (songs.length + 1), slides: [] }; songs.push(s); curSong = s.id; editing = true; saveSongs(); drawPl(); drawSlides();
+    });
+    $("#plList").addEventListener("click", e => {
+      if (!e.isTrusted) return;
+      const row = e.target.closest(".pl2"); if (!row) return;
+      const s = songs.find(x => x.id === row.dataset.id); if (!s) return;
+      const act = e.target.dataset.act;
+      if (act === "del") {
+        if (!confirm('Hapus lagu "' + s.title + '"?')) return;
+        songs = songs.filter(x => x !== s);
+        if (!songs.length) songs.push({ id: uid(), title: "Lagu baru", slides: [] });
+        if (curSong === s.id) curSong = songs[0].id;
+        saveSongs(); drawPl(); drawSlides(); return;
+      }
+      if (act === "ren") {
+        const sp = $(".pt2", row), inp = document.createElement("input");
+        inp.type = "text"; inp.className = "ptin"; inp.value = s.title; inp.maxLength = 60; sp.replaceWith(inp); inp.focus(); inp.select();
+        let done = false;
+        const fin = () => { if (done) return; done = true; s.title = inp.value.trim() || s.title; saveSongs(); drawPl(); drawSlides(); };
+        inp.addEventListener("blur", fin); inp.addEventListener("keydown", ev => { if (ev.key === "Enter") inp.blur(); });
+        return;
+      }
+      if (e.target.classList.contains("ptin")) return;
+      curSong = s.id; editing = false; drawPl(); drawSlides();
+    });
+    $("#btnEdit").addEventListener("click", e => { if (!e.isTrusted) return; editing = !editing; drawSlides(); });
+    $("#btnClr").addEventListener("click", e => { if (e.isTrusted) clearText(); });
+    $("#slGrid").addEventListener("click", e => {
+      if (!e.isTrusted) return;
+      const s = cur();
+      if (e.target.id === "lySave") {
+        s.slides = $("#lyEd").value.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean); editing = false; saveSongs(); drawSlides(); return;
+      }
+      const c = e.target.closest(".card"); if (!c || editing) return;
+      litKey = s.id + ":" + c.dataset.i; showText(s.slides[+c.dataset.i]); drawSlides();
+    });
+    drawPl(); drawSlides();
+  });
+
+  /* ---------- 5. tab background / kamera / running text / teks bebas / timer ---------- */
+  const TABS = [["bg", "Background"], ["cam", "Live camera"], ["rt", "Running text"], ["tx", "Teks bebas"], ["tm", "Timer"]];
+  function showTab(t) {
+    $$("#tabMenu .tab").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+    TABS.forEach(([k, n]) => { $("#pane-" + k).hidden = k !== t; if (k === t) $("#midTitle").textContent = n.toUpperCase(); });
+  }
+  guard("tabs", () => {
+    $("#tabMenu").innerHTML = TABS.map(([k, n]) => `<button type="button" class="tab" data-t="${k}">${n}</button>`).join("");
+    $("#tabMenu").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showTab(b.dataset.t); });
+    showTab("bg");
+  });
+
+  /* teks bebas */
+  function drawTx() {
+    $("#txList").innerHTML = bebas.map((t, i) => `<div class="card" data-i="${i}">${esc(t)}<button type="button" class="x" data-del="1">×</button></div>`).join("");
+  }
+  guard("bebas", () => {
+    $("#txShow").addEventListener("click", e => { if (e.isTrusted) showText($("#txIn").value.trim()); });
+    $("#txHide").addEventListener("click", e => { if (e.isTrusted) clearText(); });
+    $("#txSave").addEventListener("click", e => {
+      if (!e.isTrusted) return; const t = $("#txIn").value.trim(); if (!t) return; bebas.push(t); save(LS_TX, bebas); drawTx();
+    });
+    $("#txList").addEventListener("click", e => {
+      if (!e.isTrusted) return; const c = e.target.closest(".card"); if (!c) return; const i = +c.dataset.i;
+      if (e.target.dataset.del) { bebas.splice(i, 1); save(LS_TX, bebas); drawTx(); return; }
+      $("#txIn").value = bebas[i]; showText(bebas[i]);
+    });
+    drawTx();
+  });
+
+  /* live camera 1-20 */
+  fillCam = function (layer) {
+    const stage = document.body.classList.contains("stage-mode") || window.__stageDisplayRole === "stage", n = window.__camSel || 0;
+    let s = null;
+    if (stage) s = (window.__camStreams || {})[n] || null;
+    else if (!n || n === window.__myNo) s = camStream;
+    if (s) {
+      layer.innerHTML = '<video autoplay muted playsinline></video>';
+      const v = $("video", layer); v.srcObject = s; const p = v.play && v.play(); if (p && p.catch) p.catch(() => {});
+    } else layer.innerHTML = '<span class="camoff">' + (n ? "KAMERA " + n + (stage ? " BELUM TERHUBUNG" : " (tampil di Stage)") : "KAMERA BELUM DIPILIH") + "</span>";
+  };
+  function drawCams() {
+    const g = $("#camGrid"); if (!g) return;
+    g.innerHTML = Array.from({ length: 20 }, (_, i) => {
+      const n = i + 1, on = !!phones[n];
+      return `<button type="button" id="camBtn-${n}" class="camb ${on ? "online" : ""} ${window.__camSel === n ? "sel" : ""}" title="${on ? "HP " + n + " online" : "HP " + n + " belum masuk"}">Camera ${n}</button>`;
+    }).join("");
+  }
+  function selectCam(n) { window.__camSel = n; drawCams(); setMode("c"); }
+  guard("cams", () => {
+    $("#camGrid").addEventListener("click", e => { const b = e.target.closest(".camb"); if (b) selectCam(+b.id.slice(7)); });
+    drawCams();
+  });
+
+  /* ---------- 6. login: nomor HP 1-20 ---------- */
+  function drawPh() {
+    const g = $("#phGrid"); if (!g) return;
+    g.innerHTML = Array.from({ length: 20 }, (_, i) => {
+      const n = i + 1, p = phones[n], mine = !!p && p.id === window.__stageDeviceId, taken = !!p && !mine;
+      return `<button type="button" class="ph ${taken ? "taken" : ""} ${mine ? "mine" : ""}" data-n="${n}" ${taken ? "disabled" : ""}>${n}</button>`;
+    }).join("");
+  }
+  guard("login", () => {
+    $("#phGrid").addEventListener("click", e => {
+      if (!e.isTrusted) return; const b = e.target.closest(".ph"); if (!b || b.disabled) return;
+      emit("claim-phone", +b.dataset.n);
+    });
+    const panel = $("#multiDevicePanel"), host = $("#loginHost");
+    new MutationObserver(() => {
+      const st = document.body.classList.contains("stage-mode");
+      if (st && panel.parentElement !== document.body) document.body.appendChild(panel);
+      else if (!st && panel.parentElement !== host) host.insertBefore(panel, host.firstChild);
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("md-connected", e => {
+      const ctl = e.detail && e.detail.role === "control"; $("#phBox").hidden = !ctl;
+      say(ctl ? "Terhubung. Pilih nomor HP Anda (1–20)." : "Terhubung sebagai Stage.");
+    });
+    document.addEventListener("md-disconnected", () => { phones = {}; myNo = 0; window.__myNo = 0; $("#phBox").hidden = true; drawPh(); drawCams(); say("Koneksi diputus."); });
+    document.addEventListener("phones-update", e => {
+      phones = (e.detail && e.detail.phones) || {};
+      const m = Object.keys(phones).find(n => phones[n] && phones[n].id === window.__stageDeviceId);
+      myNo = m ? +m : 0; window.__myNo = myNo; drawPh(); drawCams();
+    });
+    document.addEventListener("phone-claimed", e => say("Anda masuk sebagai HP " + e.detail + "."));
+    document.addEventListener("phone-denied", e => say("Nomor " + e.detail + " sudah dipakai perangkat lain."));
+    document.addEventListener("login-msg", e => say(e.detail));
+    drawPh();
+  });
+
+  /* sinkron background & perintah dari control ke stage */
+  guard("sync", () => {
+    document.addEventListener("cmd-in", e => {
+      const a = e.detail || {};
+      if (a.t === "lyric") applyLyric(a.text || ""); else if (a.t === "bg") applyBg(a.id);
+    });
+    document.addEventListener("bg-in", e => {
+      const d = e.detail; if (!d || bgLib.some(x => x.id === d.id)) return;
+      const it = { id: d.id, name: d.name || "bg", data: d.data, thumb: "" }; bgLib.push(it); drawBg();
+      if (pendingBg === d.id) applyBg(d.id);
+      thumbOf(d.data).then(t => { it.thumb = t; save(LS_BG, bgLib); drawBg(); }).catch(() => {});
+    });
+    document.addEventListener("bg-out", e => { bgLib = bgLib.filter(b => b.id !== e.detail.id); drawBg(); });
+    document.addEventListener("cam-streams", e => { if (window.__camSel === e.detail.n) refreshCam(); });
+  });
+
+  /* ---------- 7. tombol manual 0-9 & Q-P ---------- */
+  const MAN = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p"];
+  const EXTRA = { i: "Kamera", o: "Hapus teks", p: "Blackout" };
+  guard("manual", () => {
+    $("#manGrid").innerHTML = MAN.map(k => `<button type="button" class="mb" id="mb-${k}" data-k="${k}"><b>${k.toUpperCase()}</b><small>${esc(CUE_SHORT[k] || EXTRA[k] || "")}</small></button>`).join("");
+    $("#manGrid").addEventListener("click", e => {
+      const b = e.target.closest(".mb"); if (!b) return; const k = b.dataset.k;
+      if (k === "o") { if (e.isTrusted) clearText(); }
+      else if (k === "p") { if (e.isTrusted) $("#blackout").click(); }
+      else if (k === "i") setMode("c");
+      else setMode(k);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { stepSlide(e.key === "ArrowRight" ? 1 : -1); e.preventDefault(); return; }
+      let k = (e.key || "").toLowerCase(); if (k === "c") k = "i";
+      if (!MAN.includes(k)) return;
+      e.preventDefault(); e.stopPropagation();
+      if (k === "o") clearText(); else if (k === "p") $("#blackout").click(); else $("#mb-" + k).click();
+    }, true);
+    setInterval(() => {
+      $$("#manGrid .mb").forEach(b => { const k = b.dataset.k; b.classList.toggle("on", k === "i" ? liveRef === "c" : (liveType === "slide" && liveRef === k)); });
+    }, 400);
+  });
+
+  /* ---------- 8. search scene & chase ---------- */
+  function drawSearch() {
+    const q = ($("#srQ").value || "").toLowerCase().replace(/^\s*search:/, "").trim(), toks = q.split(/\s+/).filter(Boolean);
+    const names = store.names || {}, act = new Set(layers.map(L => L.ref)), rows = [];
+    for (let i = 0; i < NSCENE; i++) {
+      if (!store.scenes[i]) continue; const r = "S" + (i + 1), nm = names[r] || "";
+      if (toks.every(t => (r + " scene sence " + nm).toLowerCase().includes(t))) rows.push([r, "Scene " + (i + 1) + (nm ? " · " + nm : "")]);
+    }
+    for (let i = 0; i < NCHASE; i++) {
+      const r = "C" + (i + 1); if (!refExists(r)) continue; const nm = names[r] || "";
+      if (toks.every(t => ("ch" + (i + 1) + " " + r + " chase " + nm).toLowerCase().includes(t))) rows.push([r, "Chase " + (i + 1) + (nm ? " · " + nm : "")]);
+    }
+    $("#srRes").innerHTML = rows.map(([r, l]) => `<button type="button" class="sr ${act.has(r) ? "on" : ""}" id="sr-${r}" data-r="${r}">${esc(l)}</button>`).join("") || '<div class="empty">Tidak ada hasil</div>';
+  }
+  guard("search", () => {
+    $("#srQ").addEventListener("input", drawSearch);
+    $("#srRes").addEventListener("click", e => { const b = e.target.closest(".sr"); if (b) { toggleRef(b.dataset.r); drawSearch(); } });
+    const _sc = storeChanged; storeChanged = function () { _sc.apply(this, arguments); drawSearch(); };
+    setInterval(drawSearch, 1500); drawSearch();
+  });
+
+  /* ---------- 9. toolbar output + layar output (cermin) ---------- */
+  guard("output", () => {
+    const tick = makeMirror($("#outHost"), [scene]); setInterval(tick, 80);
+    $("#btnFs").addEventListener("click", e => { if (e.isTrusted) toggleFs(); });
+    $("#btnNum").addEventListener("click", e => { if (e.isTrusted) toggleNum(); });
+    $("#btnOpenStage").addEventListener("click", e => {
+      if (!e.isTrusted) return;
+      const room = ($("#mdRoom").value || "").trim().toUpperCase();
+      if (!room) { say("Isi Room ID dulu."); return; }
+      const u = new URL(location.href); u.searchParams.set("stageOutput", "1"); u.searchParams.set("room", room);
+      if (!window.open(u.toString(), "StageVideotronOutput")) say("Popup diblokir. Izinkan pop-up lalu coba lagi.");
+    });
   });
 })();
 
@@ -2584,9 +3018,9 @@ async function connect(){try{
  }
  if(unsubscribe)unsubscribe();let first=true;
  unsubscribe=onValue(ref(db,roomPath+"/latest"),snap=>{const a=snap.val();if(first){first=false;if(a?.id)lastRemoteId=a.id;return;}if(!a||a.id===lastRemoteId||a.from===window.__stageDeviceId)return;lastRemoteId=a.id;replay(a);},err=>status("Firebase: "+err.message,"err"));
- connected=true;document.body.classList.toggle("md-connected",role==="stage");if(role==="control"&&window.__stageStartCameraRelay&&window.__stageLocalCameraStream)window.__stageStartCameraRelay(window.__stageLocalCameraStream);status("Terhubung • Room "+room+" • "+(role==="stage"?"Stage display":"Full control"),"ok");
+ connected=true;document.body.classList.toggle("md-connected",role==="stage");if(role==="control"&&window.__stageStartCameraRelay&&window.__stageLocalCameraStream)window.__stageStartCameraRelay(window.__stageLocalCameraStream);status("Terhubung • Room "+room+" • "+(role==="stage"?"Stage display":"Full control"),"ok");document.dispatchEvent(new CustomEvent("md-connected",{detail:{room,role}}));
  }catch(e){connected=false;status("Gagal terhubung: "+e.message,"err");}}
-function disconnect(){if(unsubscribe)unsubscribe();unsubscribe=null;if(camOfferUnsub){camOfferUnsub();camOfferUnsub=null;}if(camStopUnsub){camStopUnsub();camStopUnsub=null;}closeCamPeer();connected=false;db=null;roomPath=null;window.__stageDisplayRole="";remoteCamStream=null;document.dispatchEvent(new CustomEvent("stage-remote-camera",{detail:null}));document.body.classList.remove("md-connected","stage-mode");status("Koneksi diputuskan.");}
+function disconnect(){if(unsubscribe)unsubscribe();unsubscribe=null;if(camOfferUnsub){camOfferUnsub();camOfferUnsub=null;}if(camStopUnsub){camStopUnsub();camStopUnsub=null;}closeCamPeer();connected=false;db=null;roomPath=null;window.__stageDisplayRole="";remoteCamStream=null;document.dispatchEvent(new CustomEvent("stage-remote-camera",{detail:null}));document.body.classList.remove("md-connected","stage-mode");status("Koneksi diputuskan.");document.dispatchEvent(new CustomEvent("md-disconnected"));}
 window.__stageDeviceId=window.__stageDeviceId||crypto.randomUUID();
 $md("mdGenerate").addEventListener("click",randomRoom);
 $md("mdConnect").addEventListener("click",connect);
@@ -2607,5 +3041,144 @@ if (stageOutputParams.get("stageOutput") === "1") {
 }
 </script>
 
+<script type="module">
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getDatabase, ref, set, get, remove, onValue, onChildAdded, onChildRemoved, runTransaction, onDisconnect } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+const E = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
+const me = () => window.__stageDeviceId;
+const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+let C = null, subs = [], myNo = 0, prevOd = null, peers = {}, handled = {}, camPeer = null, camAns = null;
+const streams = (window.__camStreams = window.__camStreams || {});
+
+function unsubAll() { subs.forEach(f => { try { f(); } catch (e) {} }); subs = []; }
+function waitIce(pc) {
+  return new Promise(res => {
+    if (pc.iceGatheringState === "complete") return res();
+    const t = setTimeout(res, 5000);
+    pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(t); res(); } });
+  });
+}
+function release() {
+  try { if (prevOd) prevOd.cancel(); } catch (e) {}
+  prevOd = null;
+  if (C && myNo) remove(ref(C.db, C.base + "/phones/" + myNo)).catch(() => {});
+  if (C && myNo && camAns) { try { camAns(); } catch (e) {} camAns = null; }
+  myNo = 0;
+}
+function closePeers() {
+  Object.values(peers).forEach(p => { try { p.close(); } catch (e) {} }); peers = {}; handled = {};
+  if (camPeer) { try { camPeer.close(); } catch (e) {} camPeer = null; }
+  Object.keys(streams).forEach(k => delete streams[k]);
+}
+
+document.addEventListener("md-connected", e => {
+  const d = e.detail || {}; unsubAll();
+  try { C = { db: getDatabase(getApps()[0]), base: "rooms/" + d.room, role: d.role }; setup(); }
+  catch (err) { E("login-msg", "Gagal menyiapkan sinkronisasi: " + err.message); }
+});
+document.addEventListener("md-disconnected", () => { release(); unsubAll(); closePeers(); C = null; E("phones-update", { phones: {} }); });
+
+function setup() {
+  const { db, base, role } = C;
+  subs.push(onValue(ref(db, base + "/phones"), s => E("phones-update", { phones: s.val() || {} }), err => E("login-msg", "Presence: " + err.message)));
+  subs.push(onChildAdded(ref(db, base + "/bg"), s => { const v = s.val(); if (v && v.data) E("bg-in", { id: s.key, name: v.name, data: v.data }); }));
+  subs.push(onChildRemoved(ref(db, base + "/bg"), s => E("bg-out", { id: s.key })));
+  let first = true;
+  subs.push(onValue(ref(db, base + "/cmd"), s => {
+    const a = s.val();
+    if (first) { first = false; return; }
+    if (!a || a.from === me() || role !== "stage") return;
+    E("cmd-in", a);
+  }));
+  if (role === "stage") {
+    subs.push(onValue(ref(db, base + "/camera"), s => {
+      const all = s.val() || {};
+      Object.entries(all).forEach(([n, v]) => {
+        if (v && v.offer && v.offer.at !== handled[n]) { handled[n] = v.offer.at; answerOffer(+n, v.offer); }
+      });
+    }));
+  }
+  if (role === "control") {
+    const saved = +localStorage.getItem("stageVideotron.phoneNo") || 0;
+    if (saved) setTimeout(() => claim(saved), 600);
+    syncBg();
+  }
+}
+
+async function claim(n) {
+  if (!C || C.role !== "control") return;
+  const r = ref(C.db, C.base + "/phones/" + n);
+  try {
+    const res = await runTransaction(r, cur => (cur && cur.id !== me()) ? undefined : { id: me(), at: Date.now() });
+    if (!res.committed) { E("phone-denied", n); return; }
+    if (myNo && myNo !== n) {
+      try { if (prevOd) prevOd.cancel(); } catch (e) {}
+      remove(ref(C.db, C.base + "/phones/" + myNo)).catch(() => {});
+    }
+    myNo = n; prevOd = onDisconnect(r); await prevOd.remove();
+    localStorage.setItem("stageVideotron.phoneNo", String(n));
+    E("phone-claimed", n);
+    if (window.__stageLocalCameraStream) startRelay(window.__stageLocalCameraStream);
+  } catch (err) { E("login-msg", "Gagal memilih nomor: " + err.message); }
+}
+document.addEventListener("claim-phone", e => claim(e.detail));
+
+/* kirim perintah (lirik/background) dari control ke stage */
+document.addEventListener("cmd-out", e => {
+  if (!C || C.role !== "control") return;
+  set(ref(C.db, C.base + "/cmd"), { ...e.detail, id: crypto.randomUUID(), from: me(), at: Date.now() }).catch(err => E("login-msg", "Gagal kirim: " + err.message));
+});
+/* background tersinkron lewat Firebase */
+document.addEventListener("bg-add", e => {
+  if (!C || C.role !== "control") return; const d = e.detail;
+  set(ref(C.db, C.base + "/bg/" + d.id), { name: d.name, data: d.data }).catch(err => E("login-msg", "Upload background gagal: " + err.message));
+});
+document.addEventListener("bg-del", e => { if (C && C.role === "control") remove(ref(C.db, C.base + "/bg/" + e.detail.id)).catch(() => {}); });
+async function syncBg() {
+  try {
+    const have = (await get(ref(C.db, C.base + "/bg"))).val() || {};
+    (window.__bgLib ? window.__bgLib() : []).forEach(it => { if (!have[it.id]) set(ref(C.db, C.base + "/bg/" + it.id), { name: it.name, data: it.data }).catch(() => {}); });
+  } catch (e) {}
+}
+
+/* kamera HP -> Stage (satu koneksi per nomor HP) */
+async function startRelay(stream) {
+  if (!C || C.role !== "control" || !stream) return;
+  if (!myNo) { E("login-msg", "Pilih nomor HP dulu agar kamera terkirim ke Stage."); return; }
+  try {
+    if (camPeer) { try { camPeer.close(); } catch (e) {} }
+    if (camAns) { try { camAns(); } catch (e) {} camAns = null; }
+    const pc = new RTCPeerConnection(ICE); camPeer = pc;
+    stream.getTracks().forEach(t => pc.addTrack(t, stream));
+    await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc);
+    const stamp = Date.now(), base = C.base + "/camera/" + myNo;
+    await set(ref(C.db, base + "/offer"), { sdp: pc.localDescription.toJSON(), from: me(), at: stamp });
+    camAns = onValue(ref(C.db, base + "/answer"), async s => {
+      const a = s.val();
+      if (!a || !a.sdp || camPeer !== pc || Number(a.forAt) !== stamp || pc.currentRemoteDescription) return;
+      try { await pc.setRemoteDescription(new RTCSessionDescription(a.sdp)); } catch (err) { console.warn(err); }
+    });
+    E("login-msg", "Kamera HP " + myNo + " dikirim ke Stage…");
+  } catch (err) { E("login-msg", "Kirim kamera gagal: " + err.message); }
+}
+window.__stageStartCameraRelay = startRelay;
+
+async function answerOffer(n, o) {
+  try {
+    if (peers[n]) { try { peers[n].close(); } catch (e) {} }
+    const pc = new RTCPeerConnection(ICE); peers[n] = pc;
+    pc.ontrack = ev => {
+      let s = ev.streams && ev.streams[0];
+      if (!s) { s = streams[n] || new MediaStream(); if (!s.getTracks().some(t => t.id === ev.track.id)) s.addTrack(ev.track); }
+      streams[n] = s; E("cam-streams", { n });
+    };
+    await pc.setRemoteDescription(new RTCSessionDescription(o.sdp));
+    await pc.setLocalDescription(await pc.createAnswer()); await waitIce(pc);
+    await set(ref(C.db, C.base + "/camera/" + n + "/answer"), { sdp: pc.localDescription.toJSON(), from: me(), forAt: o.at, at: Date.now() });
+  } catch (err) { E("login-msg", "Gagal menerima kamera " + n + ": " + err.message); }
+}
+
+</script>
 </body>
 </html>
