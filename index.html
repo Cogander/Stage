@@ -557,6 +557,36 @@ body.stage-mode.md-connected #mdToggle{display:block}
 .th .b{font-size:9px}.th.big .b{font-size:13px}
 #multiDevicePanel details input{margin-bottom:2px}
 
+/* ===== PERBAIKAN TAHAP 4 ===== */
+.screen.s-center{top:16%;height:53%}
+body.stage-mode #scene{width:100vw;height:100vh;aspect-ratio:auto}
+body.stage-mode #stageSec{background:#000}
+.layer.standby{background:#000}
+.layer.standby span{display:none}
+#outHost .layer.standby span{display:block}
+.screen:has(.layer.standby){box-shadow:none}
+.layer.sbx{background:#000;animation:none!important}
+.layer.sbx::after{content:"";position:absolute;inset:0;background:#fff}
+.layer.s-full::after{animation:sbl .1s steps(1) infinite}
+.layer.s-slow::after{animation:sbl .24s steps(1) infinite}
+.layer.s-r::after{animation:sbl .1s steps(1) infinite,gR .5s linear infinite}
+.layer.s-l::after{animation:sbl .1s steps(1) infinite,gL .5s linear infinite}
+.layer.s-u::after{animation:sbl .1s steps(1) infinite,gU .5s linear infinite}
+.layer.s-d::after{animation:sbl .1s steps(1) infinite,gD .5s linear infinite}
+@keyframes sbl{0%{opacity:1}50%{opacity:0}}
+@keyframes gR{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 50%)}}
+@keyframes gL{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 50% 0 0)}}
+@keyframes gU{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 50% 0)}}
+@keyframes gD{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(50% 0 0 0)}}
+.lt.sb .beam{opacity:calc(var(--i)*1)!important}
+.lt.sb.fwd .flare{opacity:calc(var(--i)*1.2);width:14cqw;height:14cqw;margin:-7cqw 0 0 -7cqw}
+.lt.sb .lens,.lt.sb .eye{filter:brightness(1.8)}
+.dmx-main{grid-template-columns:minmax(260px,340px) minmax(260px,1fr)}
+.dmx-main>.mod:nth-child(2){display:none}
+#spd .fd{display:none}
+.mh{font-size:11px;letter-spacing:.12em;color:#9aa3b2;margin:10px 0 4px;font-weight:800}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mgrid.lk4{grid-template-columns:repeat(4,1fr)}
+
 /* ===== LAYOUT 3 KOLOM ===== */
 html,body{height:100%}
 body:not(.stage-mode){overflow:hidden}
@@ -1031,12 +1061,12 @@ const pad = (n, l = 2) => String(n).padStart(l, "0");
 /* ---------- simpan otomatis (localStorage) + export/import ---------- */
 const LS_KEY = "stageVideotron.v2";
 function snapshot() {
-  return { v: 3, layout: 3, store, freeSlides, textLayers, runTexts: window.runTexts, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
+  return { v: 3, layout: 4, store, freeSlides, textLayers, runTexts: window.runTexts, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
 }
 function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(snapshot())); } catch (e) { /* penyimpanan tidak tersedia */ } }
 function restore(o) {
   if (!o || typeof o !== "object") return false;
-  if (o.store && o.layout === 3) {
+  if (o.store && o.layout === 4) {
     store.scenes = Array.from({ length: NSCENE }, (_, i) => (o.store.scenes && o.store.scenes[i]) || null);
     store.chases = Array.from({ length: NCHASE }, (_, i) => (o.store.chases && o.store.chases[i]) || null);
     store.links = o.store.links || {}; store.names = o.store.names || {};
@@ -2173,12 +2203,7 @@ $("#fixgrid").addEventListener("click", e => {
   const i = +b.dataset.i;
   // Mode normal: satu klik memilih SATU fixture saja (mis. P1 tidak menyeret P2/P3).
   // Multi-select hanya jika +TAMBAH aktif atau operator memakai Shift/Ctrl.
-  if (addMode || e.shiftKey || e.ctrlKey) {
-    sel.has(i) ? sel.delete(i) : sel.add(i);
-  } else {
-    sel.clear();
-    sel.add(i);
-  }
+  sel.has(i) ? sel.delete(i) : sel.add(i); /* pilih banyak lampu */
   renderSel();
 });
 function renderSel() {
@@ -2186,7 +2211,7 @@ function renderSel() {
   $("#addMode").classList.toggle("on", addMode);
   $("#selinfo").textContent = sel.size
     ? sel.size + " lampu dipilih: " + [...sel].sort((a, b) => a - b).slice(0, 10).map(i => fixtures[i].id).join(" ") + (sel.size > 10 ? " …" : "")
-    : "Belum ada lampu dipilih. Klik P1/P2/... untuk memilih satu lampu; aktifkan + TAMBAH untuk memilih beberapa.";
+    : "Belum ada lampu dipilih. Klik lampu satu per satu (P1, P2, ...) untuk memilih BANYAK lampu; klik lagi untuk membatalkan.";
 }
 function quick(fn) {
   if (!sel.size) { flashMsg("PILIH LAMPU DULU"); return; }
@@ -2403,7 +2428,7 @@ const GLOWS = { cb: "rgba(10,34,255,.5)", cg: "rgba(0,216,74,.5)", ca: "rgba(255
 { const _as = applyScreens;
   applyScreens = function (mode) {
     _as.apply(this, arguments);
-    const l = els.center; if (!l || l.classList.contains("fx")) return;
+    const l = els.center; if (!l || (l.classList.contains("fx") || l.classList.contains("sbx"))) return;
     l.style.setProperty("--fd", mode && mode.fade === "slow" ? ".9s" : ".45s");
     l.style.animation = "none"; void l.offsetWidth; l.style.animation = "";
     if (mode && GLOWS[mode.center]) scene.style.setProperty("--glow", GLOWS[mode.center]);
@@ -2517,7 +2542,7 @@ function clearPgmStrobe() { touched[9] = 0; pgm[9] = 0; fixtures.forEach(f => { 
 function stopStrobe() {
   clearPgmStrobe();
   layers.filter(L => needsStrobe(L.ref)).forEach(dropLayer);
-  if ($$(".layer.fx", scene).length) { applyScreens({ center: "black" }); liveRef = null; liveType = null; setStatus("Strobo dimatikan"); renderSlides(); }
+  if ($$(".layer.fx, .layer.sbx", scene).length) { applyScreens({ center: "black" }); liveRef = null; liveType = null; setStatus("Strobo dimatikan"); renderSlides(); }
   flashMsg("SEMUA STROBO MATI"); refresh();
 }
 { const _sm = setMode;
@@ -2549,17 +2574,23 @@ function loadFactory() {
     mk(() => ({ c: C.W })),                                                            // S3 putih (+spot)
     col(C.BL), col(C.GR), col(C.AM), col(C.PU), col(C.OR),                             // S4-S8
     mk(f => f.g === "spot" ? null : { c: [C.R, C.Y, C.GR, C.C, C.BL, C.M, C.W][f.idx % 7], sw: true }), // S9 test pattern
-    col(C.W, 110), col(C.OR, 150), col(C.R)                                            // S10 timer, S11 sponsor, S12 merah
+    col(C.W, 110), col(C.OR, 150), col(C.R),                                           // S10 timer, S11 sponsor, S12 merah
+    mk(f => f.g === "spot" ? null : { c: C.W, stb: 204 }),                              // S13 strobo full
+    mk(f => f.g === "spot" ? null : { c: C.W, stb: 90 }),                               // S14 strobo full pelan
+    mk(f => f.g !== "spot" && f.x > 50 ? { c: C.W, stb: 204 } : null),                  // S15 tengah ke kanan
+    mk(f => f.g !== "spot" && f.x < 50 ? { c: C.W, stb: 204 } : null),                  // S16 tengah ke kiri
+    mk(f => f.g !== "spot" && f.g !== "mhb" ? { c: C.W, stb: 204 } : null),             // S17 tengah ke atas
+    mk(f => f.g === "mhb" ? { c: C.W, stb: 204 } : null)                                // S18 tengah ke bawah
   ];
   store.scenes = Array(NSCENE).fill(null); list.forEach((s, i) => store.scenes[i] = s);
   store.chases = Array(NCHASE).fill(null);
   store.chases[0] = { steps: [11, 4, 3, 5] }; store.chases[1] = { steps: [2, 11] }; store.chases[2] = { steps: [3, 6, 7, 5, 4] };
-  store.links = { "1": ["S1"], "3": ["S3"], "4": ["S4"], "5": ["S5"], "6": ["S6"], "7": ["S7"], "8": ["S8"], "9": ["S9"], "0": ["S10"], q: ["S11"], u: ["S1"] };
-  store.names = { S1: "Standby", S3: "Putih", S4: "Biru", S5: "Hijau", S6: "Amber", S7: "Ungu", S8: "Oranye", S9: "Test pattern", S10: "Timer", S11: "Sponsor", S12: "Merah", C1: "Warna bergantian", C2: "Putih-Merah", C3: "Pelangi" };
+  store.links = { "1": ["S1"], "3": ["S3"], "4": ["S4"], "5": ["S5"], "6": ["S6"], "7": ["S7"], "8": ["S8"], "9": ["S9"], "0": ["S10"], q: ["S11"], u: ["S1"], a: ["S13"], s: ["S14"], d: ["S15"], g: ["S16"], h: ["S17"], j: ["S18"] };
+  store.names = { S1: "Standby", S3: "Putih", S4: "Biru", S5: "Hijau", S6: "Amber", S7: "Ungu", S8: "Oranye", S9: "Test pattern", S10: "Timer", S11: "Sponsor", S12: "Merah", S13: "Strobo full", S14: "Strobo full pelan", S15: "Strobo tengah-kanan", S16: "Strobo tengah-kiri", S17: "Strobo tengah-atas", S18: "Strobo tengah-bawah", C1: "Warna bergantian", C2: "Putih-Merah", C3: "Pelangi" };
   clearLayers(); persist(); buildLinkUi(); buildChaseSel(); refresh();
 }
 { let raw = {}; try { raw = JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) {}
-  if (raw.layout !== 3) loadFactory(); }
+  if (raw.layout !== 4) loadFactory(); }
 
 { const ar = $(".armrow");
   const mkb = (id, t, fn, title) => { const b = document.createElement("button"); b.type = "button"; b.className = "rb"; b.id = id; b.textContent = t; b.title = title; b.addEventListener("click", fn); ar.appendChild(b); };
@@ -2699,7 +2730,7 @@ setMode("1");
         if (!confirm("Hapus background ini?")) return;
         bgLib = bgLib.filter(b => b.id !== id); save(LS_BG, bgLib); drawBg(); emit("bg-del", { id }); return;
       }
-      applyBg(id); emit("cmd-out", { t: "bg", id });
+      litKey = ""; applyLyric(""); drawSlides(); applyBg(id); emit("cmd-out", { t: "bg", id });
     });
     drawBg();
   });
@@ -2801,12 +2832,12 @@ setMode("1");
   fillCam = function (layer) {
     const stage = document.body.classList.contains("stage-mode") || window.__stageDisplayRole === "stage", n = window.__camSel || 0;
     let s = null;
-    if (stage) s = (window.__camStreams || {})[n] || null;
-    else if (!n || n === window.__myNo) s = camStream;
+    if (stage || (n && n !== window.__myNo)) s = (window.__camStreams || {})[n] || null;
+    else s = camStream;
     if (s) {
       layer.innerHTML = '<video autoplay muted playsinline></video>';
       const v = $("video", layer); v.srcObject = s; const p = v.play && v.play(); if (p && p.catch) p.catch(() => {});
-    } else layer.innerHTML = '<span class="camoff">' + (n ? "KAMERA " + n + (stage ? " BELUM TERHUBUNG" : " (tampil di Stage)") : "KAMERA BELUM DIPILIH") + "</span>";
+    } else layer.innerHTML = '<span class="camoff">' + (n ? "KAMERA " + n + " BELUM TERHUBUNG" : "KAMERA BELUM DIPILIH") + "</span>";
   };
   function drawCams() {
     const g = $("#camGrid"); if (!g) return;
@@ -2815,7 +2846,7 @@ setMode("1");
       return `<button type="button" id="camBtn-${n}" class="camb ${on ? "online" : ""} ${window.__camSel === n ? "sel" : ""}" title="${on ? "HP " + n + " online" : "HP " + n + " belum masuk"}">Camera ${n}</button>`;
     }).join("");
   }
-  function selectCam(n) { window.__camSel = n; drawCams(); setMode("c"); }
+  function selectCam(n) { window.__camSel = n; drawCams(); emit("cam-want", { n }); setMode("c"); }
   guard("cams", () => {
     $("#camGrid").addEventListener("click", e => { const b = e.target.closest(".camb"); if (b) selectCam(+b.id.slice(7)); });
     drawCams();
@@ -2860,7 +2891,7 @@ setMode("1");
   guard("sync", () => {
     document.addEventListener("cmd-in", e => {
       const a = e.detail || {};
-      if (a.t === "lyric") applyLyric(a.text || ""); else if (a.t === "bg") applyBg(a.id);
+      if (a.t === "lyric") applyLyric(a.text || ""); else if (a.t === "bg") { applyLyric(""); applyBg(a.id); }
     });
     document.addEventListener("bg-in", e => {
       const d = e.detail; if (!d || bgLib.some(x => x.id === d.id)) return;
@@ -2888,7 +2919,7 @@ setMode("1");
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target && e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") { stepSlide(e.key === "ArrowRight" ? 1 : -1); e.preventDefault(); return; }
-      let k = (e.key || "").toLowerCase(); if (k === "c") k = "i";
+      let k = (e.key || "").toLowerCase();
       if (!MAN.includes(k)) return;
       e.preventDefault(); e.stopPropagation();
       if (k === "o") clearText(); else if (k === "p") $("#blackout").click(); else $("#mb-" + k).click();
@@ -2899,6 +2930,7 @@ setMode("1");
   });
 
   /* ---------- 8. search scene & chase ---------- */
+  let lastSr = "";
   function drawSearch() {
     const q = ($("#srQ").value || "").toLowerCase().replace(/^\s*search:/, "").trim(), toks = q.split(/\s+/).filter(Boolean);
     const names = store.names || {}, act = new Set(layers.map(L => L.ref)), rows = [];
@@ -2910,7 +2942,8 @@ setMode("1");
       const r = "C" + (i + 1); if (!refExists(r)) continue; const nm = names[r] || "";
       if (toks.every(t => ("ch" + (i + 1) + " " + r + " chase " + nm).toLowerCase().includes(t))) rows.push([r, "Chase " + (i + 1) + (nm ? " · " + nm : "")]);
     }
-    $("#srRes").innerHTML = rows.map(([r, l]) => `<button type="button" class="sr ${act.has(r) ? "on" : ""}" id="sr-${r}" data-r="${r}">${esc(l)}</button>`).join("") || '<div class="empty">Tidak ada hasil</div>';
+    const html = rows.map(([r, l]) => `<button type="button" class="sr ${act.has(r) ? "on" : ""}" id="sr-${r}" data-r="${r}">${esc(l)}</button>`).join("") || '<div class="empty">Tidak ada hasil</div>';
+    if (html !== lastSr) { lastSr = html; $("#srRes").innerHTML = html; }
   }
   guard("search", () => {
     $("#srQ").addEventListener("input", drawSearch);
@@ -2932,6 +2965,94 @@ setMode("1");
       if (!window.open(u.toString(), "StageVideotronOutput")) say("Popup diblokir. Izinkan pop-up lalu coba lagi.");
     });
   });
+})();
+
+</script>
+<script>
+/* ===== TAHAP 4: strobo videotron, perintah lampu, master/kecepatan tombol ===== */
+(function () {
+  const guard = (n, f) => { try { f(); } catch (e) { console.error("[extra:" + n + "]", e); const x = document.getElementById("lgNote"); if (x) x.textContent = "Error " + n + ": " + e.message; } };
+  const SB = [["a", "sfull", "Strobo full", "Full"], ["s", "sslow", "Strobo full pelan", "Full pelan"], ["d", "sr", "Strobo tengah ke kanan", "Ke kanan"],
+    ["g", "sl", "Strobo tengah ke kiri", "Ke kiri"], ["h", "su", "Strobo tengah ke atas", "Ke atas"], ["j", "sd", "Strobo tengah ke bawah", "Ke bawah"]];
+  const SBMAP = { sfull: "s-full", sslow: "s-slow", sr: "s-r", sl: "s-l", su: "s-u", sd: "s-d" };
+  const LKS = [["m", "Semua mati"], ["z", "Hadap depan"], ["x", "Ke tengah"], ["c", "Ke bawah"], ["v", "Strobo cepat"], ["b", "Sweep"], ["n", "Lampu nyala"]];
+
+  guard("modes", () => {
+    SB.forEach(([k, c, l, s]) => { MODES[k] = { label: l, center: c, strobe: true }; CUE_SHORT[k] = s; if (!CUE_KEYS.includes(k)) CUE_KEYS.push(k); });
+    $("#cuepad").innerHTML = CUE_KEYS.map(k => `<button type="button" class="kb cue" data-k="${k}" title="${esc(MODES[k].label)}"><b>${k.toUpperCase()}</b><small>${esc(CUE_SHORT[k])}</small></button>`).join("");
+    const _at = applyType;
+    applyType = function (layer, type, id) {
+      if (typeof type === "string" && SBMAP[type]) { _at(layer, "black", id); layer.className = "layer sbx " + SBMAP[type]; layer.innerHTML = ""; return; }
+      return _at(layer, type, id);
+    };
+    buildLinkUi();
+  });
+
+  /* ---------- panel tombol: strobo + perintah lampu ---------- */
+  guard("panel", () => {
+    const sec = document.createElement("div");
+    sec.innerHTML = '<div class="mh">STROBO (klik tombol lain untuk berhenti)</div><div id="sbGrid" class="mgrid"></div><div class="mh">PERINTAH LAMPU</div><div id="lkGrid" class="mgrid lk4"></div>';
+    $("#bxMan .bx-body").appendChild(sec);
+    $("#sbGrid").innerHTML = SB.map(([k, , l, s]) => `<button type="button" class="mb" id="mb-${k}" data-k="${k}" title="${esc(l)}"><b>${k.toUpperCase()}</b><small>${esc(s)}</small></button>`).join("");
+    $("#lkGrid").innerHTML = LKS.map(([k, l]) => `<button type="button" class="mb" id="lk-${k}" data-k="${k}"><b>${k.toUpperCase()}</b><small>${esc(l)}</small></button>`).join("");
+    $("#sbGrid").addEventListener("click", e => { const b = e.target.closest(".mb"); if (b) setMode(b.dataset.k); });
+    $("#lkGrid").addEventListener("click", e => { const b = e.target.closest(".mb"); if (b) lk(b.dataset.k); });
+    const SK = SB.map(x => x[0]), LK = LKS.map(x => x[0]);
+    document.addEventListener("keydown", e => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+      const k = (e.key || "").toLowerCase();
+      if (SK.includes(k)) { e.preventDefault(); e.stopPropagation(); $("#mb-" + k).click(); }
+      else if (LK.includes(k)) { e.preventDefault(); e.stopPropagation(); $("#lk-" + k).click(); }
+    }, true);
+    setInterval(() => {
+      SB.forEach(([k]) => $("#mb-" + k).classList.toggle("on", liveType === "slide" && liveRef === k));
+      ["v", "b", "n"].forEach(k => $("#lk-" + k).classList.toggle("on", !!L[k]));
+    }, 300);
+  });
+
+  /* ---------- perintah lampu ---------- */
+  const L = { v: false, b: false, n: false }, snap = {};
+  const LAST = () => 16 + fixtures.length * 6;
+  const movable = f => f.g === "parled" || f.g === "mhb" || f.g === "mhd";
+  const take = () => ({ t: touched.slice() });
+  const restoreNew = s => { for (let c = 17; c <= LAST(); c++) if (!s.t[c]) { touched[c] = 0; pgm[c] = 0; } };
+  const aim = (f, v) => { if (!movable(f)) return; touchFix(f, 5); pgm[f.base + 5] = v; };
+  function allOff() { clearLayers(); clearPgm(); L.v = L.b = L.n = false; flashMsg("SEMUA LAMPU MATI"); refresh(); }
+  function lk(k) {
+    if (k === "m") { allOff(); return; }
+    if (k === "z") { fixtures.forEach(f => aim(f, 0)); flashMsg("SEMUA LAMPU MENGHADAP DEPAN"); refresh(); return; }
+    if (k === "x") { fixtures.forEach(f => aim(f, angleToValue(f.a))); flashMsg("SEMUA LAMPU KE TENGAH (KECUALI COB)"); refresh(); return; }
+    if (k === "c") { fixtures.forEach(f => aim(f, angleToValue(0))); flashMsg("SEMUA LAMPU KE BAWAH"); refresh(); return; }
+    if (k === "v") {
+      if (!L.v) {
+        if (!strobeAllowed) { guardStrobe(() => lk("v")); return; }
+        snap.v = take(); fixtures.forEach(f => { if (f.g !== "spot") setFixCh(f, 4, 204); }); L.v = true; flashMsg("STROBO CEPAT - TEKAN V LAGI UNTUK MATI");
+      } else { restoreNew(snap.v); L.v = false; flashMsg("STROBO MATI"); }
+      refresh(); return;
+    }
+    if (k === "b") {
+      if (!L.b) {
+        snap.b = take(); fixtures.forEach(f => { if (movable(f)) { sweepPgm.add(f.idx); setFixCh(f, 5, angleToValue(f.a)); } }); L.b = true; flashMsg("SWEEP AKTIF - TEKAN B LAGI UNTUK MATI");
+      } else { fixtures.forEach(f => sweepPgm.delete(f.idx)); restoreNew(snap.b); L.b = false; flashMsg("SWEEP MATI"); }
+      refresh(); return;
+    }
+    if (k === "n") {
+      if (!L.n) { fixtures.forEach(f => setFixCh(f, 0, 255)); L.n = true; flashMsg("SEMUA LAMPU NYALA - TEKAN N LAGI UNTUK MATI"); refresh(); }
+      else allOff();
+    }
+  }
+
+  /* ---------- master & kecepatan chase: tombol (tanpa fader) ---------- */
+  guard("spd", () => {
+    const spd = $("#spd"), box = document.createElement("div");
+    box.innerHTML = '<div class="lab">MASTER</div><div class="qrow" id="mstBtns">' + [25, 50, 75, 100].map(p => `<button type="button" data-p="${p}">${p}%</button>`).join("") +
+      '</div><div class="lab">KECEPATAN CHASE</div><div class="qrow" id="spdBtns"><button type="button" data-ms="1800">LAMBAT</button><button type="button" data-ms="900">NORMAL</button><button type="button" data-ms="350">CEPAT</button></div>';
+    spd.prepend(box);
+    $("#mstBtns").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setChannel(1, Math.round(+b.dataset.p * 2.55)); });
+    $("#spdBtns").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { chaseMs = +b.dataset.ms; restartChaseTimers(); updateConsole(); } });
+  });
+  setMode("1");
 })();
 
 </script>
@@ -3049,6 +3170,7 @@ const E = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
 const me = () => window.__stageDeviceId;
 const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
 let C = null, subs = [], myNo = 0, prevOd = null, peers = {}, handled = {}, camPeer = null, camAns = null;
+let viewerSubs = {}, viewerHandled = {}, vpeers = {}, vunsubs = [], offered = {}, reqCache = {}, reqUnsub = null;
 const streams = (window.__camStreams = window.__camStreams || {});
 
 function unsubAll() { subs.forEach(f => { try { f(); } catch (e) {} }); subs = []; }
@@ -3067,6 +3189,10 @@ function release() {
   myNo = 0;
 }
 function closePeers() {
+  Object.values(viewerSubs).forEach(f => { try { f(); } catch (e) {} }); viewerSubs = {}; viewerHandled = {};
+  vunsubs.forEach(f => { try { f(); } catch (e) {} }); vunsubs = [];
+  Object.values(vpeers).forEach(p => { try { p.close(); } catch (e) {} }); vpeers = {}; offered = {}; reqCache = {};
+  if (reqUnsub) { try { reqUnsub(); } catch (e) {} reqUnsub = null; }
   Object.values(peers).forEach(p => { try { p.close(); } catch (e) {} }); peers = {}; handled = {};
   if (camPeer) { try { camPeer.close(); } catch (e) {} camPeer = null; }
   Object.keys(streams).forEach(k => delete streams[k]);
@@ -3119,6 +3245,7 @@ async function claim(n) {
     myNo = n; prevOd = onDisconnect(r); await prevOd.remove();
     localStorage.setItem("stageVideotron.phoneNo", String(n));
     E("phone-claimed", n);
+    watchRequests();
     if (window.__stageLocalCameraStream) startRelay(window.__stageLocalCameraStream);
   } catch (err) { E("login-msg", "Gagal memilih nomor: " + err.message); }
 }
@@ -3160,6 +3287,7 @@ async function startRelay(stream) {
       try { await pc.setRemoteDescription(new RTCSessionDescription(a.sdp)); } catch (err) { console.warn(err); }
     });
     E("login-msg", "Kamera HP " + myNo + " dikirim ke Stage…");
+    serveViewers();
   } catch (err) { E("login-msg", "Kirim kamera gagal: " + err.message); }
 }
 window.__stageStartCameraRelay = startRelay;
@@ -3177,6 +3305,60 @@ async function answerOffer(n, o) {
     await pc.setLocalDescription(await pc.createAnswer()); await waitIce(pc);
     await set(ref(C.db, C.base + "/camera/" + n + "/answer"), { sdp: pc.localDescription.toJSON(), from: me(), forAt: o.at, at: Date.now() });
   } catch (err) { E("login-msg", "Gagal menerima kamera " + n + ": " + err.message); }
+}
+
+/* control lain yang ingin melihat kamera HP nomor n (untuk preview Layar Output) */
+document.addEventListener("cam-want", e => {
+  const n = e.detail && e.detail.n;
+  if (!C || C.role !== "control" || !n || n === myNo) return;
+  const base = C.base + "/camera/" + n + "/v/" + me();
+  if (!viewerSubs[n]) {
+    viewerSubs[n] = onValue(ref(C.db, base + "/offer"), s => {
+      const o = s.val();
+      if (o && o.at !== viewerHandled[n]) { viewerHandled[n] = o.at; answerViewer(n, o, base); }
+    });
+  }
+  set(ref(C.db, C.base + "/camreq/" + n + "/" + me()), { at: Date.now() }).catch(() => {});
+});
+async function answerViewer(n, o, base) {
+  try {
+    if (peers["v" + n]) { try { peers["v" + n].close(); } catch (e) {} }
+    const pc = new RTCPeerConnection(ICE); peers["v" + n] = pc;
+    pc.ontrack = ev => {
+      let s = ev.streams && ev.streams[0];
+      if (!s) { s = streams[n] || new MediaStream(); if (!s.getTracks().some(t => t.id === ev.track.id)) s.addTrack(ev.track); }
+      streams[n] = s; E("cam-streams", { n });
+    };
+    await pc.setRemoteDescription(new RTCSessionDescription(o.sdp));
+    await pc.setLocalDescription(await pc.createAnswer()); await waitIce(pc);
+    await set(ref(C.db, base + "/answer"), { sdp: pc.localDescription.toJSON(), forAt: o.at, from: me(), at: Date.now() });
+  } catch (err) { E("login-msg", "Gagal menerima preview kamera " + n + ": " + err.message); }
+}
+function watchRequests() {
+  if (!C || !myNo) return;
+  if (reqUnsub) { try { reqUnsub(); } catch (e) {} }
+  reqUnsub = onValue(ref(C.db, C.base + "/camreq/" + myNo), s => { reqCache = s.val() || {}; serveViewers(); });
+}
+function serveViewers() {
+  if (!C || !myNo || !window.__stageLocalCameraStream) return;
+  Object.entries(reqCache).forEach(([vid, v]) => { if (vid !== me() && v && v.at !== offered[vid]) offerViewer(vid, v.at); });
+}
+async function offerViewer(vid, at) {
+  const stream = window.__stageLocalCameraStream; if (!stream || !myNo) return;
+  offered[vid] = at;
+  try {
+    if (vpeers[vid]) { try { vpeers[vid].close(); } catch (e) {} }
+    const pc = new RTCPeerConnection(ICE); vpeers[vid] = pc;
+    stream.getTracks().forEach(t => pc.addTrack(t, stream));
+    await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc);
+    const base = C.base + "/camera/" + myNo + "/v/" + vid, stamp = Date.now();
+    await set(ref(C.db, base + "/offer"), { sdp: pc.localDescription.toJSON(), at: stamp, from: me() });
+    vunsubs.push(onValue(ref(C.db, base + "/answer"), async s => {
+      const a = s.val();
+      if (!a || !a.sdp || Number(a.forAt) !== stamp || pc.currentRemoteDescription || vpeers[vid] !== pc) return;
+      try { await pc.setRemoteDescription(new RTCSessionDescription(a.sdp)); } catch (err) { console.warn(err); }
+    }));
+  } catch (err) { E("login-msg", "Kirim preview kamera gagal: " + err.message); }
 }
 
 </script>
