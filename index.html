@@ -557,8 +557,18 @@ body.stage-mode.md-connected #mdToggle{display:block}
 .th .b{font-size:9px}.th.big .b{font-size:13px}
 #multiDevicePanel details input{margin-bottom:2px}
 
+
+/* ===== TAHAP 5 ===== */
+.floor{display:none}.lip{height:4%}
+.screen.s-center{top:16%;height:66%}
+#stageSec{overflow:hidden}
+.outbar{padding:5px 8px;font-size:11px;color:#9aa3b2;background:#14161c}.outbar select{margin-left:6px;font-size:11px}
+.lyr{flex-direction:column}
+.lyr .vr{font-size:3.6cqw;font-weight:800;color:#ffd24a;margin-bottom:.8cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.95);letter-spacing:.04em}
+.lyr .vr:empty{display:none}
+.lyr.bib{background:rgba(0,0,0,.55)}
+
 /* ===== PERBAIKAN TAHAP 4 ===== */
-.screen.s-center{top:16%;height:53%}
 body.stage-mode #scene{width:100vw;height:100vh;aspect-ratio:auto}
 body.stage-mode #stageSec{background:#000}
 .layer.standby{background:#000}
@@ -1061,12 +1071,12 @@ const pad = (n, l = 2) => String(n).padStart(l, "0");
 /* ---------- simpan otomatis (localStorage) + export/import ---------- */
 const LS_KEY = "stageVideotron.v2";
 function snapshot() {
-  return { v: 3, layout: 4, store, freeSlides, textLayers, runTexts: window.runTexts, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
+  return { v: 3, layout: 5, store, freeSlides, textLayers, runTexts: window.runTexts, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
 }
 function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(snapshot())); } catch (e) { /* penyimpanan tidak tersedia */ } }
 function restore(o) {
   if (!o || typeof o !== "object") return false;
-  if (o.store && o.layout === 4) {
+  if (o.store && o.layout === 5) {
     store.scenes = Array.from({ length: NSCENE }, (_, i) => (o.store.scenes && o.store.scenes[i]) || null);
     store.chases = Array.from({ length: NCHASE }, (_, i) => (o.store.chases && o.store.chases[i]) || null);
     store.links = o.store.links || {}; store.names = o.store.names || {};
@@ -1582,7 +1592,7 @@ function setMode(key) {
   const isCue = typeof key === "string";
   const mode = isCue ? resolveMode(key) : key;
   if (!mode) return;
-  const videoOnlyCue = isCue && "wertyc".includes(key);
+  const videoOnlyCue = isCue && "wertyc8".includes(key);
   const links = isCue && !videoOnlyCue ? linkRefs(key) : [];
   if ((mode.strobe || links.some(needsStrobe)) && !strobeAllowed) { guardStrobe(() => setMode(key)); return; }
   applyScreens(mode);
@@ -2390,15 +2400,15 @@ Object.keys(MODES).forEach(k => delete MODES[k]);
 Object.keys(CUE_SHORT).forEach(k => delete CUE_SHORT[k]);
 const NEWM = [
   ["1", "Standby", "standby", "Standby"], ["2", "Hitam", "black", "Hitam"], ["3", "Putih", "white", "Putih"],
-  ["4", "Biru gelap terang", "cb", "Biru"], ["5", "Hijau", "cg", "Hijau"], ["6", "Amber", "ca", "Amber"],
-  ["7", "Ungu", "cp", "Ungu"], ["8", "Oranye", "co", "Oranye"], ["9", "Test pattern warna", "pattern", "Test pattern"],
+  ["4", "Biru gelap terang", "cb", "Biru"], ["5", "Hijau", "cg", "Hijau"], ["6", "Merah", "red", "Merah"],
+  ["7", "Ungu", "cp", "Ungu"], ["8", "Strobo videotron (lampu tetap)", "sfull", "Strobo VT"], ["9", "Test pattern warna", "pattern", "Test pattern"],
   ["0", "Timer", "timer", "Timer"], ["q", "Sponsor", "sponsor", "Sponsor"],
   ["w", "Running text 1", "marquee1", "Run 1"], ["e", "Running text 2", "marquee2", "Run 2"], ["r", "Running text 3", "marquee3", "Run 3"],
   ["t", "Running text 4", "marquee4", "Run 4"], ["y", "Running text 5", "marquee5", "Run 5"],
   ["u", "Transisi (Standby)", "standby", "Transisi"], ["c", "Kamera live", "cam", "Kamera"]
 ];
 NEWM.forEach(([k, l, c, s]) => { MODES[k] = { label: l, center: c }; CUE_SHORT[k] = s; });
-MODES.u.fade = "slow";
+MODES.u.fade = "slow"; MODES["8"].strobe = true;
 CUE_KEYS.length = 0; NEWM.forEach(m => CUE_KEYS.push(m[0]));
 $("#cuepad").innerHTML = CUE_KEYS.map(k => `<button type="button" class="kb cue" data-k="${k}" title="${esc(MODES[k].label)}"><b>${k.toUpperCase()}</b><small>${esc(CUE_SHORT[k])}</small></button>`).join("");
 $("#top .hint").innerHTML = '<kbd>1</kbd>–<kbd>0</kbd> <kbd>Q</kbd> <kbd>W</kbd>–<kbd>Y</kbd> <kbd>U</kbd> <kbd>C</kbd> cue langsung · <kbd>N</kbd> nomor lampu · <kbd>F</kbd> layar penuh';
@@ -2407,7 +2417,7 @@ PRES.length = 0;
 const _sl = (label, key) => ({ label, key });
 PRES.push(
   { id: "open", name: "Pembukaan Pre Teens", color: "#2f6df4", slides: [_sl("Standby", "1"), _sl("Transisi", "u"), _sl("Sponsor", "q"), _sl("Kamera", "c"), _sl("Timer", "0"), _sl("Hitam", "2")] },
-  { id: "warna", name: "Warna", color: "#e0262d", slides: [_sl("Putih", "3"), _sl("Biru", "4"), _sl("Hijau", "5"), _sl("Amber", "6"), _sl("Ungu", "7"), _sl("Oranye", "8"), _sl("Test pattern", "9")] },
+  { id: "warna", name: "Warna", color: "#e0262d", slides: [_sl("Putih", "3"), _sl("Biru", "4"), _sl("Hijau", "5"), _sl("Merah", "6"), _sl("Ungu", "7"), _sl("Strobo videotron", "8"), _sl("Test pattern", "9")] },
   { id: "teks", name: "Teks Bebas", color: "#2fb67c", slides: [] });
 pp.pres = "open"; pp.idx = 0; rebuildFree();
 
@@ -2546,7 +2556,13 @@ function stopStrobe() {
   flashMsg("SEMUA STROBO MATI"); refresh();
 }
 { const _sm = setMode;
-  setMode = function (key) { if (typeof key === "string" && !"wertyc".includes(key)) clearPgmStrobe(); return _sm.apply(this, arguments); }; }
+  setMode = function (key) {
+    if (typeof key === "string" && !"wertyc8".includes(key)) {
+      clearPgmStrobe();
+      if (!armed) { clearPgm(); if (window.__lkReset) window.__lkReset(); if (window.__keepSpot) window.__keepSpot(); }
+    }
+    return _sm.apply(this, arguments);
+  }; }
 $("#stopAll").addEventListener("click", () => { clearPgmStrobe(); refresh(); });
 
 /* ---------- preset DMX bawaan ---------- */
@@ -2572,7 +2588,7 @@ function loadFactory() {
     mk(f => f.g === "spot" ? null : { c: C.BL, dim: isMh(f) ? 110 : 90 }),            // S1 standby
     null,                                                                              // S2 hitam (lampu mati)
     mk(() => ({ c: C.W })),                                                            // S3 putih (+spot)
-    col(C.BL), col(C.GR), col(C.AM), col(C.PU), col(C.OR),                             // S4-S8
+    col(C.BL), col(C.GR), col(C.R), col(C.PU), col(C.OR),                              // S4-S8 (S6 merah, S8 tidak dipakai)
     mk(f => f.g === "spot" ? null : { c: [C.R, C.Y, C.GR, C.C, C.BL, C.M, C.W][f.idx % 7], sw: true }), // S9 test pattern
     col(C.W, 110), col(C.OR, 150), col(C.R),                                           // S10 timer, S11 sponsor, S12 merah
     mk(f => f.g === "spot" ? null : { c: C.W, stb: 204 }),                              // S13 strobo full
@@ -2585,12 +2601,12 @@ function loadFactory() {
   store.scenes = Array(NSCENE).fill(null); list.forEach((s, i) => store.scenes[i] = s);
   store.chases = Array(NCHASE).fill(null);
   store.chases[0] = { steps: [11, 4, 3, 5] }; store.chases[1] = { steps: [2, 11] }; store.chases[2] = { steps: [3, 6, 7, 5, 4] };
-  store.links = { "1": ["S1"], "3": ["S3"], "4": ["S4"], "5": ["S5"], "6": ["S6"], "7": ["S7"], "8": ["S8"], "9": ["S9"], "0": ["S10"], q: ["S11"], u: ["S1"], a: ["S13"], s: ["S14"], d: ["S15"], g: ["S16"], h: ["S17"], j: ["S18"] };
-  store.names = { S1: "Standby", S3: "Putih", S4: "Biru", S5: "Hijau", S6: "Amber", S7: "Ungu", S8: "Oranye", S9: "Test pattern", S10: "Timer", S11: "Sponsor", S12: "Merah", S13: "Strobo full", S14: "Strobo full pelan", S15: "Strobo tengah-kanan", S16: "Strobo tengah-kiri", S17: "Strobo tengah-atas", S18: "Strobo tengah-bawah", C1: "Warna bergantian", C2: "Putih-Merah", C3: "Pelangi" };
+  store.links = { "1": ["S1"], "3": ["S3"], "4": ["S4"], "5": ["S5"], "6": ["S6"], "7": ["S7"], "9": ["S9"], "0": ["S10"], q: ["S11"], u: ["S1"], a: ["S13"], s: ["S14"], d: ["S15"], g: ["S16"], h: ["S17"], j: ["S18"] };
+  store.names = { S1: "Standby", S3: "Putih", S4: "Biru", S5: "Hijau", S6: "Merah", S7: "Ungu", S9: "Test pattern", S10: "Timer", S11: "Sponsor", S12: "Merah", S13: "Strobo full", S14: "Strobo full pelan", S15: "Strobo tengah-kanan", S16: "Strobo tengah-kiri", S17: "Strobo tengah-atas", S18: "Strobo tengah-bawah", C1: "Warna bergantian", C2: "Putih-Merah", C3: "Pelangi" };
   clearLayers(); persist(); buildLinkUi(); buildChaseSel(); refresh();
 }
 { let raw = {}; try { raw = JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) {}
-  if (raw.layout !== 4) loadFactory(); }
+  if (raw.layout !== 5) loadFactory(); }
 
 { const ar = $(".armrow");
   const mkb = (id, t, fn, title) => { const b = document.createElement("button"); b.type = "button"; b.className = "rb"; b.id = id; b.textContent = t; b.title = title; b.addEventListener("click", fn); ar.appendChild(b); };
@@ -2615,15 +2631,15 @@ setMode("1");
   const guard = (name, fn) => { try { fn(); } catch (err) { console.error("[layout:" + name + "]", err); say("Error " + name + ": " + err.message); } };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const emit = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
-  const LS_SONGS = "stageVideotron.songs", LS_BG = "stageVideotron.bg", LS_TX = "stageVideotron.bebas";
+  const LS_SONGS = "stageVideotron.songs", LS_BG = "stageVideotron.bg", LS_TX = "stageVideotron.bebas", LS_AL = "stageVideotron.alkitab";
   const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { say("Penyimpanan browser penuh. Hapus beberapa background."); return false; } };
-  let songs = load(LS_SONGS, []), bgLib = load(LS_BG, []), bebas = load(LS_TX, []);
+  let songs = load(LS_SONGS, []), bgLib = load(LS_BG, []), bebas = load(LS_TX, []), alkitab = load(LS_AL, []);
   if (!Array.isArray(songs) || !songs.length) songs = [
     { id: uid(), title: "Lagu 1 (klik ✎ untuk ubah judul)", slides: ["Tulis lirik baris 1\nbaris 2", "Slide ke-2", "Slide ke-3"] },
     { id: uid(), title: "Lagu 2", slides: ["Lirik lagu 2"] },
     { id: uid(), title: "Lagu 3", slides: ["Lirik lagu 3"] }];
-  if (!Array.isArray(bgLib)) bgLib = []; if (!Array.isArray(bebas)) bebas = [];
+  if (!Array.isArray(bgLib)) bgLib = []; if (!Array.isArray(bebas)) bebas = []; if (!Array.isArray(alkitab)) alkitab = [];
   let curSong = songs[0].id, editing = false, litKey = "", liveBg = "", pendingBg = "", phones = {}, myNo = 0;
   window.__camSel = 0; window.__myNo = 0; window.__bgLib = () => bgLib;
   const cur = () => songs.find(s => s.id === curSong) || songs[0];
@@ -2643,11 +2659,13 @@ setMode("1");
     <div class="pane" id="pane-rt" hidden></div>
     <div class="pane" id="pane-tx" hidden><textarea id="txIn" spellcheck="false" placeholder="Ketik teks bebas…"></textarea><div class="row"><button type="button" id="txShow" class="on">Tampilkan</button><button type="button" id="txSave">Simpan ke daftar</button><button type="button" id="txHide">Hapus teks</button></div><div class="cards" id="txList"></div></div>
     <div class="pane" id="pane-tm" hidden></div>
+    <div class="pane" id="pane-sp" hidden><div class="hint">Satu nama sponsor per baris. Tampil di videotron dengan tombol Q.</div><textarea id="spText" spellcheck="false"></textarea><div class="row"><button type="button" id="spSave" class="on">Simpan</button><button type="button" id="spShow">Simpan &amp; tampilkan (Q)</button></div></div>
+    <div class="pane" id="pane-alk" hidden><textarea id="alIn" spellcheck="false" placeholder="Baris pertama: ayat (mis. Yohanes 3:16)&#10;Baris berikutnya: isi ayat"></textarea><div class="row"><button type="button" id="alShow" class="on">Tampilkan</button><button type="button" id="alSave">Simpan ke daftar</button><button type="button" id="alHide">Hapus teks</button></div><div class="cards" id="alList"></div></div>
   </div></section>
   <section class="box" id="bxDmx"><h3><span>AREA DMX (geser untuk melihat semua kontrol)</span></h3><div class="bx-body" id="dmxHost"></div></section>
  </div>
  <div class="col" id="colR">
-  <section class="box" id="bxOut"><h3><span>LAYAR OUTPUT</span><button id="btnOpenStage" type="button">Buka Output</button><button id="btnFs" type="button">Layar penuh</button><button id="btnNum" type="button">No. lampu</button></h3><div id="outHost"></div></section>
+  <section class="box" id="bxOut"><h3><span>LAYAR OUTPUT</span><button id="btnOpenStage" type="button">Buka Output</button><button id="btnFs" type="button">Layar penuh</button><button id="btnNum" type="button">No. lampu</button></h3><div id="outHost"></div><div class="outbar"><label>Resolusi output Stage <select id="resSel"><option value="auto">Penuh layar (otomatis)</option><option value="1080">1920×1080 (Full HD)</option><option value="2160">3840×2160 (4K)</option></select></label></div></section>
   <section class="box" id="bxMan"><h3><span>TOMBOL MANUAL 0-9 &amp; Q-P</span></h3><div class="bx-body"><div id="manGrid"></div></div></section>
   <section class="box" id="bxLogin"><h3><span>LOGIN</span></h3><div class="bx-body" id="loginHost"></div></section>
  </div>
@@ -2669,18 +2687,28 @@ setMode("1");
   });
 
   /* ---------- 2. overlay lirik/teks (di atas background) ---------- */
-  const lyr = document.createElement("div"); lyr.className = "lyr off"; lyr.innerHTML = '<div class="rt"></div>';
+  const lyr = document.createElement("div"); lyr.className = "lyr off"; lyr.innerHTML = '<div class="vr"></div><div class="rt"></div>';
+  SCR_DIM.bib = [82, 15, 8.5];
   guard("lyr", () => { $("#screen-center").appendChild(lyr); });
-  function applyLyric(text) {
-    const rt = $(".rt", lyr);
-    if (!text) { rt.textContent = ""; lyr.classList.add("off"); return; }
-    lyr.classList.remove("off"); rt.textContent = text; fitText(rt, text, "center");
+  function applyLyric(text, ref) {
+    const rt = $(".rt", lyr), vr = $(".vr", lyr);
+    if (!text && !ref) { rt.textContent = ""; vr.textContent = ""; lyr.classList.add("off"); lyr.classList.remove("bib"); return; }
+    lyr.classList.remove("off"); lyr.classList.toggle("bib", !!ref); vr.textContent = ref || ""; rt.textContent = text || ""; fitText(rt, text || "", ref ? "bib" : "center");
     rt.style.animation = "none"; void rt.offsetWidth; rt.style.animation = "lfade .35s ease both";
   }
-  function showText(text) { applyLyric(text); emit("cmd-out", { t: "lyric", text }); }
+  function showText(text, ref) { applyLyric(text, ref); emit("cmd-out", { t: "lyric", text, ref: ref || "" }); }
   function clearText() { litKey = ""; applyLyric(""); emit("cmd-out", { t: "lyric", text: "" }); drawSlides(); }
 
-  /* ---------- 3. background ---------- */
+  /* ---------- 3. background (disimpan permanen di IndexedDB + Firebase) ---------- */
+  const idb = {
+    db: null,
+    open() { return new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error("IndexedDB tidak tersedia")); const r = indexedDB.open("stageVideotron", 1); r.onupgradeneeded = () => r.result.createObjectStore("bg", { keyPath: "id" }); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
+    all() { return new Promise((res, rej) => { const q = this.db.transaction("bg").objectStore("bg").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); },
+    put(it) { if (!this.db) return; try { this.db.transaction("bg", "readwrite").objectStore("bg").put(it); } catch (e) { say("Gagal menyimpan background: " + e.message); } },
+    del(id) { if (!this.db) return; try { this.db.transaction("bg", "readwrite").objectStore("bg").delete(id); } catch (e) {} }
+  };
+  const bgStore = it => { if (idb.db) idb.put(it); else save(LS_BG, bgLib); };
+  const bgRemove = id => { if (idb.db) idb.del(id); else save(LS_BG, bgLib); };
   function applyBg(id) {
     const it = bgLib.find(x => x.id === id);
     if (!it) { pendingBg = id; return; }
@@ -2717,7 +2745,7 @@ setMode("1");
         try {
           const data = await toData(f), thumb = await thumbOf(data);
           const it = { id: uid(), name: f.name.replace(/\.[^.]+$/, "").slice(0, 30), data, thumb };
-          bgLib.push(it); save(LS_BG, bgLib); drawBg(); emit("bg-add", { id: it.id, name: it.name, data: it.data });
+          bgLib.push(it); bgStore(it); drawBg(); emit("bg-add", { id: it.id, name: it.name, data: it.data });
         } catch (err) { say("Gagal membaca " + f.name + ": " + err.message); }
       }
       e.target.value = "";
@@ -2728,11 +2756,18 @@ setMode("1");
       const id = c.dataset.id;
       if (e.target.dataset.del) {
         if (!confirm("Hapus background ini?")) return;
-        bgLib = bgLib.filter(b => b.id !== id); save(LS_BG, bgLib); drawBg(); emit("bg-del", { id }); return;
+        bgLib = bgLib.filter(b => b.id !== id); bgRemove(id); drawBg(); emit("bg-del", { id }); return;
       }
       litKey = ""; applyLyric(""); drawSlides(); applyBg(id); emit("cmd-out", { t: "bg", id });
     });
     drawBg();
+    idb.open().then(() => idb.all()).then(items => {
+      const have = new Set(bgLib.map(b => b.id));
+      items.forEach(it => { if (!have.has(it.id)) bgLib.push(it); });
+      bgLib.forEach(it => idb.put(it));
+      try { localStorage.removeItem(LS_BG); } catch (e) {}
+      drawBg();
+    }).catch(err => say("Penyimpanan permanen tidak tersedia, memakai penyimpanan biasa: " + err.message));
   });
 
   /* ---------- 4. playlist lagu + lirik ---------- */
@@ -2799,7 +2834,7 @@ setMode("1");
   });
 
   /* ---------- 5. tab background / kamera / running text / teks bebas / timer ---------- */
-  const TABS = [["bg", "Background"], ["cam", "Live camera"], ["rt", "Running text"], ["tx", "Teks bebas"], ["tm", "Timer"]];
+  const TABS = [["bg", "Background"], ["cam", "Live camera"], ["rt", "Running text"], ["tx", "Teks bebas"], ["alk", "Text Alkitab"], ["sp", "Sponsor"], ["tm", "Timer"]];
   function showTab(t) {
     $$("#tabMenu .tab").forEach(b => b.classList.toggle("on", b.dataset.t === t));
     TABS.forEach(([k, n]) => { $("#pane-" + k).hidden = k !== t; if (k === t) $("#midTitle").textContent = n.toUpperCase(); });
@@ -2826,6 +2861,50 @@ setMode("1");
       $("#txIn").value = bebas[i]; showText(bebas[i]);
     });
     drawTx();
+  });
+
+  /* text alkitab: baris 1 = ayat, baris berikutnya = isi */
+  function parseBib(raw) { const ls = raw.split("\n"); return { ref: (ls[0] || "").trim(), body: ls.slice(1).join("\n").trim() }; }
+  function showBib(raw) { const p = parseBib(raw); if (!p.ref && !p.body) return; showText(p.body, p.ref); }
+  function drawAl() {
+    $("#alList").innerHTML = alkitab.map((t, i) => { const p = parseBib(t); return `<div class="card" data-i="${i}"><b>${esc(p.ref || "(tanpa ayat)")}</b>${esc(p.body.slice(0, 90))}<button type="button" class="x" data-del="1">×</button></div>`; }).join("");
+  }
+  guard("alkitab", () => {
+    $("#alShow").addEventListener("click", e => { if (e.isTrusted) showBib($("#alIn").value); });
+    $("#alHide").addEventListener("click", e => { if (e.isTrusted) clearText(); });
+    $("#alSave").addEventListener("click", e => {
+      if (!e.isTrusted) return; const t = $("#alIn").value.trim(); if (!t) return; alkitab.push(t); save(LS_AL, alkitab); drawAl();
+    });
+    $("#alList").addEventListener("click", e => {
+      if (!e.isTrusted) return; const c = e.target.closest(".card"); if (!c) return; const i = +c.dataset.i;
+      if (e.target.dataset.del) { alkitab.splice(i, 1); save(LS_AL, alkitab); drawAl(); return; }
+      $("#alIn").value = alkitab[i]; showBib(alkitab[i]);
+    });
+    drawAl();
+  });
+
+  /* sponsor (tombol Q) */
+  guard("sponsor", () => {
+    $("#spText").value = SPONSORS.join("\n");
+    const saveSp = () => { const l = $("#spText").value.split("\n").map(s => s.trim()).filter(Boolean); if (l.length) SPONSORS = l; persist(); if (liveRef === "q") setMode("q"); };
+    $("#spSave").addEventListener("click", saveSp);
+    $("#spShow").addEventListener("click", () => { saveSp(); setMode("q"); });
+  });
+
+  /* resolusi output stage */
+  function fitStage() {
+    const st = document.body.classList.contains("stage-mode"), v = $("#resSel").value, sc = scene;
+    if (st && (v === "1080" || v === "2160")) {
+      const W = v === "1080" ? 1920 : 3840, H = v === "1080" ? 1080 : 2160;
+      sc.style.width = W + "px"; sc.style.height = H + "px"; sc.style.flex = "none"; sc.style.transform = "scale(" + Math.min(innerWidth / W, innerHeight / H) + ")";
+    } else { sc.style.width = sc.style.height = sc.style.flex = sc.style.transform = ""; }
+  }
+  guard("resolusi", () => {
+    const sel = $("#resSel"); try { sel.value = localStorage.getItem("stageVideotron.res") || "auto"; } catch (e) {}
+    sel.addEventListener("change", () => { try { localStorage.setItem("stageVideotron.res", sel.value); } catch (e) {} fitStage(); });
+    window.addEventListener("resize", fitStage);
+    new MutationObserver(fitStage).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    fitStage();
   });
 
   /* live camera 1-20 */
@@ -2891,15 +2970,16 @@ setMode("1");
   guard("sync", () => {
     document.addEventListener("cmd-in", e => {
       const a = e.detail || {};
-      if (a.t === "lyric") applyLyric(a.text || ""); else if (a.t === "bg") { applyLyric(""); applyBg(a.id); }
+      if (a.t === "lyric") applyLyric(a.text || "", a.ref || ""); else if (a.t === "bg") { applyLyric(""); applyBg(a.id); }
     });
     document.addEventListener("bg-in", e => {
       const d = e.detail; if (!d || bgLib.some(x => x.id === d.id)) return;
       const it = { id: d.id, name: d.name || "bg", data: d.data, thumb: "" }; bgLib.push(it); drawBg();
       if (pendingBg === d.id) applyBg(d.id);
-      thumbOf(d.data).then(t => { it.thumb = t; save(LS_BG, bgLib); drawBg(); }).catch(() => {});
+      bgStore(it);
+      thumbOf(d.data).then(t => { it.thumb = t; bgStore(it); drawBg(); }).catch(() => {});
     });
-    document.addEventListener("bg-out", e => { bgLib = bgLib.filter(b => b.id !== e.detail.id); drawBg(); });
+    document.addEventListener("bg-out", e => { bgLib = bgLib.filter(b => b.id !== e.detail.id); bgRemove(e.detail.id); drawBg(); });
     document.addEventListener("cam-streams", e => { if (window.__camSel === e.detail.n) refreshCam(); });
   });
 
@@ -3011,6 +3091,39 @@ setMode("1");
     }, 300);
   });
 
+  /* ---------- spot: arah terkunci ke tengah, hanya nyala/mati/redup ---------- */
+  let spotLevel = null;
+  const spots = () => fixtures.filter(f => f.g === "spot");
+  function spotSet(v) {
+    spotLevel = v;
+    spots().forEach(f => { for (let k = 0; k < 4; k++) touchFix(f, k); pgm[f.base] = v; pgm[f.base + 1] = pgm[f.base + 2] = pgm[f.base + 3] = 255; pgm[f.base + 4] = 0; });
+    refresh();
+  }
+  window.__keepSpot = () => { if (spotLevel !== null) spotSet(spotLevel); };
+  guard("spot", () => {
+    const sec = document.createElement("div");
+    sec.innerHTML = '<div class="mh">SPOT (menyorot tengah, arah terkunci) · tombol K</div><div id="spGrid" class="mgrid lk4"></div>';
+    $("#bxMan .bx-body").appendChild(sec);
+    const B = [["on", "NYALA", 255], ["off", "MATI", 0], ["25", "25%", 64], ["50", "50%", 128], ["75", "75%", 191], ["100", "100%", 255]];
+    $("#spGrid").innerHTML = B.map(([id, l]) => `<button type="button" class="mb" id="sp-${id}" data-id="${id}"><b>${l}</b></button>`).join("");
+    $("#spGrid").addEventListener("click", e => { const b = e.target.closest(".mb"); if (!b) return; const it = B.find(r => r[0] === b.dataset.id); spotSet(it[2]); });
+    document.addEventListener("keydown", e => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+      if ((e.key || "").toLowerCase() === "k") { e.preventDefault(); e.stopPropagation(); $(spotLevel ? "#sp-off" : "#sp-on").click(); }
+    }, true);
+    setInterval(() => { B.forEach(([id, , v]) => $("#sp-" + id).classList.toggle("on", spotLevel !== null && (id === "on" ? v === 255 && spotLevel === 255 : spotLevel === v && id !== "on"))); }, 300);
+  });
+
+  /* ---------- lantai panggung dipotong: videotron lebih besar ---------- */
+  guard("lantai", () => {
+    fixtures.filter(f => f.g === "mhb").forEach(f => {
+      f.el.style.top = "87%";
+      const py = 87 * H_RATIO / 100 + 1.45, dx = TARGET.x - f.x, dy = TARGET.y - py;
+      f.a = Math.atan2(-dx, dy) * 180 / Math.PI; f.len = Math.hypot(dx, dy);
+    });
+  });
+
   /* ---------- perintah lampu ---------- */
   const L = { v: false, b: false, n: false }, snap = {};
   const LAST = () => 16 + fixtures.length * 6;
@@ -3018,7 +3131,8 @@ setMode("1");
   const take = () => ({ t: touched.slice() });
   const restoreNew = s => { for (let c = 17; c <= LAST(); c++) if (!s.t[c]) { touched[c] = 0; pgm[c] = 0; } };
   const aim = (f, v) => { if (!movable(f)) return; touchFix(f, 5); pgm[f.base + 5] = v; };
-  function allOff() { clearLayers(); clearPgm(); L.v = L.b = L.n = false; flashMsg("SEMUA LAMPU MATI"); refresh(); }
+  window.__lkReset = () => { L.v = L.b = L.n = false; };
+  function allOff() { clearLayers(); clearPgm(); L.v = L.b = L.n = false; spotLevel = null; flashMsg("SEMUA LAMPU MATI"); refresh(); }
   function lk(k) {
     if (k === "m") { allOff(); return; }
     if (k === "z") { fixtures.forEach(f => aim(f, 0)); flashMsg("SEMUA LAMPU MENGHADAP DEPAN"); refresh(); return; }
