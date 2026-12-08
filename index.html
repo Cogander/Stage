@@ -562,11 +562,10 @@ body.stage-mode.md-connected #mdToggle{display:block}
 .floor{display:none}.lip{height:4%}
 .screen.s-center{top:16%;height:66%}
 #stageSec{overflow:hidden}
-.outbar{padding:5px 8px;font-size:11px;color:#9aa3b2;background:#14161c}.outbar select{margin-left:6px;font-size:11px}
-.lyr{flex-direction:column}
-.lyr .vr{font-size:3.6cqw;font-weight:800;color:#ffd24a;margin-bottom:.8cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.95);letter-spacing:.04em}
-.lyr .vr:empty{display:none}
-.lyr.bib{background:rgba(0,0,0,.55)}
+.outbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 8px;font-size:11px;color:#9aa3b2;background:#14161c}.outbar select{margin-left:4px;font-size:11px;max-width:150px}.outbar button{padding:3px 8px;font-size:11px}
+.alslots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.alslot{background:#1b1e26;border:2px solid #2b2f39;border-radius:8px;padding:6px}.alslot.live{border-color:#ffd24a;box-shadow:0 0 0 2px rgba(255,210,74,.35)}
+.alh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;font-size:12px;color:#ffd24a}.alh button{padding:3px 9px;font-size:11px}
+.alta{width:100%;min-height:92px;background:#0e0f12;color:#fff;border:1px solid #343842;border-radius:6px;padding:6px 8px;font:inherit;font-size:14px;font-weight:700;resize:vertical}
 
 /* ===== PERBAIKAN TAHAP 4 ===== */
 body.stage-mode #scene{width:100vw;height:100vh;aspect-ratio:auto}
@@ -612,14 +611,14 @@ body.stage-mode #app{display:none!important}
 .bx-body{flex:1;min-height:0;overflow:auto;padding:8px}
 #colL .box:nth-child(1){flex:4}#colL .box:nth-child(2){flex:3}#colL .box:nth-child(3){flex:3}
 #colC #bxSlides{flex:0 0 33%}#colC #bxMid{flex:0 0 29%}#colC #bxDmx{flex:1;min-height:180px}
-#colR #bxOut,#colR #bxMan{flex:none}#colR #bxLogin{flex:1}
+#colR{overflow-y:auto}#colR .box{flex:none}#colR #bxLogin{min-height:360px}#colR #bxLogin .bx-body{overflow:visible}
 #outHost{background:#000;line-height:0}#outHost .stage{width:100%}
 .pl2{display:flex;align-items:center;gap:6px;padding:8px 8px;margin-bottom:4px;border-radius:6px;cursor:pointer;background:#1d2029;color:#fff;font-size:15px;font-weight:800;line-height:1.2}
 .pl2.on{background:#2f6df4}.pl2:hover{filter:brightness(1.15)}
 .pl2 .pn{opacity:.6;font-size:12px;min-width:18px}.pl2 .pt2{flex:1;min-width:0;word-break:break-word}
 .pl2 button{padding:1px 6px;font-size:13px;background:rgba(0,0,0,.3)}
 .ptin{flex:1;min-width:0;font:800 15px system-ui;background:#fff;color:#000;border-radius:4px;padding:3px 5px}
-.tab{display:block;width:100%;text-align:left;margin-bottom:4px;padding:6px 10px;font-size:14px;font-weight:800;border-radius:6px}
+.tab{display:block;width:100%;text-align:left;margin-bottom:3px;padding:4px 10px;font-size:13px;font-weight:800;border-radius:6px}
 .tab.on{background:#2f6df4;border-color:#2f6df4;color:#fff}
 .srw{padding:6px 8px 0}.srw input,#slGrid textarea,#txIn{width:100%;background:#0e0f12;color:#fff;border:1px solid #343842;border-radius:6px;padding:7px 9px;font:inherit;font-weight:700}
 #slGrid textarea,#txIn{min-height:110px;font-size:16px;resize:vertical}
@@ -650,10 +649,16 @@ body.stage-mode #app{display:none!important}
 .ph.taken{background:#b3202a;border-color:#ff5d5d;color:#fff;cursor:not-allowed;opacity:1}
 .ph.mine{background:#1f9d61;border-color:#3ddc97;color:#fff}
 #lgNote{margin-top:8px;padding:7px;border-radius:6px;background:#202632;color:#c8d1df;font-size:12px;min-height:1.2em}
-.lyr{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.lyr.off{display:none}
+.lyr{position:absolute;inset:0;z-index:9;pointer-events:none}
+.ls{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2cqw;opacity:0;transition:opacity .45s ease}
+.ls.on{opacity:1}.ls.bibs{background:rgba(0,0,0,.55)}
+.ls .vr{font-size:3.6cqw;font-weight:800;color:#ffd24a;margin-bottom:.8cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.95);letter-spacing:.04em;text-align:center}
+.ls .vr:empty{display:none}
+.ls .rt{padding:0}
 .lyr .rt{text-shadow:0 .2cqw .8cqw rgba(0,0,0,.95),0 0 1.5cqw rgba(0,0,0,.8)}
-.layer.bgimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer.bgimg{background:#000}.layer.bgimg img,.layer.bgimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+body[data-fit="cover"] .layer.bgimg img,body[data-fit="cover"] .layer.bgimg video{object-fit:cover}
+.bgc.vid::before{content:"▶ VIDEO";position:absolute;top:2px;left:2px;font-size:10px;font-weight:800;background:rgba(0,0,0,.65);padding:1px 5px;border-radius:3px}
 .dmx{max-width:none;width:100%}
 @media(max-width:1000px){
  body:not(.stage-mode){overflow:auto}
@@ -2310,12 +2315,14 @@ function updateConsole() {
    ===================================================================== */
 function stripIds(n) { n.removeAttribute("id"); n.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); }
 function syncNode(s, d) {
+  if (s.tagName !== d.tagName) { const c = s.cloneNode(true); stripIds(c); d.replaceWith(c); return; }
   if (d.className !== s.className) d.className = s.className;
   if (s.hidden !== d.hidden) d.hidden = s.hidden;
   const st = s.getAttribute("style") || "";
   if ((d.getAttribute("style") || "") !== st) d.setAttribute("style", st);
   if (s.tagName === "IMG") { const sv = s.getAttribute("src"); if (d.getAttribute("src") !== sv) d.setAttribute("src", sv); return; }
   if (s.tagName === "VIDEO") {
+    if (s.getAttribute("src") !== d.getAttribute("src")) { s.getAttribute("src") ? d.setAttribute("src", s.getAttribute("src")) : d.removeAttribute("src"); }
     if (d.srcObject !== s.srcObject) {
       d.srcObject = s.srcObject; d.muted = true;
       const p = d.play && d.play(); if (p && p.catch) p.catch(() => {});
@@ -2482,7 +2489,7 @@ window.loadRunTexts = o => {
 function rtSave() {
   const lines = $("#rtLines").value.split("\n").map(s => s.trim()).filter(Boolean);
   runTexts[rtSel] = { name: $("#rtName").value.trim() || "Running text " + (rtSel + 1), lines: lines.length ? lines : ["TEKS"], ms: clamp(+$("#rtMs").value || 800, 200, 5000) };
-  persist(); rtDraw();
+  persist(); rtDraw(); if (window.__pushShared) window.__pushShared("runTexts");
 }
 $("#rtSlots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { rtSel = +b.dataset.i; rtDraw(); } });
 $("#rtSave").addEventListener("click", rtSave);
@@ -2633,16 +2640,30 @@ setMode("1");
   const emit = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
   const LS_SONGS = "stageVideotron.songs", LS_BG = "stageVideotron.bg", LS_TX = "stageVideotron.bebas", LS_AL = "stageVideotron.alkitab";
   const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
-  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { say("Penyimpanan browser penuh. Hapus beberapa background."); return false; } };
-  let songs = load(LS_SONGS, []), bgLib = load(LS_BG, []), bebas = load(LS_TX, []), alkitab = load(LS_AL, []);
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { say("Penyimpanan browser penuh."); return false; } };
+  const isStage = () => document.body.classList.contains("stage-mode") || window.__stageDisplayRole === "stage";
+  const MAXBG = 50;
+  let songs = load(LS_SONGS, []), bebas = load(LS_TX, []), alkitab = load(LS_AL, []), bgLib = [];
   if (!Array.isArray(songs) || !songs.length) songs = [
     { id: uid(), title: "Lagu 1 (klik ✎ untuk ubah judul)", slides: ["Tulis lirik baris 1\nbaris 2", "Slide ke-2", "Slide ke-3"] },
     { id: uid(), title: "Lagu 2", slides: ["Lirik lagu 2"] },
     { id: uid(), title: "Lagu 3", slides: ["Lirik lagu 3"] }];
-  if (!Array.isArray(bgLib)) bgLib = []; if (!Array.isArray(bebas)) bebas = []; if (!Array.isArray(alkitab)) alkitab = [];
-  let curSong = songs[0].id, editing = false, litKey = "", liveBg = "", pendingBg = "", phones = {}, myNo = 0;
+  if (!Array.isArray(bebas)) bebas = [];
+  alkitab = [0, 1, 2, 3].map(i => String((Array.isArray(alkitab) && alkitab[i]) || ""));
+  let curSong = songs[0].id, editing = false, litKey = "", liveBg = "", pendingBg = "", phones = {}, myNo = 0, alLive = -1, muted = true;
+  try { muted = localStorage.getItem("stageVideotron.muted") !== "0"; } catch (e) {}
   window.__camSel = 0; window.__myNo = 0; window.__bgLib = () => bgLib;
   const cur = () => songs.find(s => s.id === curSong) || songs[0];
+
+  /* ---------- data bersama antar perangkat (lirik, playlist, running text, sponsor, alkitab, teks bebas) ---------- */
+  let remoteApplying = false;
+  function pushShared(key) {
+    if (remoteApplying) return;
+    const v = key === "songs" ? songs : key === "bebas" ? bebas : key === "alkitab" ? alkitab : key === "sponsors" ? SPONSORS : window.runTexts;
+    try { emit("data-set", { key, value: JSON.stringify(v) }); } catch (e) {}
+  }
+  window.__pushShared = pushShared;
+  const saveSongs = () => { save(LS_SONGS, songs); pushShared("songs"); };
 
   const APP = `
 <div id="app">
@@ -2654,18 +2675,21 @@ setMode("1");
  <div class="col" id="colC">
   <section class="box" id="bxSlides"><h3><span id="slTitle">LIRIK</span><button id="btnEdit" type="button">Edit lirik</button><button id="btnClr" type="button">Hapus teks</button></h3><div class="bx-body" id="slGrid"></div></section>
   <section class="box" id="bxMid"><h3><span id="midTitle">BACKGROUND</span></h3><div class="bx-body" id="midBody">
-    <div class="pane" id="pane-bg"><div class="row"><button type="button" id="bgUp" class="on">+ Upload background</button><input type="file" id="bgFile" accept="image/*" multiple hidden><span class="hint" id="bgNote">Gambar dari perangkat ini (otomatis dikecilkan 1280×720)</span></div><div class="cards" id="bgGrid"></div></div>
+    <div class="pane" id="pane-bg"><div class="row"><button type="button" id="bgUp" class="on">+ Upload background (gambar / video)</button><input type="file" id="bgFile" accept="image/*,video/*" multiple hidden><span class="hint" id="bgNote">Maksimal 50 background. Gambar sampai 8K, video sampai 4K 60fps.</span></div><div class="cards" id="bgGrid"></div></div>
     <div class="pane" id="pane-cam" hidden><div class="camgrid" id="camGrid"></div></div>
     <div class="pane" id="pane-rt" hidden></div>
     <div class="pane" id="pane-tx" hidden><textarea id="txIn" spellcheck="false" placeholder="Ketik teks bebas…"></textarea><div class="row"><button type="button" id="txShow" class="on">Tampilkan</button><button type="button" id="txSave">Simpan ke daftar</button><button type="button" id="txHide">Hapus teks</button></div><div class="cards" id="txList"></div></div>
     <div class="pane" id="pane-tm" hidden></div>
-    <div class="pane" id="pane-sp" hidden><div class="hint">Satu nama sponsor per baris. Tampil di videotron dengan tombol Q.</div><textarea id="spText" spellcheck="false"></textarea><div class="row"><button type="button" id="spSave" class="on">Simpan</button><button type="button" id="spShow">Simpan &amp; tampilkan (Q)</button></div></div>
-    <div class="pane" id="pane-alk" hidden><textarea id="alIn" spellcheck="false" placeholder="Baris pertama: ayat (mis. Yohanes 3:16)&#10;Baris berikutnya: isi ayat"></textarea><div class="row"><button type="button" id="alShow" class="on">Tampilkan</button><button type="button" id="alSave">Simpan ke daftar</button><button type="button" id="alHide">Hapus teks</button></div><div class="cards" id="alList"></div></div>
+    <div class="pane" id="pane-sp" hidden><div class="hint">Satu nama sponsor per baris. Tampil di videotron dengan tombol Q. Berubah di semua perangkat.</div><textarea id="spText" spellcheck="false"></textarea><div class="row"><button type="button" id="spSave" class="on">Simpan</button><button type="button" id="spShow">Simpan &amp; tampilkan (Q)</button></div></div>
+    <div class="pane" id="pane-alk" hidden><div class="row"><button type="button" id="alPrev">◀ Sebelumnya</button><button type="button" id="alNext" class="on">Berikutnya ▶</button><button type="button" id="alHide">Hapus teks</button><span class="hint">Ayat baru menggantikan ayat sebelumnya (tidak menumpuk).</span></div><div class="alslots" id="alSlots"></div></div>
   </div></section>
   <section class="box" id="bxDmx"><h3><span>AREA DMX (geser untuk melihat semua kontrol)</span></h3><div class="bx-body" id="dmxHost"></div></section>
  </div>
  <div class="col" id="colR">
-  <section class="box" id="bxOut"><h3><span>LAYAR OUTPUT</span><button id="btnOpenStage" type="button">Buka Output</button><button id="btnFs" type="button">Layar penuh</button><button id="btnNum" type="button">No. lampu</button></h3><div id="outHost"></div><div class="outbar"><label>Resolusi output Stage <select id="resSel"><option value="auto">Penuh layar (otomatis)</option><option value="1080">1920×1080 (Full HD)</option><option value="2160">3840×2160 (4K)</option></select></label></div></section>
+  <section class="box" id="bxOut"><h3><span>LAYAR OUTPUT</span><button id="btnOpenStage" type="button">Buka Output</button><button id="btnFs" type="button">Layar penuh</button><button id="btnNum" type="button">No. lampu</button></h3><div id="outHost"></div>
+   <div class="outbar"><label>Resolusi output Stage <select id="resSel"><option value="auto">Penuh layar (otomatis)</option><option value="1080">1920×1080 (Full HD)</option><option value="2160">3840×2160 (4K)</option><option value="4320">7680×4320 (8K)</option></select></label>
+   <button id="muteBtn" type="button" title="Suara video background di Stage">🔇 Suara mati</button>
+   <label>Tampilan <select id="fitSel"><option value="contain">Pas layar (tanpa zoom)</option><option value="cover">Isi penuh (zoom)</option></select></label></div></section>
   <section class="box" id="bxMan"><h3><span>TOMBOL MANUAL 0-9 &amp; Q-P</span></h3><div class="bx-body"><div id="manGrid"></div></div></section>
   <section class="box" id="bxLogin"><h3><span>LOGIN</span></h3><div class="bx-body" id="loginHost"></div></section>
  </div>
@@ -2683,95 +2707,266 @@ setMode("1");
     const pb = document.createElement("div"); pb.id = "phBox"; pb.hidden = true;
     pb.innerHTML = '<h4>Pilih nomor HP (1–20)</h4><div id="phGrid"></div><div class="hint">Merah = sudah dipakai perangkat lain · Hijau = nomor Anda</div>';
     $("#multiDevicePanel").appendChild(pb);
+    const adv = $("#mdAdv");
+    if (adv) {
+      const w = document.createElement("div");
+      w.innerHTML = '<label>TURN server (opsional, agar kamera tersambung beda jaringan)</label><input id="mdTurnUrl" placeholder="turn:host:3478, turns:host:443"><input id="mdTurnUser" placeholder="username"><input id="mdTurnCred" placeholder="password / credential">';
+      adv.appendChild(w);
+      try { const t = JSON.parse(localStorage.getItem("stageVideotron.turn") || "null"); if (t) { $("#mdTurnUrl").value = t.url || ""; $("#mdTurnUser").value = t.user || ""; $("#mdTurnCred").value = t.cred || ""; } } catch (e) {}
+      ["mdTurnUrl", "mdTurnUser", "mdTurnCred"].forEach(id => $("#" + id).addEventListener("change", () => {
+        try { localStorage.setItem("stageVideotron.turn", JSON.stringify({ url: $("#mdTurnUrl").value, user: $("#mdTurnUser").value, cred: $("#mdTurnCred").value })); } catch (e) {}
+      }));
+    }
     const note = document.createElement("div"); note.id = "lgNote"; $("#loginHost").appendChild(note);
   });
 
-  /* ---------- 2. overlay lirik/teks (di atas background) ---------- */
-  const lyr = document.createElement("div"); lyr.className = "lyr off"; lyr.innerHTML = '<div class="vr"></div><div class="rt"></div>';
-  SCR_DIM.bib = [82, 15, 8.5];
+  /* ---------- kualitas kamera: 30fps, resolusi tetap ---------- */
+  guard("gum", () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = c => {
+      if (c && c.video && typeof c.video === "object") c = Object.assign({}, c, { video: Object.assign({}, c.video, { frameRate: { ideal: 30, max: 30 } }) });
+      return gum(c);
+    };
+  });
+
+  /* ---------- ukuran teks otomatis: diukur langsung (muat untuk teks panjang maupun pendek) ---------- */
+  SCR_DIM.center = [80, 32, 16]; SCR_DIM.bib = [80, 24, 10];
+  guard("fit", () => {
+    const fm = document.createElement("div");
+    fm.style.cssText = "position:fixed;left:-99999px;top:0;width:1000px;container-type:inline-size;visibility:hidden;pointer-events:none";
+    fm.innerHTML = '<div id="fmw"><div class="rt" id="fmrt"></div></div>'; document.body.appendChild(fm);
+    fitText = function (rt, t, id) {
+      const d = SCR_DIM[id] || SCR_DIM.center, w = d[0], h = d[1], max = d[2], wrap = fm.firstChild, m = $("#fmrt", fm);
+      wrap.style.width = (w * 10) + "px"; m.textContent = t || "";
+      let lo = .8, hi = max, best = lo;
+      for (let i = 0; i < 10; i++) {
+        const mid = (lo + hi) / 2; m.style.setProperty("--fs", mid + "cqw");
+        if (m.scrollHeight <= h * 10 && m.scrollWidth <= w * 10 + 1) { best = mid; lo = mid; } else hi = mid;
+      }
+      rt.style.setProperty("--fs", best.toFixed(2) + "cqw");
+    };
+  });
+
+  /* ---------- 2. overlay lirik/ayat (di atas background, pergantian mulus) ---------- */
+  const lyr = document.createElement("div"); lyr.className = "lyr";
+  lyr.innerHTML = '<div class="ls"><div class="vr"></div><div class="rt"></div></div><div class="ls"><div class="vr"></div><div class="rt"></div></div>';
   guard("lyr", () => { $("#screen-center").appendChild(lyr); });
   function applyLyric(text, ref) {
-    const rt = $(".rt", lyr), vr = $(".vr", lyr);
-    if (!text && !ref) { rt.textContent = ""; vr.textContent = ""; lyr.classList.add("off"); lyr.classList.remove("bib"); return; }
-    lyr.classList.remove("off"); lyr.classList.toggle("bib", !!ref); vr.textContent = ref || ""; rt.textContent = text || ""; fitText(rt, text || "", ref ? "bib" : "center");
-    rt.style.animation = "none"; void rt.offsetWidth; rt.style.animation = "lfade .35s ease both";
+    const slots = $$(".ls", lyr), on = slots.find(s => s.classList.contains("on"));
+    if (!text && !ref) { slots.forEach(s => s.classList.remove("on")); return; }
+    const next = slots.find(s => s !== on) || slots[0];
+    $(".vr", next).textContent = ref || ""; const rt = $(".rt", next); rt.textContent = text || "";
+    fitText(rt, text || "", ref ? "bib" : "center");
+    next.classList.toggle("bibs", !!ref); next.classList.add("on");
+    slots.forEach(s => { if (s !== next) s.classList.remove("on"); });
   }
   function showText(text, ref) { applyLyric(text, ref); emit("cmd-out", { t: "lyric", text, ref: ref || "" }); }
-  function clearText() { litKey = ""; applyLyric(""); emit("cmd-out", { t: "lyric", text: "" }); drawSlides(); }
+  function clearText() { litKey = ""; alLive = -1; applyLyric(""); emit("cmd-out", { t: "lyric", text: "" }); drawSlides(); markAl(); }
 
-  /* ---------- 3. background (disimpan permanen di IndexedDB + Firebase) ---------- */
+  /* ---------- 3. background: gambar sampai 8K, video 4K, disimpan permanen (IndexedDB) ---------- */
   const idb = {
     db: null,
     open() { return new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error("IndexedDB tidak tersedia")); const r = indexedDB.open("stageVideotron", 1); r.onupgradeneeded = () => r.result.createObjectStore("bg", { keyPath: "id" }); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
     all() { return new Promise((res, rej) => { const q = this.db.transaction("bg").objectStore("bg").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); },
-    put(it) { if (!this.db) return; try { this.db.transaction("bg", "readwrite").objectStore("bg").put(it); } catch (e) { say("Gagal menyimpan background: " + e.message); } },
+    get(id) { return new Promise(res => { const q = this.db.transaction("bg").objectStore("bg").get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); },
+    put(it) { if (!this.db || !it.blob) return; try { this.db.transaction("bg", "readwrite").objectStore("bg").put({ id: it.id, name: it.name, kind: it.kind, thumb: it.thumb, data: it.data, blob: it.blob }); } catch (e) { say("Gagal menyimpan background: " + e.message); } },
     del(id) { if (!this.db) return; try { this.db.transaction("bg", "readwrite").objectStore("bg").delete(id); } catch (e) {} }
   };
-  const bgStore = it => { if (idb.db) idb.put(it); else save(LS_BG, bgLib); };
-  const bgRemove = id => { if (idb.db) idb.del(id); else save(LS_BG, bgLib); };
+  const bc = window.BroadcastChannel ? new BroadcastChannel("svbg") : null;
+  const urls = {};
+  const urlOf = it => it.blob ? (urls[it.id] || (urls[it.id] = URL.createObjectURL(it.blob))) : null;
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("Gambar tidak bisa dibuka")); i.src = src; });
+  function drawFit(ctx, src, sw, sh, W, H) { ctx.fillStyle = "#111"; ctx.fillRect(0, 0, W, H); const s = Math.min(W / sw, H / sh), w = sw * s, h = sh * s; ctx.drawImage(src, (W - w) / 2, (H - h) / 2, w, h); }
+  const baseName = f => f.name.replace(/\.[^.]+$/, "").slice(0, 30);
+  async function makeImage(f) {
+    const url = URL.createObjectURL(f);
+    try {
+      const img = await loadImg(url), nw = img.naturalWidth, nh = img.naturalHeight, sc = Math.min(1, 1280 / nw, 720 / nh);
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(nw * sc)); c.height = Math.max(1, Math.round(nh * sc));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const t = document.createElement("canvas"); t.width = 160; t.height = 90; drawFit(t.getContext("2d"), img, nw, nh, 160, 90);
+      return { id: uid(), name: baseName(f), kind: "image", thumb: t.toDataURL("image/jpeg", .65), data: c.toDataURL("image/jpeg", .8), blob: f };
+    } finally { URL.revokeObjectURL(url); }
+  }
+  function makeVideo(f) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(f), v = document.createElement("video"); let done = false;
+      v.muted = true; v.preload = "auto"; v.playsInline = true;
+      const fin = thumb => { if (done) return; done = true; URL.revokeObjectURL(url); resolve({ id: uid(), name: baseName(f), kind: "video", thumb: thumb || "", data: "", blob: f }); };
+      v.onloadeddata = () => { try { v.currentTime = Math.min(1, (v.duration || 2) / 10); } catch (e) { fin(""); } };
+      v.onseeked = () => { try { const t = document.createElement("canvas"); t.width = 160; t.height = 90; drawFit(t.getContext("2d"), v, v.videoWidth, v.videoHeight, 160, 90); fin(t.toDataURL("image/jpeg", .65)); } catch (e) { fin(""); } };
+      v.onerror = () => { if (!done) { done = true; URL.revokeObjectURL(url); reject(new Error("format video tidak didukung browser")); } };
+      setTimeout(() => fin(""), 8000); v.src = url;
+    });
+  }
+  function bgSrc(it) { return it.kind === "video" ? urlOf(it) : (urlOf(it) || it.data || it.thumb || null); }
+  function applyMute() {
+    $$("#scene video.bgvid").forEach(v => { v.muted = !isStage() || muted; if (!v.muted) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    const b = $("#muteBtn"); if (b) b.textContent = muted ? "🔇 Suara mati" : "🔊 Suara hidup";
+  }
   function applyBg(id) {
     const it = bgLib.find(x => x.id === id);
     if (!it) { pendingBg = id; return; }
-    pendingBg = ""; timers.forEach(clearInterval); timers = [];
+    const src = bgSrc(it);
+    if (!src || (it.kind === "video" && !it.blob && isStage())) { pendingBg = id; say("File \"" + it.name + "\" belum sampai di Stage. Tunggu sebentar."); }
+    timers.forEach(clearInterval); timers = [];
     const l = els.center; l.className = "layer bgimg"; l.innerHTML = "";
-    const img = new Image(); img.src = it.data; l.appendChild(img);
+    if (it.kind === "video" && it.blob) {
+      const v = document.createElement("video"); v.src = src; v.loop = true; v.playsInline = true; v.autoplay = true; v.className = "bgvid";
+      v.setAttribute("muted", ""); v.muted = !isStage() || muted; l.appendChild(v);
+      const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+    } else if (src) {
+      const img = new Image(); img.src = it.kind === "video" ? (it.thumb || src) : src; l.appendChild(img);
+    }
     l.style.setProperty("--fd", ".45s"); l.style.animation = "none"; void l.offsetWidth; l.style.animation = "";
+    if (src && !(it.kind === "video" && !it.blob && isStage())) pendingBg = "";
     liveRef = "bg:" + id; liveType = "bg"; liveBg = id; setStatus("Background: " + it.name);
     scene.style.setProperty("--glow", "transparent"); drawBg();
   }
-  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("Gambar tidak bisa dibuka")); i.src = src; });
-  async function toData(file) {
-    const url = URL.createObjectURL(file);
-    try {
-      const img = await loadImg(url), sc = Math.min(1, 1280 / img.width, 720 / img.height), c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .72);
-    } finally { URL.revokeObjectURL(url); }
-  }
-  async function thumbOf(data) {
-    const img = await loadImg(data), c = document.createElement("canvas"); c.width = 160; c.height = 90;
-    c.getContext("2d").drawImage(img, 0, 0, 160, 90); return c.toDataURL("image/jpeg", .6);
-  }
   function drawBg() {
     const g = $("#bgGrid"); if (!g) return;
-    g.innerHTML = bgLib.map(b => `<div class="bgc ${liveBg === b.id ? "live" : ""}" data-id="${b.id}" style="background-image:url('${b.thumb || b.data}')"><span>${esc(b.name)}</span><button type="button" class="x" data-del="1" title="Hapus">×</button></div>`).join("") || '<div class="empty">Belum ada background. Klik "+ Upload background".</div>';
+    g.innerHTML = bgLib.map(b => `<div class="bgc ${b.kind === "video" ? "vid" : ""} ${liveBg === b.id ? "live" : ""}" data-id="${b.id}" style="background-image:url('${b.thumb || b.data || ""}')"><span>${esc(b.name)}</span><button type="button" class="x" data-del="1" title="Hapus">×</button></div>`).join("") || '<div class="empty">Belum ada background. Klik "+ Upload background".</div>';
+    const n = $("#bgNote"); if (n) n.textContent = bgLib.length + " / " + MAXBG + " background. Gambar sampai 8K, video sampai 4K 60fps.";
+  }
+  async function addFiles(files) {
+    for (const f of files) {
+      if (bgLib.length >= MAXBG) { say("Maksimal " + MAXBG + " background. Hapus dulu yang tidak dipakai."); break; }
+      const vid = f.type.startsWith("video/"), img = f.type.startsWith("image/"); if (!vid && !img) continue;
+      try {
+        const it = img ? await makeImage(f) : await makeVideo(f);
+        bgLib.push(it); idb.put(it); drawBg(); if (bc) bc.postMessage({ t: "add", id: it.id });
+        emit("bg-add", { id: it.id, name: it.name, kind: it.kind, thumb: it.thumb, data: it.data }); emit("bg-file", { id: it.id });
+      } catch (err) { say("Gagal membaca " + f.name + ": " + err.message); }
+    }
   }
   guard("bg", () => {
     $("#bgUp").addEventListener("click", e => { if (e.isTrusted) $("#bgFile").click(); });
     $("#bgFile").addEventListener("change", async e => {
-      if (!e.isTrusted) return;
-      const files = [...(e.target.files || [])].filter(f => f.type.startsWith("image/"));
-      for (const f of files) {
-        try {
-          const data = await toData(f), thumb = await thumbOf(data);
-          const it = { id: uid(), name: f.name.replace(/\.[^.]+$/, "").slice(0, 30), data, thumb };
-          bgLib.push(it); bgStore(it); drawBg(); emit("bg-add", { id: it.id, name: it.name, data: it.data });
-        } catch (err) { say("Gagal membaca " + f.name + ": " + err.message); }
-      }
-      e.target.value = "";
+      if (!e.isTrusted) return; const files = [...(e.target.files || [])]; e.target.value = ""; await addFiles(files);
     });
     $("#bgGrid").addEventListener("click", e => {
       if (!e.isTrusted) return;
-      const c = e.target.closest(".bgc"); if (!c) return;
-      const id = c.dataset.id;
+      const c = e.target.closest(".bgc"); if (!c) return; const id = c.dataset.id;
       if (e.target.dataset.del) {
         if (!confirm("Hapus background ini?")) return;
-        bgLib = bgLib.filter(b => b.id !== id); bgRemove(id); drawBg(); emit("bg-del", { id }); return;
+        const it = bgLib.find(b => b.id === id); bgLib = bgLib.filter(b => b.id !== id); idb.del(id);
+        if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; }
+        if (bc) bc.postMessage({ t: "del", id }); drawBg(); emit("bg-del", { id }); return;
       }
       litKey = ""; applyLyric(""); drawSlides(); applyBg(id); emit("cmd-out", { t: "bg", id });
     });
-    drawBg();
+    const sel = $("#muteBtn");
+    sel.addEventListener("click", () => { muted = !muted; try { localStorage.setItem("stageVideotron.muted", muted ? "1" : "0"); } catch (e) {} applyMute(); });
+    const fit = $("#fitSel"); try { fit.value = localStorage.getItem("stageVideotron.fit") || "contain"; } catch (e) {}
+    const af = () => { document.body.dataset.fit = fit.value; try { localStorage.setItem("stageVideotron.fit", fit.value); } catch (e) {} };
+    fit.addEventListener("change", af); af(); applyMute(); drawBg();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     idb.open().then(() => idb.all()).then(items => {
-      const have = new Set(bgLib.map(b => b.id));
-      items.forEach(it => { if (!have.has(it.id)) bgLib.push(it); });
-      bgLib.forEach(it => idb.put(it));
-      try { localStorage.removeItem(LS_BG); } catch (e) {}
-      drawBg();
-    }).catch(err => say("Penyimpanan permanen tidak tersedia, memakai penyimpanan biasa: " + err.message));
+      items.forEach(it => { const ex = bgLib.find(b => b.id === it.id); if (ex) { if (!ex.blob) ex.blob = it.blob; } else bgLib.push(it); });
+      /* pindahkan background versi lama (localStorage) ke penyimpanan permanen */
+      const old = load(LS_BG, []);
+      if (Array.isArray(old) && old.length) {
+        Promise.all(old.map(async o => {
+          if (bgLib.some(b => b.id === o.id) || !o.data) return;
+          try { const blob = await (await fetch(o.data)).blob(); const it = { id: o.id, name: o.name || "bg", kind: "image", thumb: o.thumb || "", data: o.data, blob }; bgLib.push(it); idb.put(it); } catch (e) {}
+        })).then(() => { try { localStorage.removeItem(LS_BG); } catch (e) {} drawBg(); });
+      }
+      drawBg(); emit("need-have");
+    }).catch(err => say("Penyimpanan permanen tidak tersedia: " + err.message));
+    if (bc) bc.onmessage = ev => {
+      const m = ev.data || {};
+      if (m.t === "del") { bgLib = bgLib.filter(b => b.id !== m.id); drawBg(); }
+      else if (m.t === "add" && idb.db) idb.get(m.id).then(rec => {
+        if (!rec) return; const ex = bgLib.find(b => b.id === rec.id);
+        if (!ex) bgLib.push(rec); else if (!ex.blob) ex.blob = rec.blob;
+        drawBg(); emit("bg-have", { ids: [rec.id] }); if (pendingBg === rec.id) applyBg(rec.id);
+      });
+    };
+  });
+
+  /* ---------- 5. tab background / kamera / running text / teks bebas / alkitab / sponsor / timer ---------- */
+  const TABS = [["bg", "Background"], ["cam", "Live camera"], ["rt", "Running text"], ["tx", "Teks bebas"], ["alk", "Text Alkitab"], ["sp", "Sponsor"], ["tm", "Timer"]];
+  function showTab(t) {
+    $$("#tabMenu .tab").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+    TABS.forEach(([k, n]) => { $("#pane-" + k).hidden = k !== t; if (k === t) $("#midTitle").textContent = n.toUpperCase(); });
+  }
+  guard("tabs", () => {
+    $("#tabMenu").innerHTML = TABS.map(([k, n]) => `<button type="button" class="tab" data-t="${k}">${n}</button>`).join("");
+    $("#tabMenu").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showTab(b.dataset.t); });
+    showTab("bg");
+  });
+
+  /* teks bebas */
+  function drawTx() {
+    $("#txList").innerHTML = bebas.map((t, i) => `<div class="card" data-i="${i}">${esc(t)}<button type="button" class="x" data-del="1">×</button></div>`).join("");
+  }
+  guard("bebas", () => {
+    $("#txShow").addEventListener("click", e => { if (e.isTrusted) showText($("#txIn").value.trim()); });
+    $("#txHide").addEventListener("click", e => { if (e.isTrusted) clearText(); });
+    $("#txSave").addEventListener("click", e => {
+      if (!e.isTrusted) return; const t = $("#txIn").value.trim(); if (!t) return; bebas.push(t); save(LS_TX, bebas); pushShared("bebas"); drawTx();
+    });
+    $("#txList").addEventListener("click", e => {
+      if (!e.isTrusted) return; const c = e.target.closest(".card"); if (!c) return; const i = +c.dataset.i;
+      if (e.target.dataset.del) { bebas.splice(i, 1); save(LS_TX, bebas); pushShared("bebas"); drawTx(); return; }
+      $("#txIn").value = bebas[i]; showText(bebas[i]);
+    });
+    drawTx();
+  });
+
+  /* text alkitab: 4 slot, baris 1 = ayat, baris berikutnya = isi */
+  function parseBib(raw) { const ls = raw.split("\n"); return { ref: (ls[0] || "").trim(), body: ls.slice(1).join("\n").trim() }; }
+  function markAl() { $$("#alSlots .alslot").forEach((s, i) => s.classList.toggle("live", alLive === i)); }
+  function fillAl() { $$("#alSlots .alta").forEach((t, i) => { if (document.activeElement !== t) t.value = alkitab[i] || ""; }); markAl(); }
+  function showAl(i) {
+    const raw = (alkitab[i] || "").trim();
+    if (!raw) { say("Slot ayat " + (i + 1) + " masih kosong."); return; }
+    const p = parseBib(raw); alLive = i; markAl(); litKey = ""; showText(p.body, p.ref); drawSlides();
+  }
+  function stepAl(d) {
+    const filled = [0, 1, 2, 3].filter(i => (alkitab[i] || "").trim()); if (!filled.length) { say("Isi ayat dulu di slot."); return; }
+    let i = alLive < 0 ? (d > 0 ? -1 : 4) : alLive;
+    for (let k = 0; k < 4; k++) { i = (i + d + 4) % 4; if (filled.includes(i)) { showAl(i); return; } }
+  }
+  guard("alkitab", () => {
+    $("#alSlots").innerHTML = [0, 1, 2, 3].map(i => `<div class="alslot" data-i="${i}"><div class="alh"><b>AYAT ${i + 1}</b><button type="button" class="alshow on">Tampilkan</button></div><textarea class="alta" spellcheck="false" placeholder="Baris 1: ayat (mis. Yohanes 3:16)&#10;Baris 2 dst: isi ayat"></textarea></div>`).join("");
+    let tmr = 0;
+    $("#alSlots").addEventListener("input", e => {
+      if (!e.isTrusted || !e.target.classList.contains("alta")) return;
+      alkitab[+e.target.closest(".alslot").dataset.i] = e.target.value;
+      clearTimeout(tmr); tmr = setTimeout(() => { save(LS_AL, alkitab); pushShared("alkitab"); }, 500);
+    });
+    $("#alSlots").addEventListener("click", e => { if (!e.isTrusted) return; const b = e.target.closest(".alshow"); if (b) showAl(+b.closest(".alslot").dataset.i); });
+    $("#alNext").addEventListener("click", e => { if (e.isTrusted) stepAl(1); });
+    $("#alPrev").addEventListener("click", e => { if (e.isTrusted) stepAl(-1); });
+    $("#alHide").addEventListener("click", e => { if (e.isTrusted) clearText(); });
+    fillAl();
+  });
+
+  /* sponsor (tombol Q) */
+  guard("sponsor", () => {
+    $("#spText").value = SPONSORS.join("\n");
+    const saveSp = () => { const l = $("#spText").value.split("\n").map(s => s.trim()).filter(Boolean); if (l.length) SPONSORS = l; persist(); pushShared("sponsors"); if (liveRef === "q") setMode("q"); };
+    $("#spSave").addEventListener("click", e => { if (e.isTrusted) saveSp(); });
+    $("#spShow").addEventListener("click", e => { if (e.isTrusted) { saveSp(); } setMode("q"); });
+  });
+
+  /* resolusi output stage (sampai 8K) */
+  function fitStage() {
+    const st = document.body.classList.contains("stage-mode"), v = $("#resSel").value, sc = scene, R = { "1080": [1920, 1080], "2160": [3840, 2160], "4320": [7680, 4320] }[v];
+    if (st && R) { sc.style.width = R[0] + "px"; sc.style.height = R[1] + "px"; sc.style.flex = "none"; sc.style.transform = "scale(" + Math.min(innerWidth / R[0], innerHeight / R[1]) + ")"; }
+    else { sc.style.width = sc.style.height = sc.style.flex = sc.style.transform = ""; }
+  }
+  guard("resolusi", () => {
+    const sel = $("#resSel"); try { sel.value = localStorage.getItem("stageVideotron.res") || "auto"; } catch (e) {}
+    sel.addEventListener("change", () => { try { localStorage.setItem("stageVideotron.res", sel.value); } catch (e) {} fitStage(); });
+    window.addEventListener("resize", fitStage);
+    new MutationObserver(() => { fitStage(); applyMute(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    fitStage();
   });
 
   /* ---------- 4. playlist lagu + lirik ---------- */
-  const saveSongs = () => save(LS_SONGS, songs);
   function drawPl() {
     $("#plList").innerHTML = songs.map((s, i) => `<div class="pl2 ${s.id === curSong ? "on" : ""}" data-id="${s.id}"><span class="pn">${i + 1}</span><span class="pt2">${esc(s.title)}</span><button type="button" data-act="ren" title="Ubah judul">✎</button><button type="button" data-act="del" title="Hapus lagu">×</button></div>`).join("");
   }
@@ -2833,80 +3028,6 @@ setMode("1");
     drawPl(); drawSlides();
   });
 
-  /* ---------- 5. tab background / kamera / running text / teks bebas / timer ---------- */
-  const TABS = [["bg", "Background"], ["cam", "Live camera"], ["rt", "Running text"], ["tx", "Teks bebas"], ["alk", "Text Alkitab"], ["sp", "Sponsor"], ["tm", "Timer"]];
-  function showTab(t) {
-    $$("#tabMenu .tab").forEach(b => b.classList.toggle("on", b.dataset.t === t));
-    TABS.forEach(([k, n]) => { $("#pane-" + k).hidden = k !== t; if (k === t) $("#midTitle").textContent = n.toUpperCase(); });
-  }
-  guard("tabs", () => {
-    $("#tabMenu").innerHTML = TABS.map(([k, n]) => `<button type="button" class="tab" data-t="${k}">${n}</button>`).join("");
-    $("#tabMenu").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showTab(b.dataset.t); });
-    showTab("bg");
-  });
-
-  /* teks bebas */
-  function drawTx() {
-    $("#txList").innerHTML = bebas.map((t, i) => `<div class="card" data-i="${i}">${esc(t)}<button type="button" class="x" data-del="1">×</button></div>`).join("");
-  }
-  guard("bebas", () => {
-    $("#txShow").addEventListener("click", e => { if (e.isTrusted) showText($("#txIn").value.trim()); });
-    $("#txHide").addEventListener("click", e => { if (e.isTrusted) clearText(); });
-    $("#txSave").addEventListener("click", e => {
-      if (!e.isTrusted) return; const t = $("#txIn").value.trim(); if (!t) return; bebas.push(t); save(LS_TX, bebas); drawTx();
-    });
-    $("#txList").addEventListener("click", e => {
-      if (!e.isTrusted) return; const c = e.target.closest(".card"); if (!c) return; const i = +c.dataset.i;
-      if (e.target.dataset.del) { bebas.splice(i, 1); save(LS_TX, bebas); drawTx(); return; }
-      $("#txIn").value = bebas[i]; showText(bebas[i]);
-    });
-    drawTx();
-  });
-
-  /* text alkitab: baris 1 = ayat, baris berikutnya = isi */
-  function parseBib(raw) { const ls = raw.split("\n"); return { ref: (ls[0] || "").trim(), body: ls.slice(1).join("\n").trim() }; }
-  function showBib(raw) { const p = parseBib(raw); if (!p.ref && !p.body) return; showText(p.body, p.ref); }
-  function drawAl() {
-    $("#alList").innerHTML = alkitab.map((t, i) => { const p = parseBib(t); return `<div class="card" data-i="${i}"><b>${esc(p.ref || "(tanpa ayat)")}</b>${esc(p.body.slice(0, 90))}<button type="button" class="x" data-del="1">×</button></div>`; }).join("");
-  }
-  guard("alkitab", () => {
-    $("#alShow").addEventListener("click", e => { if (e.isTrusted) showBib($("#alIn").value); });
-    $("#alHide").addEventListener("click", e => { if (e.isTrusted) clearText(); });
-    $("#alSave").addEventListener("click", e => {
-      if (!e.isTrusted) return; const t = $("#alIn").value.trim(); if (!t) return; alkitab.push(t); save(LS_AL, alkitab); drawAl();
-    });
-    $("#alList").addEventListener("click", e => {
-      if (!e.isTrusted) return; const c = e.target.closest(".card"); if (!c) return; const i = +c.dataset.i;
-      if (e.target.dataset.del) { alkitab.splice(i, 1); save(LS_AL, alkitab); drawAl(); return; }
-      $("#alIn").value = alkitab[i]; showBib(alkitab[i]);
-    });
-    drawAl();
-  });
-
-  /* sponsor (tombol Q) */
-  guard("sponsor", () => {
-    $("#spText").value = SPONSORS.join("\n");
-    const saveSp = () => { const l = $("#spText").value.split("\n").map(s => s.trim()).filter(Boolean); if (l.length) SPONSORS = l; persist(); if (liveRef === "q") setMode("q"); };
-    $("#spSave").addEventListener("click", saveSp);
-    $("#spShow").addEventListener("click", () => { saveSp(); setMode("q"); });
-  });
-
-  /* resolusi output stage */
-  function fitStage() {
-    const st = document.body.classList.contains("stage-mode"), v = $("#resSel").value, sc = scene;
-    if (st && (v === "1080" || v === "2160")) {
-      const W = v === "1080" ? 1920 : 3840, H = v === "1080" ? 1080 : 2160;
-      sc.style.width = W + "px"; sc.style.height = H + "px"; sc.style.flex = "none"; sc.style.transform = "scale(" + Math.min(innerWidth / W, innerHeight / H) + ")";
-    } else { sc.style.width = sc.style.height = sc.style.flex = sc.style.transform = ""; }
-  }
-  guard("resolusi", () => {
-    const sel = $("#resSel"); try { sel.value = localStorage.getItem("stageVideotron.res") || "auto"; } catch (e) {}
-    sel.addEventListener("change", () => { try { localStorage.setItem("stageVideotron.res", sel.value); } catch (e) {} fitStage(); });
-    window.addEventListener("resize", fitStage);
-    new MutationObserver(fitStage).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    fitStage();
-  });
-
   /* live camera 1-20 */
   fillCam = function (layer) {
     const stage = document.body.classList.contains("stage-mode") || window.__stageDisplayRole === "stage", n = window.__camSel || 0;
@@ -2966,20 +3087,45 @@ setMode("1");
     drawPh();
   });
 
-  /* sinkron background & perintah dari control ke stage */
+  /* ---------- sinkron background, perintah & data bersama ---------- */
+  function applyRemote(key, v) {
+    remoteApplying = true;
+    try {
+      if (key === "songs" && Array.isArray(v) && v.length) { songs = v; if (!songs.some(s => s.id === curSong)) curSong = songs[0].id; save(LS_SONGS, songs); drawPl(); if (!editing) drawSlides(); }
+      else if (key === "bebas" && Array.isArray(v)) { bebas = v; save(LS_TX, bebas); drawTx(); }
+      else if (key === "alkitab" && Array.isArray(v)) { alkitab = [0, 1, 2, 3].map(i => String(v[i] || "")); save(LS_AL, alkitab); fillAl(); }
+      else if (key === "sponsors" && Array.isArray(v) && v.length) { SPONSORS = v.map(String); persist(); $("#spText").value = SPONSORS.join("\n"); if (liveRef === "q") setMode("q"); }
+      else if (key === "runTexts" && Array.isArray(v)) {
+        v.slice(0, 5).forEach((r, i) => { if (r && Array.isArray(r.lines) && r.lines.length) window.runTexts[i] = { name: String(r.name || "Running text " + (i + 1)), lines: r.lines.map(String), ms: clamp(+r.ms || 800, 200, 5000) }; });
+        persist(); if (window.rtDraw) window.rtDraw();
+      }
+    } finally { remoteApplying = false; }
+  }
   guard("sync", () => {
+    document.addEventListener("data-in", e => { try { applyRemote(e.detail.key, JSON.parse(e.detail.value)); } catch (err) {} });
+    document.addEventListener("data-seed", e => pushShared(e.detail.key));
     document.addEventListener("cmd-in", e => {
       const a = e.detail || {};
       if (a.t === "lyric") applyLyric(a.text || "", a.ref || ""); else if (a.t === "bg") { applyLyric(""); applyBg(a.id); }
     });
     document.addEventListener("bg-in", e => {
-      const d = e.detail; if (!d || bgLib.some(x => x.id === d.id)) return;
-      const it = { id: d.id, name: d.name || "bg", data: d.data, thumb: "" }; bgLib.push(it); drawBg();
-      if (pendingBg === d.id) applyBg(d.id);
-      bgStore(it);
-      thumbOf(d.data).then(t => { it.thumb = t; bgStore(it); drawBg(); }).catch(() => {});
+      const d = e.detail; if (!d) return; const ex = bgLib.find(x => x.id === d.id);
+      if (ex) { if (!ex.thumb && d.thumb) ex.thumb = d.thumb; if (!ex.data && d.data) ex.data = d.data; drawBg(); return; }
+      bgLib.push({ id: d.id, name: d.name || "bg", kind: d.kind || "image", thumb: d.thumb || "", data: d.data || "", blob: null });
+      drawBg(); if (pendingBg === d.id) applyBg(d.id);
     });
-    document.addEventListener("bg-out", e => { bgLib = bgLib.filter(b => b.id !== e.detail.id); bgRemove(e.detail.id); drawBg(); });
+    document.addEventListener("bg-out", e => {
+      const id = e.detail.id; bgLib = bgLib.filter(b => b.id !== id); idb.del(id);
+      if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; } drawBg();
+    });
+    document.addEventListener("file-in", e => {
+      const d = e.detail; let it = bgLib.find(x => x.id === d.id);
+      if (!it) { it = { id: d.id, name: d.name || "file", kind: d.kind || "image", thumb: "", data: "", blob: d.blob }; bgLib.push(it); } else it.blob = d.blob;
+      if (urls[d.id]) { URL.revokeObjectURL(urls[d.id]); delete urls[d.id]; }
+      idb.put(it); drawBg(); emit("bg-have", { ids: [d.id] });
+      if (pendingBg === d.id || liveBg === d.id) applyBg(d.id);
+    });
+    document.addEventListener("need-have", () => { const ids = bgLib.filter(b => b.blob).map(b => b.id); if (ids.length) emit("bg-have", { ids }); });
     document.addEventListener("cam-streams", e => { if (window.__camSel === e.detail.n) refreshCam(); });
   });
 
@@ -3034,7 +3180,8 @@ setMode("1");
 
   /* ---------- 9. toolbar output + layar output (cermin) ---------- */
   guard("output", () => {
-    const tick = makeMirror($("#outHost"), [scene]); setInterval(tick, 80);
+    const tick = makeMirror($("#outHost"), [scene]);
+    setInterval(() => { tick(); $$("#outHost video").forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); }, 80);
     $("#btnFs").addEventListener("click", e => { if (e.isTrusted) toggleFs(); });
     $("#btnNum").addEventListener("click", e => { if (e.isTrusted) toggleNum(); });
     $("#btnOpenStage").addEventListener("click", e => {
@@ -3282,24 +3429,52 @@ import { getDatabase, ref, set, get, remove, onValue, onChildAdded, onChildRemov
 
 const E = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
 const me = () => window.__stageDeviceId;
-const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
-let C = null, subs = [], myNo = 0, prevOd = null, peers = {}, handled = {}, camPeer = null, camAns = null;
-let viewerSubs = {}, viewerHandled = {}, vpeers = {}, vunsubs = [], offered = {}, reqCache = {}, reqUnsub = null;
-const streams = (window.__camStreams = window.__camStreams || {});
+const SHARED_KEYS = ["songs", "bebas", "alkitab", "sponsors", "runTexts"];
 
-function unsubAll() { subs.forEach(f => { try { f(); } catch (e) {} }); subs = []; }
-function waitIce(pc) {
+/* ICE: STUN + TURN (agar kamera bisa tersambung walau beda jaringan/wifi) */
+function iceCfg() {
+  const servers = [
+    { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:global.stun.twilio.com:3478"] },
+    { urls: ["turn:openrelay.metered.ca:80", "turn:openrelay.metered.ca:443", "turn:openrelay.metered.ca:443?transport=tcp"], username: "openrelayproject", credential: "openrelayproject" }
+  ];
+  try {
+    const t = JSON.parse(localStorage.getItem("stageVideotron.turn") || "null");
+    if (t && t.url) servers.unshift({ urls: t.url.split(",").map(s => s.trim()).filter(Boolean), username: t.user || "", credential: t.cred || "" });
+  } catch (e) {}
+  return { iceServers: servers };
+}
+function waitIce(pc, ms = 8000) {
   return new Promise(res => {
     if (pc.iceGatheringState === "complete") return res();
-    const t = setTimeout(res, 5000);
+    const t = setTimeout(res, ms);
     pc.addEventListener("icegatheringstatechange", () => { if (pc.iceGatheringState === "complete") { clearTimeout(t); res(); } });
   });
 }
+/* kualitas kamera: bitrate tinggi, resolusi dipertahankan */
+async function tune(pc, kbps, scaleDown) {
+  for (const s of pc.getSenders()) {
+    if (!s.track || s.track.kind !== "video") continue;
+    try { s.track.contentHint = "motion"; } catch (e) {}
+    try {
+      const p = s.getParameters(); p.encodings = p.encodings && p.encodings.length ? p.encodings : [{}];
+      p.encodings[0].maxBitrate = kbps * 1000; p.encodings[0].maxFramerate = 30;
+      if (scaleDown) p.encodings[0].scaleResolutionDownBy = scaleDown;
+      p.degradationPreference = "maintain-resolution"; await s.setParameters(p);
+    } catch (e) {}
+  }
+}
+
+let C = null, subs = [], myNo = 0, prevOd = null, peers = {}, handled = {}, camPeer = null, camAns = null;
+let viewerSubs = {}, viewerHandled = {}, vpeers = {}, vunsubs = [], offered = {}, reqCache = {}, reqUnsub = null;
+let dataSeen = {}, seeded = {}, stageHave = {}, xsent = {}, xq = [], xbusy = false, xHandled = {};
+const streams = (window.__camStreams = window.__camStreams || {});
+
+function unsubAll() { subs.forEach(f => { try { f(); } catch (e) {} }); subs = []; }
 function release() {
   try { if (prevOd) prevOd.cancel(); } catch (e) {}
   prevOd = null;
   if (C && myNo) remove(ref(C.db, C.base + "/phones/" + myNo)).catch(() => {});
-  if (C && myNo && camAns) { try { camAns(); } catch (e) {} camAns = null; }
+  if (camAns) { try { camAns(); } catch (e) {} camAns = null; }
   myNo = 0;
 }
 function closePeers() {
@@ -3310,6 +3485,7 @@ function closePeers() {
   Object.values(peers).forEach(p => { try { p.close(); } catch (e) {} }); peers = {}; handled = {};
   if (camPeer) { try { camPeer.close(); } catch (e) {} camPeer = null; }
   Object.keys(streams).forEach(k => delete streams[k]);
+  dataSeen = {}; seeded = {}; stageHave = {}; xsent = {}; xq = []; xHandled = {};
 }
 
 document.addEventListener("md-connected", e => {
@@ -3322,7 +3498,10 @@ document.addEventListener("md-disconnected", () => { release(); unsubAll(); clos
 function setup() {
   const { db, base, role } = C;
   subs.push(onValue(ref(db, base + "/phones"), s => E("phones-update", { phones: s.val() || {} }), err => E("login-msg", "Presence: " + err.message)));
-  subs.push(onChildAdded(ref(db, base + "/bg"), s => { const v = s.val(); if (v && v.data) E("bg-in", { id: s.key, name: v.name, data: v.data }); }));
+  subs.push(onChildAdded(ref(db, base + "/bg"), s => {
+    const v = s.val();
+    if (v) E("bg-in", { id: s.key, name: v.name, kind: v.kind || "image", thumb: v.thumb || "", data: v.data || "" });
+  }));
   subs.push(onChildRemoved(ref(db, base + "/bg"), s => E("bg-out", { id: s.key })));
   let first = true;
   subs.push(onValue(ref(db, base + "/cmd"), s => {
@@ -3331,20 +3510,38 @@ function setup() {
     if (!a || a.from === me() || role !== "stage") return;
     E("cmd-in", a);
   }));
+  /* data bersama: lirik, playlist, running text, sponsor, text alkitab, teks bebas */
+  subs.push(onValue(ref(db, base + "/data"), s => {
+    const all = s.val() || {};
+    SHARED_KEYS.forEach(k => {
+      const v = all[k];
+      if (v) { if (v.from !== me() && v.at !== dataSeen[k]) { dataSeen[k] = v.at; E("data-in", { key: k, value: v.v }); } }
+      else if (role === "control" && !seeded[k]) { seeded[k] = true; E("data-seed", { key: k }); }
+    });
+  }));
   if (role === "stage") {
     subs.push(onValue(ref(db, base + "/camera"), s => {
       const all = s.val() || {};
-      Object.entries(all).forEach(([n, v]) => {
-        if (v && v.offer && v.offer.at !== handled[n]) { handled[n] = v.offer.at; answerOffer(+n, v.offer); }
-      });
+      Object.entries(all).forEach(([n, v]) => { if (v && v.offer && v.offer.at !== handled[n]) { handled[n] = v.offer.at; answerOffer(+n, v.offer); } });
     }));
+    subs.push(onValue(ref(db, base + "/xfer"), s => {
+      const all = s.val() || {};
+      Object.entries(all).forEach(([id, v]) => { if (v && v.offer && v.offer.at !== xHandled[id]) { xHandled[id] = v.offer.at; receiveFile(id, v.offer); } });
+    }));
+    E("need-have");
   }
   if (role === "control") {
     const saved = +localStorage.getItem("stageVideotron.phoneNo") || 0;
     if (saved) setTimeout(() => claim(saved), 600);
+    subs.push(onValue(ref(db, base + "/stagehave"), s => { stageHave = s.val() || {}; scanSend(); }));
     syncBg();
   }
 }
+
+document.addEventListener("data-set", e => {
+  if (!C) return; const { key, value } = e.detail, at = Date.now(); dataSeen[key] = at;
+  set(ref(C.db, C.base + "/data/" + key), { v: value, from: me(), at }).catch(err => E("login-msg", "Gagal menyimpan data bersama: " + err.message));
+});
 
 async function claim(n) {
   if (!C || C.role !== "control") return;
@@ -3365,34 +3562,119 @@ async function claim(n) {
 }
 document.addEventListener("claim-phone", e => claim(e.detail));
 
-/* kirim perintah (lirik/background) dari control ke stage */
 document.addEventListener("cmd-out", e => {
   if (!C || C.role !== "control") return;
-  set(ref(C.db, C.base + "/cmd"), { ...e.detail, id: crypto.randomUUID(), from: me(), at: Date.now() }).catch(err => E("login-msg", "Gagal kirim: " + err.message));
+  set(ref(C.db, C.base + "/cmd"), { ...e.detail, cid: crypto.randomUUID(), from: me(), at: Date.now() }).catch(err => E("login-msg", "Gagal kirim: " + err.message));
 });
-/* background tersinkron lewat Firebase */
+
+/* ---------- background: metadata + pratinjau lewat Firebase, file asli lewat P2P ---------- */
 document.addEventListener("bg-add", e => {
   if (!C || C.role !== "control") return; const d = e.detail;
-  set(ref(C.db, C.base + "/bg/" + d.id), { name: d.name, data: d.data }).catch(err => E("login-msg", "Upload background gagal: " + err.message));
+  set(ref(C.db, C.base + "/bg/" + d.id), { name: d.name, kind: d.kind, thumb: d.thumb, data: d.data }).catch(err => E("login-msg", "Upload background gagal: " + err.message));
 });
 document.addEventListener("bg-del", e => { if (C && C.role === "control") remove(ref(C.db, C.base + "/bg/" + e.detail.id)).catch(() => {}); });
 async function syncBg() {
   try {
     const have = (await get(ref(C.db, C.base + "/bg"))).val() || {};
-    (window.__bgLib ? window.__bgLib() : []).forEach(it => { if (!have[it.id]) set(ref(C.db, C.base + "/bg/" + it.id), { name: it.name, data: it.data }).catch(() => {}); });
+    (window.__bgLib ? window.__bgLib() : []).forEach(it => {
+      if (!have[it.id] && (it.thumb || it.data)) set(ref(C.db, C.base + "/bg/" + it.id), { name: it.name, kind: it.kind || "image", thumb: it.thumb || "", data: it.data || "" }).catch(() => {});
+    });
   } catch (e) {}
 }
+document.addEventListener("need-have", () => {
+  if (!C || C.role !== "stage") return;
+  const ids = (window.__bgLib ? window.__bgLib() : []).filter(it => it.blob).map(it => it.id);
+  ids.forEach(id => set(ref(C.db, C.base + "/stagehave/" + id), true).catch(() => {}));
+});
+document.addEventListener("bg-have", e => {
+  if (!C || C.role !== "stage") return;
+  (e.detail.ids || []).forEach(id => set(ref(C.db, C.base + "/stagehave/" + id), true).catch(() => {}));
+});
+document.addEventListener("bg-file", () => scanSend());
+function scanSend() {
+  if (!C || C.role !== "control") return;
+  const lib = window.__bgLib ? window.__bgLib() : [];
+  lib.forEach(it => { if (it.blob && !stageHave[it.id] && (!xsent[it.id] || Date.now() - xsent[it.id] > 60000) && !xq.includes(it.id)) xq.push(it.id); });
+  runQueue();
+}
+async function runQueue() {
+  if (xbusy) return; xbusy = true;
+  try {
+    while (xq.length && C) {
+      const id = xq.shift(), it = (window.__bgLib ? window.__bgLib() : []).find(x => x.id === id);
+      if (!it || !it.blob || stageHave[id]) continue;
+      xsent[id] = Date.now(); await sendFile(it);
+    }
+  } finally { xbusy = false; }
+}
+async function sendFile(it) {
+  const pc = new RTCPeerConnection(iceCfg()), dc = pc.createDataChannel("f"), base = C.base + "/xfer/" + it.id;
+  dc.binaryType = "arraybuffer";
+  const done = new Promise(res => {
+    let to = setTimeout(() => res(false), 30000);
+    dc.onopen = async () => {
+      clearTimeout(to); to = setTimeout(() => res(false), 15 * 60 * 1000);
+      E("login-msg", "Mengirim " + it.name + " ke Stage…");
+      try {
+        dc.send(JSON.stringify({ id: it.id, name: it.name, kind: it.kind, type: it.blob.type, size: it.blob.size }));
+        dc.bufferedAmountLowThreshold = 1 << 20; let off = 0;
+        while (off < it.blob.size) {
+          if (dc.bufferedAmount > (4 << 20)) await new Promise(r => { dc.onbufferedamountlow = () => { dc.onbufferedamountlow = null; r(); }; });
+          dc.send(await it.blob.slice(off, off + 65536).arrayBuffer()); off += 65536;
+        }
+        dc.send("END");
+      } catch (err) { res(false); }
+    };
+    dc.onmessage = ev => { if (ev.data === "OK") { clearTimeout(to); res(true); } };
+    dc.onclose = () => res(false);
+  });
+  let un = null;
+  try {
+    await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc);
+    const stamp = Date.now();
+    await set(ref(C.db, base + "/offer"), { sdp: pc.localDescription.toJSON(), at: stamp, from: me() });
+    un = onValue(ref(C.db, base + "/answer"), async s => {
+      const a = s.val(); if (!a || !a.sdp || Number(a.forAt) !== stamp || pc.currentRemoteDescription) return;
+      try { await pc.setRemoteDescription(new RTCSessionDescription(a.sdp)); } catch (err) {}
+    });
+    const ok = await done;
+    if (ok) E("login-msg", "File " + it.name + " sudah ada di Stage.");
+  } catch (err) { E("login-msg", "Kirim file gagal: " + err.message); }
+  finally { try { if (un) un(); } catch (e) {} try { pc.close(); } catch (e) {} if (C) remove(ref(C.db, base)).catch(() => {}); }
+}
+async function receiveFile(id, o) {
+  try {
+    const pc = new RTCPeerConnection(iceCfg()); let meta = null, parts = [];
+    pc.ondatachannel = e => {
+      const dc = e.channel; dc.binaryType = "arraybuffer";
+      dc.onmessage = ev => {
+        if (typeof ev.data === "string") {
+          if (ev.data === "END") {
+            const blob = new Blob(parts, { type: (meta && meta.type) || "" }); parts = [];
+            E("file-in", { id, name: meta && meta.name, kind: meta && meta.kind, blob });
+            try { dc.send("OK"); } catch (err) {}
+            if (C) set(ref(C.db, C.base + "/stagehave/" + id), true).catch(() => {});
+            setTimeout(() => { try { pc.close(); } catch (err) {} }, 3000);
+          } else { try { meta = JSON.parse(ev.data); } catch (err) {} }
+        } else parts.push(ev.data);
+      };
+    };
+    await pc.setRemoteDescription(new RTCSessionDescription(o.sdp));
+    await pc.setLocalDescription(await pc.createAnswer()); await waitIce(pc);
+    await set(ref(C.db, C.base + "/xfer/" + id + "/answer"), { sdp: pc.localDescription.toJSON(), forAt: o.at, from: me() });
+  } catch (err) { E("login-msg", "Gagal menerima file: " + err.message); }
+}
 
-/* kamera HP -> Stage (satu koneksi per nomor HP) */
+/* ---------- kamera HP -> Stage ---------- */
 async function startRelay(stream) {
   if (!C || C.role !== "control" || !stream) return;
   if (!myNo) { E("login-msg", "Pilih nomor HP dulu agar kamera terkirim ke Stage."); return; }
   try {
     if (camPeer) { try { camPeer.close(); } catch (e) {} }
     if (camAns) { try { camAns(); } catch (e) {} camAns = null; }
-    const pc = new RTCPeerConnection(ICE); camPeer = pc;
+    const pc = new RTCPeerConnection(iceCfg()); camPeer = pc;
     stream.getTracks().forEach(t => pc.addTrack(t, stream));
-    await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc);
+    await pc.setLocalDescription(await pc.createOffer()); await tune(pc, 8000); await waitIce(pc);
     const stamp = Date.now(), base = C.base + "/camera/" + myNo;
     await set(ref(C.db, base + "/offer"), { sdp: pc.localDescription.toJSON(), from: me(), at: stamp });
     camAns = onValue(ref(C.db, base + "/answer"), async s => {
@@ -3409,7 +3691,7 @@ window.__stageStartCameraRelay = startRelay;
 async function answerOffer(n, o) {
   try {
     if (peers[n]) { try { peers[n].close(); } catch (e) {} }
-    const pc = new RTCPeerConnection(ICE); peers[n] = pc;
+    const pc = new RTCPeerConnection(iceCfg()); peers[n] = pc;
     pc.ontrack = ev => {
       let s = ev.streams && ev.streams[0];
       if (!s) { s = streams[n] || new MediaStream(); if (!s.getTracks().some(t => t.id === ev.track.id)) s.addTrack(ev.track); }
@@ -3421,7 +3703,7 @@ async function answerOffer(n, o) {
   } catch (err) { E("login-msg", "Gagal menerima kamera " + n + ": " + err.message); }
 }
 
-/* control lain yang ingin melihat kamera HP nomor n (untuk preview Layar Output) */
+/* control lain yang ingin melihat kamera HP nomor n (preview Layar Output) */
 document.addEventListener("cam-want", e => {
   const n = e.detail && e.detail.n;
   if (!C || C.role !== "control" || !n || n === myNo) return;
@@ -3437,7 +3719,7 @@ document.addEventListener("cam-want", e => {
 async function answerViewer(n, o, base) {
   try {
     if (peers["v" + n]) { try { peers["v" + n].close(); } catch (e) {} }
-    const pc = new RTCPeerConnection(ICE); peers["v" + n] = pc;
+    const pc = new RTCPeerConnection(iceCfg()); peers["v" + n] = pc;
     pc.ontrack = ev => {
       let s = ev.streams && ev.streams[0];
       if (!s) { s = streams[n] || new MediaStream(); if (!s.getTracks().some(t => t.id === ev.track.id)) s.addTrack(ev.track); }
@@ -3462,9 +3744,9 @@ async function offerViewer(vid, at) {
   offered[vid] = at;
   try {
     if (vpeers[vid]) { try { vpeers[vid].close(); } catch (e) {} }
-    const pc = new RTCPeerConnection(ICE); vpeers[vid] = pc;
+    const pc = new RTCPeerConnection(iceCfg()); vpeers[vid] = pc;
     stream.getTracks().forEach(t => pc.addTrack(t, stream));
-    await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc);
+    await pc.setLocalDescription(await pc.createOffer()); await tune(pc, 1500, 2); await waitIce(pc);
     const base = C.base + "/camera/" + myNo + "/v/" + vid, stamp = Date.now();
     await set(ref(C.db, base + "/offer"), { sdp: pc.localDescription.toJSON(), at: stamp, from: me() });
     vunsubs.push(onValue(ref(C.db, base + "/answer"), async s => {
