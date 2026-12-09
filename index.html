@@ -547,6 +547,7 @@ body.stage-mode.md-connected #mdToggle{display:block}
 </style>
 <style>
 /* ===== PATCH: 1 videotron besar ===== */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Montserrat:ital,wght@0,500;0,700;0,800;1,500;1,800&display=swap");
 .screen.s-top,.screen.s-left,.screen.s-right,.tag{display:none!important}
 .screen.s-center{left:6%;width:88%;top:21%;height:48%}
 .ov-msg{font-size:3.2cqw}.ov-logo{font-size:2cqw}.ov-timer{font-size:5cqw}
@@ -598,6 +599,17 @@ body.stage-mode #stageSec{background:#070914}
 .mh{font-size:11px;letter-spacing:.12em;color:#9aa3b2;margin:10px 0 4px;font-weight:800}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mgrid.lk4{grid-template-columns:repeat(4,1fr)}
 
+/* ===== FONT ProPresenter: Franklin Gothic Book ===== */
+#app,#multiDevicePanel,#warn{font-family:"Franklin Gothic Book","Libre Franklin","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif}
+#app button,#app input,#app select,#app textarea,#multiDevicePanel button,#multiDevicePanel input,#multiDevicePanel select,#multiDevicePanel textarea,#warn button{font-family:inherit}
+#app .lcd,#app .fd-val,#app .kn-v,#app .bknum{font-family:ui-monospace,Menlo,Consolas,monospace}
+/* ===== teks lirik/ayat ===== */
+.ls .rt,.ls .vr{font-family:var(--ff,"Montserrat","Segoe UI",Arial,sans-serif);font-weight:var(--fw,800);font-style:var(--fi,normal);text-decoration:var(--tu,none)}
+.ls .rt{letter-spacing:.02em}
+.ls.pos-top{justify-content:flex-start;padding-top:5cqw}.ls.pos-bottom{justify-content:flex-end;padding-bottom:5cqw}
+#scene .layer .rt,#outHost .layer .rt{font-family:"Montserrat","Segoe UI",Arial,sans-serif}
+.sty{gap:8px 12px;align-items:center}.sty label{font-size:12px;color:#aab2c0;display:flex;align-items:center;gap:4px}.sty input[type=number]{width:62px}
+.bius button{padding:3px 10px;margin-right:3px;font-size:13px}.bius button.on{background:#2f6df4;border-color:#2f6df4;color:#fff}
 /* ===== LAYOUT 3 KOLOM ===== */
 html,body{height:100%}
 body:not(.stage-mode){overflow:hidden}
@@ -2641,7 +2653,7 @@ setMode("1");
   const guard = (name, fn) => { try { fn(); } catch (err) { console.error("[layout:" + name + "]", err); say("Error " + name + ": " + err.message); } };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const emit = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
-  const LS_SONGS = "stageVideotron.songs", LS_BG = "stageVideotron.bg", LS_TX = "stageVideotron.bebas", LS_AL = "stageVideotron.alkitab";
+  const LS_SONGS = "stageVideotron.songs", LS_BG = "stageVideotron.bg", LS_TX = "stageVideotron.bebas", LS_AL = "stageVideotron.alkitab", LS_ALS = "stageVideotron.alstyle", LS_TXS = "stageVideotron.txstyle";
   const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { say("Penyimpanan browser penuh."); return false; } };
   const isStage = () => document.body.classList.contains("stage-mode") || window.__stageDisplayRole === "stage";
@@ -2652,6 +2664,10 @@ setMode("1");
     { id: uid(), title: "Lagu 2", slides: ["Lirik lagu 2"] },
     { id: uid(), title: "Lagu 3", slides: ["Lirik lagu 3"] }];
   if (!Array.isArray(bebas)) bebas = [];
+  const FF = { Arial: 'Arial,Helvetica,sans-serif', Montserrat: '"Montserrat","Segoe UI",Arial,sans-serif', Calibri: 'Calibri,Carlito,"Segoe UI",Arial,sans-serif' };
+  const mkStyle = (def, ls) => Object.assign({ font: "Montserrat", size: def, pos: "center", b: true, i: false, u: false }, load(ls, {}) || {});
+  const alstyle = mkStyle(7, LS_ALS), txstyle = mkStyle(8, LS_TXS);
+  const songStyle = s => ({ font: s.font || "Montserrat", size: +s.size || 6, pos: s.pos || "center", b: true, i: false, u: false });
   alkitab = [0, 1, 2, 3].map(i => String((Array.isArray(alkitab) && alkitab[i]) || ""));
   let curSong = songs[0].id, editing = false, litKey = "", liveBg = "", pendingBg = "", phones = {}, myNo = 0, alLive = -1, muted = true;
   try { muted = localStorage.getItem("stageVideotron.muted") !== "0"; } catch (e) {}
@@ -2662,7 +2678,7 @@ setMode("1");
   let remoteApplying = false;
   function pushShared(key) {
     if (remoteApplying) return;
-    const v = key === "songs" ? songs : key === "bebas" ? bebas : key === "alkitab" ? alkitab : key === "sponsors" ? SPONSORS : window.runTexts;
+    const v = key === "songs" ? songs : key === "bebas" ? bebas : key === "alkitab" ? alkitab : key === "alstyle" ? alstyle : key === "txstyle" ? txstyle : key === "sponsors" ? SPONSORS : window.runTexts;
     try { emit("data-set", { key, value: JSON.stringify(v) }); } catch (e) {}
   }
   window.__pushShared = pushShared;
@@ -2681,10 +2697,10 @@ setMode("1");
     <div class="pane" id="pane-bg"><div class="row"><button type="button" id="bgUp" class="on">+ Upload background (gambar / video)</button><input type="file" id="bgFile" accept="image/*,video/*" multiple hidden><span class="hint" id="bgNote">Maksimal 50 background. Gambar sampai 8K, video sampai 4K 60fps.</span></div><div class="cards" id="bgGrid"></div></div>
     <div class="pane" id="pane-cam" hidden><div class="camgrid" id="camGrid"></div></div>
     <div class="pane" id="pane-rt" hidden></div>
-    <div class="pane" id="pane-tx" hidden><textarea id="txIn" spellcheck="false" placeholder="Ketik teks bebas…"></textarea><div class="row"><button type="button" id="txShow" class="on">Tampilkan</button><button type="button" id="txSave">Simpan ke daftar</button><button type="button" id="txHide">Hapus teks</button></div><div class="cards" id="txList"></div></div>
+    <div class="pane" id="pane-tx" hidden><div class="row sty" id="txSty"></div><textarea id="txIn" spellcheck="false" placeholder="Ketik teks bebas…"></textarea><div class="row"><button type="button" id="txShow" class="on">Tampilkan</button><button type="button" id="txSave">Simpan ke daftar</button><button type="button" id="txHide">Hapus teks</button></div><div class="cards" id="txList"></div></div>
     <div class="pane" id="pane-tm" hidden></div>
     <div class="pane" id="pane-sp" hidden><div class="hint">Satu nama sponsor per baris. Tampil di videotron dengan tombol Q. Berubah di semua perangkat.</div><textarea id="spText" spellcheck="false"></textarea><div class="row"><button type="button" id="spSave" class="on">Simpan</button><button type="button" id="spShow">Simpan &amp; tampilkan (Q)</button></div></div>
-    <div class="pane" id="pane-alk" hidden><div class="row"><button type="button" id="alPrev">◀ Sebelumnya</button><button type="button" id="alNext" class="on">Berikutnya ▶</button><button type="button" id="alHide">Hapus teks</button><span class="hint">Ayat baru menggantikan ayat sebelumnya (tidak menumpuk).</span></div><div class="alslots" id="alSlots"></div></div>
+    <div class="pane" id="pane-alk" hidden><div class="row sty" id="alSty"></div><div class="row"><button type="button" id="alPrev">◀ Sebelumnya</button><button type="button" id="alNext" class="on">Berikutnya ▶</button><button type="button" id="alHide">Hapus teks</button><span class="hint">Ayat baru menggantikan ayat sebelumnya (tidak menumpuk).</span></div><div class="alslots" id="alSlots"></div></div>
   </div></section>
   <section class="box" id="bxDmx"><h3><span>AREA DMX (geser untuk melihat semua kontrol)</span></h3><div class="bx-body" id="dmxHost"></div></section>
  </div>
@@ -2739,13 +2755,20 @@ setMode("1");
     const fm = document.createElement("div");
     fm.style.cssText = "position:fixed;left:-99999px;top:0;width:1000px;container-type:inline-size;visibility:hidden;pointer-events:none";
     fm.innerHTML = '<div id="fmw"><div class="rt" id="fmrt"></div></div>'; document.body.appendChild(fm);
-    fitText = function (rt, t, id) {
+    fitText = function (rt, t, id, st) {
       const d = SCR_DIM[id] || SCR_DIM.center, wrap = fm.firstChild, m = $("#fmrt", fm), scr = $("#screen-center");
       let w = d[0], h = d[1], max = d[2];
       if (scene.offsetWidth > 0 && scr && scr.offsetWidth > 0) {   /* sesuaikan dengan ukuran videotron sebenarnya */
         const kw = (scr.offsetWidth / scene.offsetWidth * 100) / 71, kh = (scr.offsetHeight / scene.offsetWidth * 100) / 39.9;
         w = d[0] * kw; h = d[1] * kh; max = d[2] * Math.min(kw, kh);
       }
+      if (st) {
+        if (st.pos && st.pos !== "center") h *= 0.5;
+        if (st.size) max = Math.min(max, +st.size);
+      }
+      m.style.fontFamily = FF[(st && st.font) || "Montserrat"] || FF.Montserrat;
+      m.style.fontWeight = st && st.b === false ? "500" : "800"; m.style.fontStyle = st && st.i ? "italic" : "normal";
+      m.style.letterSpacing = st ? ".02em" : "";
       wrap.style.width = (w * 10) + "px"; m.textContent = t || "";
       let lo = .8, hi = max, best = lo;
       for (let i = 0; i < 10; i++) {
@@ -2760,16 +2783,20 @@ setMode("1");
   const lyr = document.createElement("div"); lyr.className = "lyr";
   lyr.innerHTML = '<div class="ls"><div class="vr"></div><div class="rt"></div></div><div class="ls"><div class="vr"></div><div class="rt"></div></div>';
   guard("lyr", () => { $("#screen-center").appendChild(lyr); });
-  function applyLyric(text, ref) {
+  function applyLyric(text, ref, st) {
     const slots = $$(".ls", lyr), on = slots.find(s => s.classList.contains("on"));
     if (!text && !ref) { slots.forEach(s => s.classList.remove("on")); return; }
     const next = slots.find(s => s !== on) || slots[0];
+    const S = Object.assign({ font: "Montserrat", size: 0, pos: "center", b: true, i: false, u: false }, st || {});
     $(".vr", next).textContent = ref || ""; const rt = $(".rt", next); rt.textContent = text || "";
-    fitText(rt, text || "", ref ? "bib" : "center");
+    next.classList.remove("pos-top", "pos-center", "pos-bottom"); next.classList.add("pos-" + S.pos);
+    next.style.setProperty("--ff", FF[S.font] || FF.Montserrat); next.style.setProperty("--fw", S.b ? "800" : "500");
+    next.style.setProperty("--fi", S.i ? "italic" : "normal"); next.style.setProperty("--tu", S.u ? "underline" : "none");
+    fitText(rt, text || "", ref ? "bib" : "center", S);
     next.classList.toggle("bibs", !!ref); next.classList.add("on");
     slots.forEach(s => { if (s !== next) s.classList.remove("on"); });
   }
-  function showText(text, ref) { applyLyric(text, ref); emit("cmd-out", { t: "lyric", text, ref: ref || "" }); }
+  function showText(text, ref, st) { applyLyric(text, ref, st); emit("cmd-out", { t: "lyric", text, ref: ref || "", st: st || null }); }
   function clearText() { litKey = ""; alLive = -1; applyLyric(""); emit("cmd-out", { t: "lyric", text: "" }); drawSlides(); markAl(); }
 
   /* ---------- 3. background: gambar sampai 8K, video 4K, disimpan permanen (IndexedDB) ---------- */
@@ -2927,7 +2954,7 @@ setMode("1");
     $("#txList").innerHTML = bebas.map((t, i) => `<div class="card" data-i="${i}">${esc(t)}<button type="button" class="x" data-del="1">×</button></div>`).join("");
   }
   guard("bebas", () => {
-    $("#txShow").addEventListener("click", e => { if (e.isTrusted) showText($("#txIn").value.trim()); });
+    $("#txShow").addEventListener("click", e => { if (e.isTrusted) showText($("#txIn").value.trim(), "", txstyle); });
     $("#txHide").addEventListener("click", e => { if (e.isTrusted) clearText(); });
     $("#txSave").addEventListener("click", e => {
       if (!e.isTrusted) return; const t = $("#txIn").value.trim(); if (!t) return; bebas.push(t); save(LS_TX, bebas); pushShared("bebas"); drawTx();
@@ -2935,10 +2962,30 @@ setMode("1");
     $("#txList").addEventListener("click", e => {
       if (!e.isTrusted) return; const c = e.target.closest(".card"); if (!c) return; const i = +c.dataset.i;
       if (e.target.dataset.del) { bebas.splice(i, 1); save(LS_TX, bebas); pushShared("bebas"); drawTx(); return; }
-      $("#txIn").value = bebas[i]; showText(bebas[i]);
+      $("#txIn").value = bebas[i]; showText(bebas[i], "", txstyle);
     });
     drawTx();
   });
+
+  /* pengaturan font / ukuran / posisi / bold-italic-underline */
+  function styleRow(p) {
+    return `<label>Font <select id="${p}Font"><option>Montserrat</option><option>Arial</option><option>Calibri</option></select></label><label>Ukuran <input id="${p}Size" type="number" min="2" max="16" step="0.5"></label><label>Posisi <select id="${p}Pos"><option value="center">Tengah</option><option value="top">Atas</option><option value="bottom">Bawah</option></select></label><span class="bius"><button type="button" id="${p}B" title="Tebal"><b>B</b></button><button type="button" id="${p}I" title="Miring"><i>I</i></button><button type="button" id="${p}U" title="Garis bawah"><u>U</u></button></span>`;
+  }
+  function fillStyle(p, o) {
+    const g = id => $("#" + p + id); g("Font").value = o.font; g("Size").value = o.size; g("Pos").value = o.pos;
+    ["B", "I", "U"].forEach(k => g(k).classList.toggle("on", !!o[k.toLowerCase()]));
+  }
+  function bindStyle(p, o, ls, key) {
+    $("#" + p + "Sty").innerHTML = styleRow(p); fillStyle(p, o);
+    const g = id => $("#" + p + id), persistSt = () => { save(ls, o); pushShared(key); };
+    ["Font", "Size", "Pos"].forEach(k => g(k).addEventListener("change", e => {
+      if (!e.isTrusted) return; o.font = g("Font").value; o.size = clamp(+g("Size").value || 7, 2, 16); o.pos = g("Pos").value; persistSt();
+    }));
+    ["B", "I", "U"].forEach(k => g(k).addEventListener("click", e => {
+      if (!e.isTrusted) return; const f = k.toLowerCase(); o[f] = !o[f]; g(k).classList.toggle("on", o[f]); persistSt();
+    }));
+  }
+  guard("styles", () => { bindStyle("tx", txstyle, LS_TXS, "txstyle"); bindStyle("al", alstyle, LS_ALS, "alstyle"); });
 
   /* text alkitab: 4 slot, baris 1 = ayat, baris berikutnya = isi */
   function parseBib(raw) { const ls = raw.split("\n"); return { ref: (ls[0] || "").trim(), body: ls.slice(1).join("\n").trim() }; }
@@ -2947,7 +2994,7 @@ setMode("1");
   function showAl(i) {
     const raw = (alkitab[i] || "").trim();
     if (!raw) { say("Slot ayat " + (i + 1) + " masih kosong."); return; }
-    const p = parseBib(raw); alLive = i; markAl(); litKey = ""; showText(p.body, p.ref); drawSlides();
+    const p = parseBib(raw); alLive = i; markAl(); litKey = ""; showText(p.body, p.ref, alstyle); drawSlides();
   }
   function stepAl(d) {
     const filled = [0, 1, 2, 3].filter(i => (alkitab[i] || "").trim()); if (!filled.length) { say("Isi ayat dulu di slot."); return; }
@@ -2999,7 +3046,8 @@ setMode("1");
     const s = cur(), g = $("#slGrid"); $("#slTitle").textContent = "LIRIK · " + s.title;
     $("#btnEdit").textContent = editing ? "Batal edit" : "Edit lirik";
     if (editing) {
-      g.innerHTML = `<textarea id="lyEd" spellcheck="false">${esc(s.slides.join("\n\n"))}</textarea><div class="row"><button type="button" id="lySave" class="on">Simpan lirik</button><span class="hint">Pisahkan tiap slide dengan 1 baris kosong</span></div>`; return;
+      const sy = songStyle(s), opt = (arr, v) => arr.map(([k, n]) => `<option value="${k}" ${k === v ? "selected" : ""}>${n}</option>`).join("");
+      g.innerHTML = `<div class="row sty"><label>Font <select id="syFont">${opt([["Montserrat", "Montserrat"], ["Arial", "Arial"], ["Calibri", "Calibri"]], sy.font)}</select></label><label>Ukuran <input id="sySize" type="number" min="2" max="16" step="0.5" value="${sy.size}"></label><label>Posisi <select id="syPos">${opt([["center", "Tengah"], ["top", "Atas"], ["bottom", "Bawah"]], sy.pos)}</select></label></div><textarea id="lyEd" spellcheck="false">${esc(s.slides.join("\n\n"))}</textarea><div class="row"><button type="button" id="lySave" class="on">Simpan lirik</button><span class="hint">Pisahkan tiap slide dengan 1 baris kosong · Ukuran = huruf terbesar (mengecil otomatis kalau terlalu panjang)</span></div>`; return;
     }
     g.innerHTML = '<div class="cards">' + s.slides.map((t, i) => `<div class="card ${litKey === s.id + ":" + i ? "live" : ""}" data-i="${i}"><b>${i + 1}</b>${esc(t)}</div>`).join("") + "</div>" ||
       "";
@@ -3009,7 +3057,7 @@ setMode("1");
     const s = cur(); if (!s.slides.length) return;
     const k = litKey.startsWith(s.id + ":") ? +litKey.split(":")[1] : -1;
     const n = Math.max(0, Math.min(s.slides.length - 1, k + d));
-    litKey = s.id + ":" + n; showText(s.slides[n]); drawSlides();
+    litKey = s.id + ":" + n; showText(s.slides[n], "", songStyle(s)); drawSlides();
   }
   guard("playlist", () => {
     $("#plAdd").addEventListener("click", e => {
@@ -3045,10 +3093,10 @@ setMode("1");
       if (!e.isTrusted) return;
       const s = cur();
       if (e.target.id === "lySave") {
-        s.slides = $("#lyEd").value.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean); editing = false; saveSongs(); drawSlides(); return;
+        s.slides = $("#lyEd").value.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean); s.font = $("#syFont").value; s.size = clamp(+$("#sySize").value || 6, 2, 16); s.pos = $("#syPos").value; editing = false; saveSongs(); drawSlides(); return;
       }
       const c = e.target.closest(".card"); if (!c || editing) return;
-      litKey = s.id + ":" + c.dataset.i; showText(s.slides[+c.dataset.i]); drawSlides();
+      litKey = s.id + ":" + c.dataset.i; showText(s.slides[+c.dataset.i], "", songStyle(s)); drawSlides();
     });
     drawPl(); drawSlides();
   });
@@ -3119,6 +3167,7 @@ setMode("1");
       if (key === "songs" && Array.isArray(v) && v.length) { songs = v; if (!songs.some(s => s.id === curSong)) curSong = songs[0].id; save(LS_SONGS, songs); drawPl(); if (!editing) drawSlides(); }
       else if (key === "bebas" && Array.isArray(v)) { bebas = v; save(LS_TX, bebas); drawTx(); }
       else if (key === "alkitab" && Array.isArray(v)) { alkitab = [0, 1, 2, 3].map(i => String(v[i] || "")); save(LS_AL, alkitab); fillAl(); }
+      else if ((key === "alstyle" || key === "txstyle") && v && typeof v === "object") { const o = key === "alstyle" ? alstyle : txstyle; Object.assign(o, v); save(key === "alstyle" ? LS_ALS : LS_TXS, o); fillStyle(key === "alstyle" ? "al" : "tx", o); }
       else if (key === "sponsors" && Array.isArray(v) && v.length) { SPONSORS = v.map(String); persist(); $("#spText").value = SPONSORS.join("\n"); if (liveRef === "q") setMode("q"); }
       else if (key === "runTexts" && Array.isArray(v)) {
         v.slice(0, 5).forEach((r, i) => { if (r && Array.isArray(r.lines) && r.lines.length) window.runTexts[i] = { name: String(r.name || "Running text " + (i + 1)), lines: r.lines.map(String), ms: clamp(+r.ms || 800, 200, 5000) }; });
@@ -3131,7 +3180,7 @@ setMode("1");
     document.addEventListener("data-seed", e => pushShared(e.detail.key));
     document.addEventListener("cmd-in", e => {
       const a = e.detail || {};
-      if (a.t === "lyric") applyLyric(a.text || "", a.ref || ""); else if (a.t === "bg") { applyLyric(""); applyBg(a.id); }
+      if (a.t === "lyric") applyLyric(a.text || "", a.ref || "", a.st || null); else if (a.t === "bg") { applyLyric(""); applyBg(a.id); }
     });
     document.addEventListener("bg-in", e => {
       const d = e.detail; if (!d) return; const ex = bgLib.find(x => x.id === d.id);
@@ -3455,7 +3504,7 @@ import { getDatabase, ref, set, get, remove, onValue, onChildAdded, onChildRemov
 
 const E = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
 const me = () => window.__stageDeviceId;
-const SHARED_KEYS = ["songs", "bebas", "alkitab", "sponsors", "runTexts"];
+const SHARED_KEYS = ["songs", "bebas", "alkitab", "alstyle", "txstyle", "sponsors", "runTexts"];
 
 /* ICE: STUN + TURN (agar kamera bisa tersambung walau beda jaringan/wifi) */
 function iceCfg() {
