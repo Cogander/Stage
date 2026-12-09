@@ -660,6 +660,7 @@ body.stage-mode #app{display:none!important}
 .lyr .rt{text-shadow:0 .2cqw .8cqw rgba(0,0,0,.95),0 0 1.5cqw rgba(0,0,0,.8)}
 .layer.bgimg{background:#000}.layer.bgimg img,.layer.bgimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 body[data-fit="cover"] .layer.bgimg img,body[data-fit="cover"] .layer.bgimg video{object-fit:cover}
+.bgc .st{position:absolute;bottom:18px;right:3px;font-size:10px;font-weight:800;background:rgba(0,0,0,.75);padding:1px 5px;border-radius:3px;font-style:normal;color:#ffb13d}.bgc .st.ok{color:#7dff9a}
 .bgc.vid::before{content:"▶ VIDEO";position:absolute;top:2px;left:2px;font-size:10px;font-weight:800;background:rgba(0,0,0,.65);padding:1px 5px;border-radius:3px}
 .dmx{max-width:none;width:100%}
 @media(max-width:1000px){
@@ -2812,6 +2813,15 @@ setMode("1");
     $$("#scene video.bgvid").forEach(v => { v.muted = !isStage() || muted; if (!v.muted) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const b = $("#muteBtn"); if (b) b.textContent = muted ? "🔇 Suara mati" : "🔊 Suara hidup";
   }
+  const VIDEO_HELP = " Ubah video ke MP4 (H.264) agar bisa diputar di semua laptop.";
+  function videoFail(it, err) {
+    const code = err && (err.code || (err.name === "NotSupportedError" ? 4 : 0));
+    const msg = code === 4
+      ? "Video \"" + it.name + "\" tidak bisa diputar di perangkat ini: format/codec tidak didukung (biasanya HEVC/H.265 dari iPhone atau file .mov)." + VIDEO_HELP
+      : "Video \"" + it.name + "\" gagal diputar" + (code ? " (kode " + code + ")" : "") + ".";
+    say(msg); if (isStage()) emit("stage-report", { text: msg });
+  }
+  let haveMap = {}, haveKnown = false;
   function applyBg(id) {
     const it = bgLib.find(x => x.id === id);
     if (!it) { pendingBg = id; return; }
@@ -2822,7 +2832,12 @@ setMode("1");
     if (it.kind === "video" && it.blob) {
       const v = document.createElement("video"); v.src = src; v.loop = true; v.playsInline = true; v.autoplay = true; v.className = "bgvid";
       v.setAttribute("muted", ""); v.muted = !isStage() || muted; l.appendChild(v);
-      const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+      v.addEventListener("error", () => videoFail(it, v.error));
+      const p = v.play();
+      if (p && p.catch) p.catch(err => {
+        if (err && err.name === "NotSupportedError") { videoFail(it, err); return; }
+        v.muted = true; v.play().catch(e2 => { if (e2 && e2.name === "NotSupportedError") videoFail(it, e2); });
+      });
     } else if (src) {
       const img = new Image(); img.src = it.kind === "video" ? (it.thumb || src) : src; l.appendChild(img);
     }
@@ -2833,13 +2848,14 @@ setMode("1");
   }
   function drawBg() {
     const g = $("#bgGrid"); if (!g) return;
-    g.innerHTML = bgLib.map(b => `<div class="bgc ${b.kind === "video" ? "vid" : ""} ${liveBg === b.id ? "live" : ""}" data-id="${b.id}" style="background-image:url('${b.thumb || b.data || ""}')"><span>${esc(b.name)}</span><button type="button" class="x" data-del="1" title="Hapus">×</button></div>`).join("") || '<div class="empty">Belum ada background. Klik "+ Upload background".</div>';
+    g.innerHTML = bgLib.map(b => `<div class="bgc ${b.kind === "video" ? "vid" : ""} ${liveBg === b.id ? "live" : ""}" data-id="${b.id}" style="background-image:url('${b.thumb || b.data || ""}')">${haveKnown && b.kind === "video" ? `<i class="st ${haveMap[b.id] ? "ok" : ""}">${haveMap[b.id] ? "✓ di Stage" : "⏳ belum di Stage"}</i>` : ""}<span>${esc(b.name)}</span><button type="button" class="x" data-del="1" title="Hapus">×</button></div>`).join("") || '<div class="empty">Belum ada background. Klik "+ Upload background".</div>';
     const n = $("#bgNote"); if (n) n.textContent = bgLib.length + " / " + MAXBG + " background. Gambar sampai 8K, video sampai 4K 60fps.";
   }
   async function addFiles(files) {
     for (const f of files) {
       if (bgLib.length >= MAXBG) { say("Maksimal " + MAXBG + " background. Hapus dulu yang tidak dipakai."); break; }
       const vid = f.type.startsWith("video/"), img = f.type.startsWith("image/"); if (!vid && !img) continue;
+      if (vid && (/quicktime/.test(f.type) || /\.mov$/i.test(f.name))) say("File .mov (iPhone) sering memakai HEVC yang tidak bisa diputar di laptop Windows." + VIDEO_HELP);
       try {
         const it = img ? await makeImage(f) : await makeVideo(f);
         bgLib.push(it); idb.put(it); drawBg(); if (bc) bc.postMessage({ t: "add", id: it.id });
@@ -2861,6 +2877,8 @@ setMode("1");
         if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; }
         if (bc) bc.postMessage({ t: "del", id }); drawBg(); emit("bg-del", { id }); return;
       }
+      const sel = bgLib.find(b => b.id === id);
+      if (sel && sel.kind === "video" && haveKnown && !haveMap[id]) say("Video ini belum sampai di Stage (masih dikirim atau gagal). Tunggu tanda ✓ di Stage.");
       litKey = ""; applyLyric(""); drawSlides(); applyBg(id); emit("cmd-out", { t: "bg", id });
     });
     const sel = $("#muteBtn");
@@ -3132,6 +3150,7 @@ setMode("1");
       idb.put(it); drawBg(); emit("bg-have", { ids: [d.id] });
       if (pendingBg === d.id || liveBg === d.id) applyBg(d.id);
     });
+    document.addEventListener("have-update", e => { haveMap = e.detail.map || {}; haveKnown = true; drawBg(); });
     document.addEventListener("need-have", () => { const ids = bgLib.filter(b => b.blob).map(b => b.id); if (ids.length) emit("bg-have", { ids }); });
     document.addEventListener("cam-streams", e => { if (window.__camSel === e.detail.n) refreshCam(); });
   });
@@ -3540,7 +3559,10 @@ function setup() {
   if (role === "control") {
     const saved = +localStorage.getItem("stageVideotron.phoneNo") || 0;
     if (saved) setTimeout(() => claim(saved), 600);
-    subs.push(onValue(ref(db, base + "/stagehave"), s => { stageHave = s.val() || {}; scanSend(); }));
+    subs.push(onValue(ref(db, base + "/stagehave"), s => { stageHave = s.val() || {}; E("have-update", { map: stageHave }); scanSend(); }));
+    const since = Date.now();
+    subs.push(onValue(ref(db, base + "/stagemsg"), s => { const v = s.val(); if (v && v.at > since) E("login-msg", "[Stage] " + v.text); }));
+    const iv = setInterval(scanSend, 15000); subs.push(() => clearInterval(iv));
     syncBg();
   }
 }
@@ -3598,6 +3620,7 @@ document.addEventListener("bg-have", e => {
   (e.detail.ids || []).forEach(id => set(ref(C.db, C.base + "/stagehave/" + id), true).catch(() => {}));
 });
 document.addEventListener("bg-file", () => scanSend());
+document.addEventListener("stage-report", e => { if (C && C.role === "stage") set(ref(C.db, C.base + "/stagemsg"), { text: e.detail.text, at: Date.now() }).catch(() => {}); });
 function scanSend() {
   if (!C || C.role !== "control") return;
   const lib = window.__bgLib ? window.__bgLib() : [];
