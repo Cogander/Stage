@@ -560,7 +560,9 @@ body.stage-mode.md-connected #mdToggle{display:block}
 
 /* ===== TAHAP 5 ===== */
 .floor{display:none}.lip{height:4%}
-.screen.s-center{top:16%;height:66%}
+.screen.s-center{top:18%;height:70%;left:50%;width:auto;aspect-ratio:16/9;max-width:94%;transform:translateX(-50%)}
+.backwall{background:linear-gradient(#0b1020,#151a2e)!important}
+.lip{background:linear-gradient(#151a2b,#070810)}
 #stageSec{overflow:hidden}
 .outbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 8px;font-size:11px;color:#9aa3b2;background:#14161c}.outbar select{margin-left:4px;font-size:11px;max-width:150px}.outbar button{padding:3px 8px;font-size:11px}
 .alslots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.alslot{background:#1b1e26;border:2px solid #2b2f39;border-radius:8px;padding:6px}.alslot.live{border-color:#ffd24a;box-shadow:0 0 0 2px rgba(255,210,74,.35)}
@@ -569,7 +571,7 @@ body.stage-mode.md-connected #mdToggle{display:block}
 
 /* ===== PERBAIKAN TAHAP 4 ===== */
 body.stage-mode #scene{width:100vw;height:100vh;aspect-ratio:auto}
-body.stage-mode #stageSec{background:#000}
+body.stage-mode #stageSec{background:#070914}
 .layer.standby{background:#000}
 .layer.standby span{display:none}
 #outHost .layer.standby span{display:block}
@@ -2731,13 +2733,18 @@ setMode("1");
   });
 
   /* ---------- ukuran teks otomatis: diukur langsung (muat untuk teks panjang maupun pendek) ---------- */
-  SCR_DIM.center = [80, 32, 16]; SCR_DIM.bib = [80, 24, 10];
+  SCR_DIM.center = [67, 34, 16]; SCR_DIM.bib = [67, 25, 10];
   guard("fit", () => {
     const fm = document.createElement("div");
     fm.style.cssText = "position:fixed;left:-99999px;top:0;width:1000px;container-type:inline-size;visibility:hidden;pointer-events:none";
     fm.innerHTML = '<div id="fmw"><div class="rt" id="fmrt"></div></div>'; document.body.appendChild(fm);
     fitText = function (rt, t, id) {
-      const d = SCR_DIM[id] || SCR_DIM.center, w = d[0], h = d[1], max = d[2], wrap = fm.firstChild, m = $("#fmrt", fm);
+      const d = SCR_DIM[id] || SCR_DIM.center, wrap = fm.firstChild, m = $("#fmrt", fm), scr = $("#screen-center");
+      let w = d[0], h = d[1], max = d[2];
+      if (scene.offsetWidth > 0 && scr && scr.offsetWidth > 0) {   /* sesuaikan dengan ukuran videotron sebenarnya */
+        const kw = (scr.offsetWidth / scene.offsetWidth * 100) / 71, kh = (scr.offsetHeight / scene.offsetWidth * 100) / 39.9;
+        w = d[0] * kw; h = d[1] * kh; max = d[2] * Math.min(kw, kh);
+      }
       wrap.style.width = (w * 10) + "px"; m.textContent = t || "";
       let lo = .8, hi = max, best = lo;
       for (let i = 0; i < 10; i++) {
@@ -2955,7 +2962,7 @@ setMode("1");
   /* resolusi output stage (sampai 8K) */
   function fitStage() {
     const st = document.body.classList.contains("stage-mode"), v = $("#resSel").value, sc = scene, R = { "1080": [1920, 1080], "2160": [3840, 2160], "4320": [7680, 4320] }[v];
-    if (st && R) { sc.style.width = R[0] + "px"; sc.style.height = R[1] + "px"; sc.style.flex = "none"; sc.style.transform = "scale(" + Math.min(innerWidth / R[0], innerHeight / R[1]) + ")"; }
+    if (st && R) { sc.style.width = R[0] + "px"; sc.style.height = R[1] + "px"; sc.style.flex = "none"; sc.style.transform = "scale(" + (innerWidth / R[0]) + "," + (innerHeight / R[1]) + ")"; }
     else { sc.style.width = sc.style.height = sc.style.flex = sc.style.transform = ""; }
   }
   guard("resolusi", () => {
@@ -3265,8 +3272,8 @@ setMode("1");
   /* ---------- lantai panggung dipotong: videotron lebih besar ---------- */
   guard("lantai", () => {
     fixtures.filter(f => f.g === "mhb").forEach(f => {
-      f.el.style.top = "87%";
-      const py = 87 * H_RATIO / 100 + 1.45, dx = TARGET.x - f.x, dy = TARGET.y - py;
+      f.el.style.top = "89%";
+      const py = 89 * H_RATIO / 100 + 1.45, dx = TARGET.x - f.x, dy = TARGET.y - py;
       f.a = Math.atan2(-dx, dy) * 180 / Math.PI; f.len = Math.hypot(dx, dy);
     });
   });
