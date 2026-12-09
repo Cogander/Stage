@@ -1547,7 +1547,7 @@ function applyType(layer, type, id) {
     if (type === "sponsor") {
       const n = SPONSORS.join("").length + SPONSORS.length * 3 + 16;
       layer.style.setProperty("--sf", Math.min(6, 150 / (n * .62)).toFixed(2) + "cqw");
-      layer.innerHTML = '<div class="sp-title"> :</div><div class="sp-list">' +
+      layer.innerHTML = '<div class="sp-title">    </div><div class="sp-list">' +
         SPONSORS.map(s => `<span>${esc(s)}</span>`).join("<i></i>") + "</div>";
     }
     if (type === "marquee") layer.innerHTML = '<div class="rt"></div>';
