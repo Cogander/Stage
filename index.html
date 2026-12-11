@@ -1091,12 +1091,12 @@ const pad = (n, l = 2) => String(n).padStart(l, "0");
 /* ---------- simpan otomatis (localStorage) + export/import ---------- */
 const LS_KEY = "stageVideotron.v2";
 function snapshot() {
-  return { v: 3, layout: 5, store, freeSlides, textLayers, runTexts: window.runTexts, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
+  return { v: 3, layout: 6, store, freeSlides, textLayers, runTexts: window.runTexts, marqueeLines: MARQUEE_LINES, marqueeMs: MARQUEE_MS, marqTargets, sponsors: SPONSORS, camTargets };
 }
 function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(snapshot())); } catch (e) { /* penyimpanan tidak tersedia */ } }
 function restore(o) {
   if (!o || typeof o !== "object") return false;
-  if (o.store && o.layout === 5) {
+  if (o.store && o.layout === 6) {
     store.scenes = Array.from({ length: NSCENE }, (_, i) => (o.store.scenes && o.store.scenes[i]) || null);
     store.chases = Array.from({ length: NCHASE }, (_, i) => (o.store.chases && o.store.chases[i]) || null);
     store.links = o.store.links || {}; store.names = o.store.names || {};
@@ -1547,7 +1547,7 @@ function applyType(layer, type, id) {
     if (type === "sponsor") {
       const n = SPONSORS.join("").length + SPONSORS.length * 3 + 16;
       layer.style.setProperty("--sf", Math.min(6, 150 / (n * .62)).toFixed(2) + "cqw");
-      layer.innerHTML = '<div class="sp-title">    </div><div class="sp-list">' +
+      layer.innerHTML = '<div class="sp-title">Disponsori oleh:</div><div class="sp-list">' +
         SPONSORS.map(s => `<span>${esc(s)}</span>`).join("<i></i>") + "</div>";
     }
     if (type === "marquee") layer.innerHTML = '<div class="rt"></div>';
@@ -1619,8 +1619,7 @@ function setMode(key) {
   renderTextLayers();
   // Running Text / Kamera hanya mengubah videotron; program lampu yang sedang aktif tetap utuh.
   if (isCue && !videoOnlyCue) {
-    clearLayers();
-    links.forEach(pushLayer);
+    if (links.length) { clearLayers(); links.forEach(pushLayer); }  /* tanpa program tertaut: lampu tidak diubah */
     linkSel = key; buildLinkUi();
   }
   liveRef = isCue ? key : mode.ref; liveType = "slide";
@@ -2579,7 +2578,7 @@ function stopStrobe() {
 }
 { const _sm = setMode;
   setMode = function (key) {
-    if (typeof key === "string" && !"wertyc8".includes(key)) {
+    if (typeof key === "string" && !"wertyc8".includes(key) && linkRefs(key).length) {
       clearPgmStrobe();
       if (!armed) { clearPgm(); if (window.__lkReset) window.__lkReset(); if (window.__keepSpot) window.__keepSpot(); }
     }
@@ -2606,34 +2605,29 @@ function loadFactory() {
     return { d, sweep: sw };
   };
   const col = (c, dim) => mk(f => f.g === "spot" ? null : { c, dim: dim === undefined ? 255 : dim });
+  /* Scene 1-12 sengaja kosong: program lampu untuk tombol 0-9 dan Q-P dibuat sendiri (SAVE) */
   const list = [
-    mk(f => f.g === "spot" ? null : { c: C.BL, dim: isMh(f) ? 110 : 90 }),            // S1 standby
-    null,                                                                              // S2 hitam (lampu mati)
-    mk(() => ({ c: C.W })),                                                            // S3 putih (+spot)
-    col(C.BL), col(C.GR), col(C.R), col(C.PU), col(C.OR),                              // S4-S8 (S6 merah, S8 tidak dipakai)
-    mk(f => f.g === "spot" ? null : { c: [C.R, C.Y, C.GR, C.C, C.BL, C.M, C.W][f.idx % 7], sw: true }), // S9 test pattern
-    col(C.W, 110), col(C.OR, 150), col(C.R),                                           // S10 timer, S11 sponsor, S12 merah
-    mk(f => f.g === "spot" ? null : { c: C.W, stb: 204 }),                              // S13 strobo full
-    mk(f => f.g === "spot" ? null : { c: C.W, stb: 90 }),                               // S14 strobo full pelan
-    mk(f => f.g !== "spot" && f.x > 50 ? { c: C.W, stb: 204 } : null),                  // S15 tengah ke kanan
-    mk(f => f.g !== "spot" && f.x < 50 ? { c: C.W, stb: 204 } : null),                  // S16 tengah ke kiri
-    mk(f => f.g !== "spot" && f.g !== "mhb" ? { c: C.W, stb: 204 } : null),             // S17 tengah ke atas
-    mk(f => f.g === "mhb" ? { c: C.W, stb: 204 } : null)                                // S18 tengah ke bawah
+    null, null, null, null, null, null, null, null, null, null, null, null,
+    mk(f => f.g === "spot" ? null : { c: C.W, stb: 204 }),                              // S13 strobo full (tombol A)
+    mk(f => f.g === "spot" ? null : { c: C.W, stb: 90 }),                               // S14 strobo full pelan (S)
+    mk(f => f.g !== "spot" && f.x > 50 ? { c: C.W, stb: 204 } : null),                  // S15 tengah ke kanan (D)
+    mk(f => f.g !== "spot" && f.x < 50 ? { c: C.W, stb: 204 } : null),                  // S16 tengah ke kiri (G)
+    mk(f => f.g !== "spot" && f.g !== "mhb" ? { c: C.W, stb: 204 } : null),             // S17 tengah ke atas (H)
+    mk(f => f.g === "mhb" ? { c: C.W, stb: 204 } : null)                                // S18 tengah ke bawah (J)
   ];
   store.scenes = Array(NSCENE).fill(null); list.forEach((s, i) => store.scenes[i] = s);
   store.chases = Array(NCHASE).fill(null);
-  store.chases[0] = { steps: [11, 4, 3, 5] }; store.chases[1] = { steps: [2, 11] }; store.chases[2] = { steps: [3, 6, 7, 5, 4] };
-  store.links = { "1": ["S1"], "3": ["S3"], "4": ["S4"], "5": ["S5"], "6": ["S6"], "7": ["S7"], "9": ["S9"], "0": ["S10"], q: ["S11"], u: ["S1"], a: ["S13"], s: ["S14"], d: ["S15"], g: ["S16"], h: ["S17"], j: ["S18"] };
-  store.names = { S1: "Standby", S3: "Putih", S4: "Biru", S5: "Hijau", S6: "Merah", S7: "Ungu", S9: "Test pattern", S10: "Timer", S11: "Sponsor", S12: "Merah", S13: "Strobo full", S14: "Strobo full pelan", S15: "Strobo tengah-kanan", S16: "Strobo tengah-kiri", S17: "Strobo tengah-atas", S18: "Strobo tengah-bawah", C1: "Warna bergantian", C2: "Putih-Merah", C3: "Pelangi" };
+  store.links = { a: ["S13"], s: ["S14"], d: ["S15"], g: ["S16"], h: ["S17"], j: ["S18"] };
+  store.names = { S13: "Strobo full", S14: "Strobo full pelan", S15: "Strobo tengah-kanan", S16: "Strobo tengah-kiri", S17: "Strobo tengah-atas", S18: "Strobo tengah-bawah" };
   clearLayers(); persist(); buildLinkUi(); buildChaseSel(); refresh();
 }
 { let raw = {}; try { raw = JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) {}
-  if (raw.layout !== 5) loadFactory(); }
+  if (raw.layout !== 6) loadFactory(); }
 
 { const ar = $(".armrow");
   const mkb = (id, t, fn, title) => { const b = document.createElement("button"); b.type = "button"; b.className = "rb"; b.id = id; b.textContent = t; b.title = title; b.addEventListener("click", fn); ar.appendChild(b); };
   mkb("stbOff", "STROBO OFF", stopStrobe, "Matikan semua strobo (lampu & videotron)");
-  mkb("btnFactory", "PRESET", () => { if (confirm("Muat ulang program DMX bawaan (Scene 1-12, Chase 1-3, tautan cue)? Scene/Chase tersebut akan ditimpa.")) loadFactory(); }, "Muat program DMX bawaan"); }
+  mkb("btnFactory", "PRESET", () => { if (confirm("Muat ulang program strobo bawaan (Scene 13-18 untuk tombol A, S, D, G, H, J)? Program Anda di Scene 13-18 akan ditimpa.")) loadFactory(); }, "Muat ulang program strobo bawaan"); }
 
 /* ---------- multi-device: konfigurasi Firebase disembunyikan ---------- */
 { const panel = $("#multiDevicePanel");
