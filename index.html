@@ -627,6 +627,7 @@ body.stage-mode #app{display:none!important}
 #colC #bxSlides{flex:0 0 33%}#colC #bxMid{flex:0 0 29%}#colC #bxDmx{flex:1;min-height:180px}
 #colR{overflow-y:auto}#colR .box{flex:none}#colR #bxLogin{min-height:360px}#colR #bxLogin .bx-body{overflow:visible}
 #outHost{background:#000;line-height:0}#outHost .stage{width:100%}
+.lb{display:flex;align-items:center;gap:5px;padding:7px 8px;margin-bottom:4px;border-radius:6px;cursor:pointer;background:#1d2029;color:#fff;font-size:14px;font-weight:800;line-height:1.2}.lb.on{background:#2f6df4}.lb .pt2{flex:1;min-width:0;word-break:break-word}.lb .pt2 small{display:block;font-weight:400;font-size:11px;opacity:.7;margin-top:2px}.lb button{padding:1px 6px;font-size:13px;background:rgba(0,0,0,.3)}.lb button.in{color:#7dff9a}
 .pl2{display:flex;align-items:center;gap:6px;padding:8px 8px;margin-bottom:4px;border-radius:6px;cursor:pointer;background:#1d2029;color:#fff;font-size:15px;font-weight:800;line-height:1.2}
 .pl2.on{background:#2f6df4}.pl2:hover{filter:brightness(1.15)}
 .pl2 .pn{opacity:.6;font-size:12px;min-width:18px}.pl2 .pt2{flex:1;min-width:0;word-break:break-word}
@@ -2658,6 +2659,10 @@ setMode("1");
     { id: uid(), title: "Lagu 2", slides: ["Lirik lagu 2"] },
     { id: uid(), title: "Lagu 3", slides: ["Lirik lagu 3"] }];
   if (!Array.isArray(bebas)) bebas = [];
+  const LS_PL = "stageVideotron.playlist";
+  let playlist = load(LS_PL, null);
+  if (!Array.isArray(playlist)) playlist = songs.map(s => s.id);   /* pengguna lama: semua lagu masuk playlist */
+  let lastLib = "";
   const FF = { Arial: 'Arial,Helvetica,sans-serif', Montserrat: '"Montserrat","Segoe UI",Arial,sans-serif', Calibri: 'Calibri,Carlito,"Segoe UI",Arial,sans-serif' };
   const mkStyle = (def, ls) => Object.assign({ font: "Montserrat", size: def, pos: "center", b: true, i: false, u: false }, load(ls, {}) || {});
   const alstyle = mkStyle(7, LS_ALS), txstyle = mkStyle(8, LS_TXS);
@@ -2672,18 +2677,19 @@ setMode("1");
   let remoteApplying = false;
   function pushShared(key) {
     if (remoteApplying) return;
-    const v = key === "songs" ? songs : key === "bebas" ? bebas : key === "alkitab" ? alkitab : key === "alstyle" ? alstyle : key === "txstyle" ? txstyle : key === "sponsors" ? SPONSORS : window.runTexts;
+    const v = key === "songs" ? songs : key === "bebas" ? bebas : key === "alkitab" ? alkitab : key === "playlist" ? playlist : key === "alstyle" ? alstyle : key === "txstyle" ? txstyle : key === "sponsors" ? SPONSORS : window.runTexts;
     try { emit("data-set", { key, value: JSON.stringify(v) }); } catch (e) {}
   }
   window.__pushShared = pushShared;
   const saveSongs = () => { save(LS_SONGS, songs); pushShared("songs"); };
+  const savePl = () => { save(LS_PL, playlist); pushShared("playlist"); };
 
   const APP = `
 <div id="app">
  <div class="col" id="colL">
-  <section class="box" id="bxPl"><h3><span>PLAYLIST</span><button id="plAdd" type="button">+ Lagu</button></h3><div class="bx-body" id="plList"></div></section>
+  <section class="box" id="bxSearch"><h3><span>SEARCH LAGU</span><button id="plAdd" type="button">+ Lagu</button></h3><div class="srw"><input id="srQ" type="text" placeholder="cari lagu (judul / lirik)…" autocomplete="off"></div><div class="bx-body" id="srRes"></div></section>
+  <section class="box" id="bxPl"><h3><span>PLAYLIST</span></h3><div class="bx-body" id="plList"></div></section>
   <section class="box" id="bxTab"><h3><span>BACKGROUND</span></h3><div class="bx-body" id="tabMenu"></div></section>
-  <section class="box" id="bxSearch"><h3><span>SEARCH</span></h3><div class="srw"><input id="srQ" type="text" placeholder="search: [scene] [chase]" autocomplete="off"></div><div class="bx-body" id="srRes"></div></section>
  </div>
  <div class="col" id="colC">
   <section class="box" id="bxSlides"><h3><span id="slTitle">LIRIK</span><button id="btnEdit" type="button">Edit lirik</button><button id="btnClr" type="button">Hapus teks</button></h3><div class="bx-body" id="slGrid"></div></section>
@@ -3034,8 +3040,19 @@ setMode("1");
 
   /* ---------- 4. playlist lagu + lirik ---------- */
   function drawPl() {
-    $("#plList").innerHTML = songs.map((s, i) => `<div class="pl2 ${s.id === curSong ? "on" : ""}" data-id="${s.id}"><span class="pn">${i + 1}</span><span class="pt2">${esc(s.title)}</span><button type="button" data-act="ren" title="Ubah judul">✎</button><button type="button" data-act="del" title="Hapus lagu">×</button></div>`).join("");
+    const rows = playlist.map(id => songs.find(s => s.id === id)).filter(Boolean);
+    $("#plList").innerHTML = rows.map((s, i) => `<div class="pl2 ${s.id === curSong ? "on" : ""}" data-id="${s.id}"><span class="pn">${i + 1}</span><span class="pt2">${esc(s.title)}</span><button type="button" data-act="up" title="Naikkan">▲</button><button type="button" data-act="down" title="Turunkan">▼</button><button type="button" data-act="rm" title="Hapus dari playlist">×</button></div>`).join("") ||
+      '<div class="empty">Playlist kosong. Tambahkan lagu dari SEARCH LAGU dengan tombol ＋.</div>';
   }
+  function drawLib(force) {
+    if (force) lastLib = "";
+    const toks = ($("#srQ").value || "").toLowerCase().split(/\s+/).filter(Boolean), inPl = new Set(playlist);
+    const rows = songs.filter(s => { const hay = (s.title + " " + s.slides.join(" ")).toLowerCase(); return toks.every(t => hay.includes(t)); });
+    const html = rows.map(s => `<div class="lb ${s.id === curSong ? "on" : ""}" data-id="${s.id}"><span class="pt2">${esc(s.title)}<small>${esc((s.slides[0] || "").split("\n")[0].slice(0, 50))}</small></span><button type="button" data-act="add" class="${inPl.has(s.id) ? "in" : ""}" title="${inPl.has(s.id) ? "Sudah di playlist" : "Tambah ke playlist"}">${inPl.has(s.id) ? "✓" : "＋"}</button><button type="button" data-act="ren" title="Ubah judul">✎</button><button type="button" data-act="del" title="Hapus lagu dari daftar">🗑</button></div>`).join("") ||
+      '<div class="empty">Tidak ada lagu. Klik "+ Lagu" untuk membuat lagu baru.</div>';
+    if (html !== lastLib) { lastLib = html; $("#srRes").innerHTML = html; }
+  }
+  const redrawSongs = () => { drawPl(); drawLib(true); drawSlides(); };
   function drawSlides() {
     const s = cur(), g = $("#slGrid"); $("#slTitle").textContent = "LIRIK · " + s.title;
     $("#btnEdit").textContent = editing ? "Batal edit" : "Edit lirik";
@@ -3056,30 +3073,43 @@ setMode("1");
   guard("playlist", () => {
     $("#plAdd").addEventListener("click", e => {
       if (!e.isTrusted) return;
-      const s = { id: uid(), title: "Lagu " + (songs.length + 1), slides: [] }; songs.push(s); curSong = s.id; editing = true; saveSongs(); drawPl(); drawSlides();
+      const s = { id: uid(), title: "Lagu " + (songs.length + 1), slides: [] }; songs.push(s); curSong = s.id; editing = true; saveSongs(); redrawSongs();
     });
+    const rename = (row, s) => {
+      const sp = $(".pt2", row), inp = document.createElement("input");
+      inp.type = "text"; inp.className = "ptin"; inp.value = s.title; inp.maxLength = 60; sp.replaceWith(inp); inp.focus(); inp.select();
+      let done = false;
+      const fin = () => { if (done) return; done = true; s.title = inp.value.trim() || s.title; saveSongs(); redrawSongs(); };
+      inp.addEventListener("blur", fin); inp.addEventListener("keydown", ev => { if (ev.key === "Enter") inp.blur(); });
+    };
+    /* SEARCH LAGU: cari, tambah ke playlist, ubah judul, hapus lagu */
+    $("#srQ").addEventListener("input", () => drawLib());
+    $("#srRes").addEventListener("click", e => {
+      if (!e.isTrusted) return;
+      const row = e.target.closest(".lb"); if (!row) return;
+      const s = songs.find(x => x.id === row.dataset.id); if (!s) return; const act = e.target.dataset.act;
+      if (act === "add") { if (!playlist.includes(s.id)) { playlist.push(s.id); savePl(); } drawPl(); drawLib(true); return; }
+      if (act === "ren") { rename(row, s); return; }
+      if (act === "del") {
+        if (!confirm('Hapus lagu "' + s.title + '" dari daftar lagu? (juga dihapus dari playlist)')) return;
+        songs = songs.filter(x => x !== s); playlist = playlist.filter(id => id !== s.id);
+        if (!songs.length) songs.push({ id: uid(), title: "Lagu baru", slides: [] });
+        if (curSong === s.id) curSong = (playlist[0] && songs.find(x => x.id === playlist[0]) ? playlist[0] : songs[0].id);
+        saveSongs(); savePl(); redrawSongs(); return;
+      }
+      if (e.target.classList.contains("ptin")) return;
+      curSong = s.id; editing = false; redrawSongs();
+    });
+    /* PLAYLIST: kumpulan lagu dari SEARCH, bisa diurutkan dan dihapus (lagunya tetap ada di SEARCH) */
     $("#plList").addEventListener("click", e => {
       if (!e.isTrusted) return;
       const row = e.target.closest(".pl2"); if (!row) return;
-      const s = songs.find(x => x.id === row.dataset.id); if (!s) return;
-      const act = e.target.dataset.act;
-      if (act === "del") {
-        if (!confirm('Hapus lagu "' + s.title + '"?')) return;
-        songs = songs.filter(x => x !== s);
-        if (!songs.length) songs.push({ id: uid(), title: "Lagu baru", slides: [] });
-        if (curSong === s.id) curSong = songs[0].id;
-        saveSongs(); drawPl(); drawSlides(); return;
-      }
-      if (act === "ren") {
-        const sp = $(".pt2", row), inp = document.createElement("input");
-        inp.type = "text"; inp.className = "ptin"; inp.value = s.title; inp.maxLength = 60; sp.replaceWith(inp); inp.focus(); inp.select();
-        let done = false;
-        const fin = () => { if (done) return; done = true; s.title = inp.value.trim() || s.title; saveSongs(); drawPl(); drawSlides(); };
-        inp.addEventListener("blur", fin); inp.addEventListener("keydown", ev => { if (ev.key === "Enter") inp.blur(); });
-        return;
-      }
-      if (e.target.classList.contains("ptin")) return;
-      curSong = s.id; editing = false; drawPl(); drawSlides();
+      const id = row.dataset.id, s = songs.find(x => x.id === id); if (!s) return; const act = e.target.dataset.act, i = playlist.indexOf(id);
+      if (act === "rm") { playlist.splice(i, 1); savePl(); drawPl(); drawLib(true); return; }
+      if (act === "up" && i > 0) { [playlist[i - 1], playlist[i]] = [playlist[i], playlist[i - 1]]; savePl(); drawPl(); return; }
+      if (act === "down" && i < playlist.length - 1) { [playlist[i + 1], playlist[i]] = [playlist[i], playlist[i + 1]]; savePl(); drawPl(); return; }
+      if (act) return;
+      curSong = id; editing = false; redrawSongs();
     });
     $("#btnEdit").addEventListener("click", e => { if (!e.isTrusted) return; editing = !editing; drawSlides(); });
     $("#btnClr").addEventListener("click", e => { if (e.isTrusted) clearText(); });
@@ -3092,7 +3122,7 @@ setMode("1");
       const c = e.target.closest(".card"); if (!c || editing) return;
       litKey = s.id + ":" + c.dataset.i; showText(s.slides[+c.dataset.i], "", songStyle(s)); drawSlides();
     });
-    drawPl(); drawSlides();
+    drawPl(); drawLib(true); drawSlides();
   });
 
   /* live camera 1-20 */
@@ -3158,7 +3188,8 @@ setMode("1");
   function applyRemote(key, v) {
     remoteApplying = true;
     try {
-      if (key === "songs" && Array.isArray(v) && v.length) { songs = v; if (!songs.some(s => s.id === curSong)) curSong = songs[0].id; save(LS_SONGS, songs); drawPl(); if (!editing) drawSlides(); }
+      if (key === "songs" && Array.isArray(v) && v.length) { songs = v; if (!songs.some(s => s.id === curSong)) curSong = songs[0].id; save(LS_SONGS, songs); drawPl(); drawLib(true); if (!editing) drawSlides(); }
+      else if (key === "playlist" && Array.isArray(v)) { playlist = v.map(String); save(LS_PL, playlist); drawPl(); drawLib(true); }
       else if (key === "bebas" && Array.isArray(v)) { bebas = v; save(LS_TX, bebas); drawTx(); }
       else if (key === "alkitab" && Array.isArray(v)) { alkitab = [0, 1, 2, 3].map(i => String(v[i] || "")); save(LS_AL, alkitab); fillAl(); }
       else if ((key === "alstyle" || key === "txstyle") && v && typeof v === "object") { const o = key === "alstyle" ? alstyle : txstyle; Object.assign(o, v); save(key === "alstyle" ? LS_ALS : LS_TXS, o); fillStyle(key === "alstyle" ? "al" : "tx", o); }
@@ -3222,29 +3253,6 @@ setMode("1");
     setInterval(() => {
       $$("#manGrid .mb").forEach(b => { const k = b.dataset.k; b.classList.toggle("on", k === "i" ? liveRef === "c" : (liveType === "slide" && liveRef === k)); });
     }, 400);
-  });
-
-  /* ---------- 8. search scene & chase ---------- */
-  let lastSr = "";
-  function drawSearch() {
-    const q = ($("#srQ").value || "").toLowerCase().replace(/^\s*search:/, "").trim(), toks = q.split(/\s+/).filter(Boolean);
-    const names = store.names || {}, act = new Set(layers.map(L => L.ref)), rows = [];
-    for (let i = 0; i < NSCENE; i++) {
-      if (!store.scenes[i]) continue; const r = "S" + (i + 1), nm = names[r] || "";
-      if (toks.every(t => (r + " scene sence " + nm).toLowerCase().includes(t))) rows.push([r, "Scene " + (i + 1) + (nm ? " · " + nm : "")]);
-    }
-    for (let i = 0; i < NCHASE; i++) {
-      const r = "C" + (i + 1); if (!refExists(r)) continue; const nm = names[r] || "";
-      if (toks.every(t => ("ch" + (i + 1) + " " + r + " chase " + nm).toLowerCase().includes(t))) rows.push([r, "Chase " + (i + 1) + (nm ? " · " + nm : "")]);
-    }
-    const html = rows.map(([r, l]) => `<button type="button" class="sr ${act.has(r) ? "on" : ""}" id="sr-${r}" data-r="${r}">${esc(l)}</button>`).join("") || '<div class="empty">Tidak ada hasil</div>';
-    if (html !== lastSr) { lastSr = html; $("#srRes").innerHTML = html; }
-  }
-  guard("search", () => {
-    $("#srQ").addEventListener("input", drawSearch);
-    $("#srRes").addEventListener("click", e => { const b = e.target.closest(".sr"); if (b) { toggleRef(b.dataset.r); drawSearch(); } });
-    const _sc = storeChanged; storeChanged = function () { _sc.apply(this, arguments); drawSearch(); };
-    setInterval(drawSearch, 1500); drawSearch();
   });
 
   /* ---------- 9. toolbar output + layar output (cermin) ---------- */
@@ -3498,7 +3506,7 @@ import { getDatabase, ref, set, get, remove, onValue, onChildAdded, onChildRemov
 
 const E = (n, d) => document.dispatchEvent(new CustomEvent(n, { detail: d }));
 const me = () => window.__stageDeviceId;
-const SHARED_KEYS = ["songs", "bebas", "alkitab", "alstyle", "txstyle", "sponsors", "runTexts"];
+const SHARED_KEYS = ["songs", "playlist", "bebas", "alkitab", "alstyle", "txstyle", "sponsors", "runTexts"];
 
 /* ICE: STUN + TURN (agar kamera bisa tersambung walau beda jaringan/wifi) */
 function iceCfg() {
